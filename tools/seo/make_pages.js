@@ -8,10 +8,12 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const SITE = 'https://dinaburga1810.lv';
 global.window = {};
-for (const f of ['spots.js', 'history.js', 'guide.js', 'i18n-lv.js', 'i18n-en.js']) require(path.join(ROOT, f));
+for (const f of ['spots.js', 'history.js', 'guide.js', 'i18n-lv.js', 'i18n-en.js', 'i18n-cs.js', 'guide-cs.js']) require(path.join(ROOT, f));
+// Чешский (30.11.2026): данные в формате остальных языков (I18N_UI + I18N_DATA), тексты гида — GUIDE_TEXTS.cs по номеру остановки
+window.I18N.cs = Object.assign({ ui: window.I18N_UI.cs }, window.I18N_DATA.cs);
 const SPOTS = window.SPOTS_DATA, HIST = window.HISTORY_DATA, GD = window.GUIDE_DATA, I18N = window.I18N;
-const LANGS = ['ru', 'lv', 'en'];
-const FORT = { ru: 'Даугавпилсская крепость', lv: 'Daugavpils cietoksnis', en: 'Daugavpils Fortress' };
+const LANGS = ['ru', 'lv', 'en', 'cs'];
+const FORT = { ru: 'Даугавпилсская крепость', lv: 'Daugavpils cietoksnis', en: 'Daugavpils Fortress', cs: 'Daugavpilská pevnost' };
 
 // Места: группа приложения → адрес страницы (латиницей, один на все языки — так проще связать языки между собой)
 const PLACES = [
@@ -33,18 +35,25 @@ const PLACES = [
 
 const UI = {
   ru: { site: 'Даугавпилсская крепость — тогда и сейчас', places: 'Места Даугавпилсской крепости', placesD: 'История мест Даугавпилсской крепости: старые фотографии, рассказы и аудиогид. Встаньте туда, где стоял фотограф сто лет назад.',
-        open: '📷 Открыть в приложении', openD: 'Найдите точку, откуда снимал фотограф, и сравните «тогда и сейчас».', photos: 'Старые фотографии', history: 'История', audio: 'Аудиогид', text: 'Текст рассказа', other: 'Другие места крепости', all: 'Все места', app: 'Приложение «Крепость сквозь время»', free: 'Бесплатно, без регистрации, 12 языков.', src: 'Источник фото' },
+        open: '📷 Открыть в приложении', openD: 'Найдите точку, откуда снимал фотограф, и сравните «тогда и сейчас».', photos: 'Старые фотографии', history: 'История', audio: 'Аудиогид', text: 'Текст рассказа', other: 'Другие места крепости', all: 'Все места', app: 'Приложение «Крепость сквозь время»', free: 'Бесплатно, без регистрации, 13 языков.', src: 'Источник фото' },
   lv: { site: 'Daugavpils cietoksnis — toreiz un tagad', places: 'Daugavpils cietokšņa vietas', placesD: 'Daugavpils cietokšņa vietu vēsture: senas fotogrāfijas, stāsti un audiogids. Nostājies tur, kur pirms simts gadiem stāvēja fotogrāfs.',
-        open: '📷 Atvērt lietotnē', openD: 'Atrodi vietu, no kuras fotografēja fotogrāfs, un salīdzini «toreiz un tagad».', photos: 'Senas fotogrāfijas', history: 'Vēsture', audio: 'Audiogids', text: 'Stāsta teksts', other: 'Citas cietokšņa vietas', all: 'Visas vietas', app: 'Lietotne «Cietoksnis laika gaitā»', free: 'Bez maksas, bez reģistrācijas, 12 valodās.', src: 'Foto avots' },
+        open: '📷 Atvērt lietotnē', openD: 'Atrodi vietu, no kuras fotografēja fotogrāfs, un salīdzini «toreiz un tagad».', photos: 'Senas fotogrāfijas', history: 'Vēsture', audio: 'Audiogids', text: 'Stāsta teksts', other: 'Citas cietokšņa vietas', all: 'Visas vietas', app: 'Lietotne «Cietoksnis laika gaitā»', free: 'Bez maksas, bez reģistrācijas, 13 valodās.', src: 'Foto avots' },
   en: { site: 'Daugavpils Fortress — then and now', places: 'Places of Daugavpils Fortress', placesD: 'History of the places of Daugavpils Fortress: old photographs, stories and an audio guide. Stand where the photographer stood a hundred years ago.',
-        open: '📷 Open in the app', openD: 'Find the spot where the photographer stood and compare “then and now”.', photos: 'Old photographs', history: 'History', audio: 'Audio guide', text: 'Transcript', other: 'Other places in the fortress', all: 'All places', app: 'App “Fortress Through Time”', free: 'Free, no sign-up, 12 languages.', src: 'Photo source' },
+        open: '📷 Open in the app', openD: 'Find the spot where the photographer stood and compare “then and now”.', photos: 'Old photographs', history: 'History', audio: 'Audio guide', text: 'Transcript', other: 'Other places in the fortress', all: 'All places', app: 'App “Fortress Through Time”', free: 'Free, no sign-up, 13 languages.', src: 'Photo source' },
+  cs: { site: 'Daugavpilská pevnost – tehdy a teď', places: 'Místa Daugavpilské pevnosti', placesD: 'Historie míst Daugavpilské pevnosti: staré fotografie, příběhy a audioprůvodce. Postavte se tam, kde před sto lety stál fotograf.',
+        open: '📷 Otevřít v aplikaci', openD: 'Najděte místo, odkud fotograf snímal, a porovnejte „tehdy a teď“.', photos: 'Staré fotografie', history: 'Historie', audio: 'Audioprůvodce', text: 'Text příběhu', other: 'Další místa pevnosti', all: 'Všechna místa', app: 'Aplikace „Pevnost v proudu času“', free: 'Zdarma, bez registrace, 13 jazyků.', src: 'Zdroj fotografie' },
 };
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const D = l => (l === 'ru' ? null : I18N[l]);
-function tr(l, ru) { const d = D(l); if (!d) return ru; return (d.titles && d.titles[ru]) || (d.ui && d.ui[ru]) || ru; }
+function tr(l, ru) {
+  const d = D(l); if (!d) return ru;
+  const t = (d.titles && d.titles[ru]) || (d.ui && d.ui[ru]); if (t) return t;
+  for (const [re, out] of d.patterns || []) { const m = String(ru).match(new RegExp(re)); if (m) return out.replace(/\{(\d)\}/g, (x, i) => m[+i + 1]); } // «Редюиты, вид 1» → «Reduits, view 1»
+  return ru;
+}
 function hist(l, g) { const d = D(l); const h = d ? d.history : HIST; return (h.groups && h.groups[g] && h.groups[g].text) || (HIST.groups[g] && HIST.groups[g].text) || []; }
-function stopText(l, s) { return l === 'ru' ? s.text : ((s.texts && s.texts[l]) || ''); }
+function stopText(l, s) { if (l === 'ru') return s.text; const gx = (window.GUIDE_TEXTS || {})[l]; return (s.texts && s.texts[l]) || (gx && gx[s.n]) || ''; }
 // Описание для Google: целые предложения, не длиннее ~160 знаков (без обрыва на середине)
 function desc(l, g) {
   const t = hist(l, g).join(' ').replace(/\s+/g, ' ').trim();
@@ -55,7 +64,7 @@ function desc(l, g) {
   return out;
 }
 // Год на языке страницы (как yearT в i18n.js): «ок. 1910» → «c. 1910», «1920-е» → «1920s»
-const APPROX = { lv: 'ap. ', en: 'c. ' }, DECADE = { lv: d => d + '. gadi', en: d => d + 's' }, BEFORE = { lv: d => 'līdz ' + d, en: d => 'before ' + d };
+const APPROX = { lv: 'ap. ', en: 'c. ', cs: 'asi ' }, DECADE = { lv: d => d + '. gadi', en: d => d + 's', cs: d => d.slice(2) === '00' ? 'léta ' + d : d.slice(2) + '. léta' }, BEFORE = { lv: d => 'līdz ' + d, en: d => 'before ' + d, cs: d => 'před ' + d };
 function yr(l, y) {
   if (!y || l === 'ru') return y;
   const t = tr(l, y); if (t !== y) return t;
