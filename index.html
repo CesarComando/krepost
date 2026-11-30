@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#17130f">
 <!-- Описание и картинка для поиска Google и для превью ссылки в Facebook, WhatsApp, Telegram -->
 <meta name="description" content="Daugavpils cietoksnis toreiz un tagad: vecas fotogrāfijas kartē, kamera «toreiz / tagad», audiogids. Daugavpils Fortress then and now: old photos on a map, then-and-now camera, audio guide. Free.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dinaburga 1810 — Daugavpils cietoksnis toreiz un tagad","url":"https://dinaburga1810.lv/","applicationCategory":"TravelApplication","operatingSystem":"Any (web, PWA)","inLanguage":["ru","lv","en","lt","pl","de","et","fr","it","es","zh","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"about":{"@id":"https://dinaburga1810.lv/#fortress"}},{"@type":"TouristAttraction","@id":"https://dinaburga1810.lv/#fortress","name":"Daugavpils cietoksnis / Daugavpils Fortress","url":"https://dinaburga1810.lv/en/","geo":{"@type":"GeoCoordinates","latitude":55.8839,"longitude":26.4959},"address":{"@type":"PostalAddress","streetAddress":"Nikolaja iela 5","addressLocality":"Daugavpils","postalCode":"LV-5401","addressCountry":"LV"},"isAccessibleForFree":true,"publicAccess":true}]}</script>
 <link rel="canonical" href="https://dinaburga1810.lv/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dinaburga 1810">
@@ -1898,6 +1899,8 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 /* Переводы: грузим только файл нужного языка (выбранного или языка телефона), а не все сразу. */
 (function () {
   var L = ['ru', 'lv', 'en', 'lt', 'pl', 'de', 'et', 'fr', 'it', 'es', 'zh', 'ar'], l = null; // все языки включены 20.11.2026
+  // ?lang=lv — переход со страницы места (ru/, lv/, en/): приложение открывается на том же языке (30.11.2026)
+  try { var ql = new URLSearchParams(location.search).get('lang'); if (L.indexOf(ql) >= 0) localStorage.setItem('krepost.lang', JSON.stringify(ql)); } catch (e) {}
   try { l = JSON.parse(localStorage.getItem('krepost.lang')); } catch (e) { /* нет хранилища */ }
   if (L.indexOf(l) < 0) {
     l = 'en';
@@ -5746,7 +5749,16 @@ updateShotStats();
   const sp = visibleSpots().find(s => s.id === id); // скрытые снимки по ссылке не открываются
   if (sp) openSpot(sp);
 })();
-if (!new URLSearchParams(location.search).get('spot')) setTimeout(resumeAfterReload, 300);
+/* Переход со страницы места: …/?lang=ru&obj=Собор — сразу открыть это место (30.11.2026). Параметры из адреса убираем. */
+const FROM_PLACE = /[?&]obj=/.test(location.search);
+(() => {
+  const q = new URLSearchParams(location.search), g = q.get('obj');
+  if (!q.has('obj') && !q.has('lang')) return;
+  q.delete('obj'); q.delete('lang');
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  if (g && HIST.groups[g] && g !== 'Солдаты и люди') { track('feature', 'seo_obj'); openObj(g); }
+})();
+if (!new URLSearchParams(location.search).get('spot') && !FROM_PLACE) setTimeout(resumeAfterReload, 300);
 </script>
 <script>
 /* Арабский (справа налево): стрелки «назад» смотрят вправо */

@@ -1,0 +1,149 @@
+/* Отдельные страницы мест крепости для Google (30.11.2026, просьба Дайниса).
+   Запуск из корня репозитория:  node tools/seo/make_pages.js
+   Берёт данные приложения (spots.js, history.js, guide.js, i18n-lv.js, i18n-en.js) и пишет:
+     ru/, lv/, en/ — страница-список мест + по странице на каждое место (index.html),
+     sitemap.xml, robots.txt.
+   Руками эти файлы НЕ править — поменяли текст в приложении, запустили скрипт заново. */
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const SITE = 'https://dinaburga1810.lv';
+global.window = {};
+for (const f of ['spots.js', 'history.js', 'guide.js', 'i18n-lv.js', 'i18n-en.js']) require(path.join(ROOT, f));
+const SPOTS = window.SPOTS_DATA, HIST = window.HISTORY_DATA, GD = window.GUIDE_DATA, I18N = window.I18N;
+const LANGS = ['ru', 'lv', 'en'];
+const FORT = { ru: 'Даугавпилсская крепость', lv: 'Daugavpils cietoksnis', en: 'Daugavpils Fortress' };
+
+// Места: группа приложения → адрес страницы (латиницей, один на все языки — так проще связать языки между собой)
+const PLACES = [
+  ['Михайловские ворота', 'mihaila-varti'],
+  ['Николаевские ворота', 'nikolaja-varti'],
+  ['Александровские ворота', 'aleksandra-varti'],
+  ['Константиновские ворота', 'konstantina-varti'],
+  ['Собор', 'katedrale'],
+  ['Комендантский дом', 'komandanta-maja'],
+  ['Комендантский сад и парк', 'komandanta-darzs'],
+  ['Инженерный арсенал', 'inzenieru-arsenals'],
+  ['Артиллерийский арсенал', 'artilerijas-arsenals'],
+  ['Военный госпиталь', 'kara-hospitalis'],
+  ['Водоподъёмное здание', 'udenstornis'],
+  ['Редюиты и валы', 'reduti-un-vali'],
+  ['Мосты и дороги', 'tilti-un-celi'],
+  ['Улицы и здания', 'ielas-un-ekas'],
+];
+
+const UI = {
+  ru: { site: 'Даугавпилсская крепость — тогда и сейчас', places: 'Места Даугавпилсской крепости', placesD: 'История мест Даугавпилсской крепости: старые фотографии, рассказы и аудиогид. Встаньте туда, где стоял фотограф сто лет назад.',
+        open: '📷 Открыть в приложении', openD: 'Найдите точку, откуда снимал фотограф, и сравните «тогда и сейчас».', photos: 'Старые фотографии', history: 'История', audio: 'Аудиогид', text: 'Текст рассказа', other: 'Другие места крепости', all: 'Все места', app: 'Приложение «Крепость сквозь время»', free: 'Бесплатно, без регистрации, 12 языков.', src: 'Источник фото' },
+  lv: { site: 'Daugavpils cietoksnis — toreiz un tagad', places: 'Daugavpils cietokšņa vietas', placesD: 'Daugavpils cietokšņa vietu vēsture: senas fotogrāfijas, stāsti un audiogids. Nostājies tur, kur pirms simts gadiem stāvēja fotogrāfs.',
+        open: '📷 Atvērt lietotnē', openD: 'Atrodi vietu, no kuras fotografēja fotogrāfs, un salīdzini «toreiz un tagad».', photos: 'Senas fotogrāfijas', history: 'Vēsture', audio: 'Audiogids', text: 'Stāsta teksts', other: 'Citas cietokšņa vietas', all: 'Visas vietas', app: 'Lietotne «Cietoksnis laika gaitā»', free: 'Bez maksas, bez reģistrācijas, 12 valodās.', src: 'Foto avots' },
+  en: { site: 'Daugavpils Fortress — then and now', places: 'Places of Daugavpils Fortress', placesD: 'History of the places of Daugavpils Fortress: old photographs, stories and an audio guide. Stand where the photographer stood a hundred years ago.',
+        open: '📷 Open in the app', openD: 'Find the spot where the photographer stood and compare “then and now”.', photos: 'Old photographs', history: 'History', audio: 'Audio guide', text: 'Transcript', other: 'Other places in the fortress', all: 'All places', app: 'App “Fortress Through Time”', free: 'Free, no sign-up, 12 languages.', src: 'Photo source' },
+};
+
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const D = l => (l === 'ru' ? null : I18N[l]);
+function tr(l, ru) { const d = D(l); if (!d) return ru; return (d.titles && d.titles[ru]) || (d.ui && d.ui[ru]) || ru; }
+function hist(l, g) { const d = D(l); const h = d ? d.history : HIST; return (h.groups && h.groups[g] && h.groups[g].text) || (HIST.groups[g] && HIST.groups[g].text) || []; }
+function stopText(l, s) { return l === 'ru' ? s.text : ((s.texts && s.texts[l]) || ''); }
+function desc(l, g) { const t = hist(l, g).join(' ').replace(/\s+/g, ' '); return t.length > 155 ? t.slice(0, 152).replace(/\s+\S*$/, '').replace(/[.,;:—–\s]+$/, '') + '…' : t; }
+// Те же снимки, что видит посетитель: без скрытых, без периода училища и без снимков с символикой
+const photosOf = g => SPOTS.filter(s => s.group === g && !s.hidden && !s.era && !s.naz && !s.blur).slice(0, 8);
+function geoOf(g) {
+  const st = GD.stops.find(s => s.group === g && s.pos); if (st) return st.pos;
+  const p = SPOTS.filter(s => s.group === g && s.lat); if (!p.length) return null;
+  return [p.reduce((a, s) => a + s.lat, 0) / p.length, p.reduce((a, s) => a + s.lng, 0) / p.length];
+}
+const url = (l, slug) => `${SITE}/${l}/${slug ? slug + '/' : ''}`;
+const appUrl = (l, g) => `/?lang=${l}` + (g ? `&obj=${encodeURIComponent(g)}` : '');
+
+function head(l, title, description, canon, alt, image, ld) {
+  return `<!doctype html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canon}">
+${alt.map(([hl, h]) => `<link rel="alternate" hreflang="${hl}" href="${h}">`).join('\n')}
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${image}">
+<meta name="theme-color" content="#17130f">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header><a class="brand" href="/${l}/">Dinaburga 1810</a><nav>${LANGS.map(x => `<a href="${alt.find(a => a[0] === x)[1].replace(SITE, '')}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</nav></header>
+<main>`;
+}
+const foot = l => `</main>
+<footer><p><b>${esc(UI[l].app)}</b> — ${esc(UI[l].free)}</p><p><a href="${appUrl(l)}">dinaburga1810.lv</a></p></footer>
+</body>
+</html>
+`;
+
+function placePage(l, g, slug, i) {
+  const u = UI[l], name = tr(l, g), d = desc(l, g), ph = photosOf(g), geo = geoOf(g);
+  const stops = GD.stops.filter(s => s.group === g);
+  const img = SITE + '/' + ((stops[0] && stops[0].img) || (ph[0] && ph[0].src) || 'photos/hero.jpg');
+  const alt = LANGS.map(x => [x, url(x, slug)]).concat([['x-default', url('en', slug)]]);
+  const ld = { '@context': 'https://schema.org', '@type': 'TouristAttraction', name, description: d, url: url(l, slug), image: img, inLanguage: l,
+    isPartOf: { '@type': 'TouristAttraction', name: FORT[l], url: SITE + '/' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Daugavpils', addressCountry: 'LV' } };
+  if (geo) ld.geo = { '@type': 'GeoCoordinates', latitude: +geo[0].toFixed(6), longitude: +geo[1].toFixed(6) };
+  const aud = stops.filter(s => s.audio && s.audio[l]);
+  if (aud.length) ld.subjectOf = aud.map(s => ({ '@type': 'AudioObject', name: tr(l, s.title), contentUrl: SITE + '/' + s.audio[l], encodingFormat: 'audio/mpeg', inLanguage: l, transcript: stopText(l, s) || undefined }));
+  let h = head(l, `${name} — ${u.site}`, d, url(l, slug), alt, img, ld);
+  h += `\n<p class="crumbs"><a href="/${l}/">${esc(u.all)}</a></p>\n<h1>${esc(name)}</h1>\n<p class="lead">${esc(d)}</p>\n`;
+  h += `<p class="cta"><a class="btn" href="${appUrl(l, g)}">${esc(u.open)}</a><br><small>${esc(u.openD)}</small></p>\n`;
+  if (ph.length) {
+    h += `<h2>${esc(u.photos)}</h2>\n<div class="grid">\n`;
+    for (const s of ph) h += `<figure><img src="/${s.thumb}" alt="${esc(tr(l, s.title))}${s.year ? ', ' + esc(s.year) : ''}" loading="lazy" width="320" height="240"><figcaption>${esc(tr(l, s.title))}${s.year ? ' · ' + esc(s.year) : ''}</figcaption></figure>\n`;
+    h += `</div>\n`;
+  }
+  const ht = hist(l, g);
+  if (ht.length) { h += `<h2>${esc(u.history)}</h2>\n`; for (const p of ht) h += `<p>${esc(p)}</p>\n`; }
+  for (const s of stops) {
+    const t = stopText(l, s), a = s.audio && s.audio[l];
+    if (!t && !a) continue;
+    h += `<h2>🎧 ${esc(u.audio)}: ${esc(tr(l, s.title))}</h2>\n`;
+    if (a) h += `<audio controls preload="none" src="/${a}"></audio>\n`;
+    if (t) h += `<details><summary>${esc(u.text)}</summary>${t.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}</details>\n`;
+  }
+  h += `<h2>${esc(u.other)}</h2>\n<ul class="others">${PLACES.filter(p => p[0] !== g).map(([g2, s2]) => `<li><a href="/${l}/${s2}/">${esc(tr(l, g2))}</a></li>`).join('')}</ul>\n`;
+  return h + foot(l);
+}
+
+function listPage(l) {
+  const u = UI[l], alt = LANGS.map(x => [x, url(x)]).concat([['x-default', url('en')]]);
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: u.places, itemListElement: PLACES.map(([g, s], i) => ({ '@type': 'ListItem', position: i + 1, url: url(l, s), name: tr(l, g) })) };
+  let h = head(l, `${u.places} — ${u.site}`, u.placesD, url(l), alt, SITE + '/photos/hero.jpg', ld);
+  h += `\n<h1>${esc(u.places)}</h1>\n<p class="lead">${esc(u.placesD)}</p>\n<p class="cta"><a class="btn" href="${appUrl(l)}">${esc(u.open)}</a></p>\n<div class="grid">\n`;
+  for (const [g, s] of PLACES) { const p = photosOf(g)[0]; h += `<a class="card" href="/${l}/${s}/">${p ? `<img src="/${p.thumb}" alt="" loading="lazy" width="320" height="240">` : ''}<span>${esc(tr(l, g))}</span></a>\n`; }
+  return h + `</div>\n` + foot(l);
+}
+
+const out = [];
+for (const l of LANGS) {
+  fs.mkdirSync(path.join(ROOT, l), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, l, 'index.html'), listPage(l)); out.push(url(l));
+  PLACES.forEach(([g, slug], i) => {
+    if (!HIST.groups[g]) throw new Error('нет истории для ' + g);
+    fs.mkdirSync(path.join(ROOT, l, slug), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, l, slug, 'index.html'), placePage(l, g, slug, i)); out.push(url(l, slug));
+  });
+}
+const today = new Date().toISOString().slice(0, 10);
+const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m[1] || ''; return LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
+${out.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod>\n${altOf(u)}\n  </url>`).join('\n')}
+</urlset>
+`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log('страниц:', out.length, '+ sitemap.xml, robots.txt');
