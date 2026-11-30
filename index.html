@@ -1542,6 +1542,83 @@ html[dir="rtl"] #tourClose { right:auto; left:8px; }
 /* Камера и результат: раскладка как у всех (кнопка «Снять» под рукой из настройки), арабский текст внутри — справа налево */
 html[dir="rtl"] #cam, html[dir="rtl"] #result { direction:ltr; }
 html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"] #result :is(p,span,div,button,label,small,b,h2,h3) { unicode-bidi:plaintext; }
+  /* ===== Stage 1 Visual, UX & QA Polish (Dinaburga 1810 v2) ===== */
+  #galRow b, #galEraBtn b, #guideRow b, #guidesRow b, #bookRow b, #eraRow b {
+    display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; color:var(--accent);
+  }
+  #galRow b svg, #galEraBtn b svg, #guideRow b svg, #guidesRow b svg, #bookRow b svg, #eraRow b svg {
+    width:22px; height:22px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; display:block;
+  }
+  .secTitle::before {
+    content:""; display:inline-block; width:10px; height:10px; border-radius:2px; transform:rotate(45deg);
+    background:var(--accent); box-shadow:0 0 0 3px rgba(217,164,65,.18); flex:none;
+  }
+  #list { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  #botNav {
+    background:rgba(16,12,9,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 -8px 24px rgba(0,0,0,.34);
+  }
+  html[data-theme="light"] #botNav { background:rgba(245,239,228,.9); box-shadow:0 -6px 20px rgba(34,27,20,.1); }
+  #map { height:calc(100dvh - 280px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); min-height:260px; }
+  #mapLegend { padding-bottom:18px; }
+  html:not([data-theme="light"]) #map .leaflet-tile-pane { filter:sepia(.26) brightness(.8) contrast(1.06); }
+  .place { transition:transform .14s ease, border-color .18s ease, background .18s ease; }
+  .place:hover { border-color:rgba(217,164,65,.48); background:#231c15; }
+  html[data-theme="light"] .place:hover { background:#faf4e8; }
+  #progTxt, .qrN, .nDist, .ptxt small, #ringN, #ringOf { font-variant-numeric:tabular-nums; }
+  html:not([data-theme="light"]) .mcard {
+    background:#241e17 !important; color:#f2e8d8 !important; border:1px solid rgba(217,164,65,.28) !important; border-radius:14px !important;
+  }
+  html:not([data-theme="light"]) .mcard small { color:#b5a68f !important; }
+  .thanksIcon svg { width:44px; height:44px; stroke:var(--accent); stroke-width:1.65; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ===== Stage 2: Bento Grid, Before/After Slider & 12-Chapter Cinema ===== */
+  .v2-bento { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 14px; }
+  .v2-bento > button { margin:0 !important; width:100%; height:100%; align-content:center; border-radius:16px; transition:transform .14s ease, border-color .18s ease, background .18s ease; }
+  .v2-bento > button:hover { border-color:rgba(217,164,65,.55); transform:translateY(-1px); }
+  .v2-bento > #questRow, .v2-bento > #galRow { grid-column:1 / -1; }
+  @media (max-width:480px) { .v2-bento { grid-template-columns:1fr; } }
+
+  .v2-compare-card { margin:0 0 14px; border-radius:18px; overflow:hidden; border:1px solid rgba(217,164,65,.28); background:#1c1610; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+  html[data-theme="light"] .v2-compare-card { background:#fffdf8; border-color:rgba(179,122,28,.28); box-shadow:0 6px 18px rgba(34,27,20,.08); }
+  .v2-mode-bar { display:flex; gap:6px; padding:8px 12px; background:rgba(0,0,0,.22); border-bottom:1px solid rgba(217,164,65,.18); }
+  html[data-theme="light"] .v2-mode-bar { background:#efe6d6; }
+  .v2-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; min-height:0; border-radius:999px; border:1px solid rgba(217,164,65,.28); background:transparent; color:var(--muted); font:700 12px/1.2 Inter,system-ui,sans-serif; cursor:pointer; }
+  .v2-pill.on { background:var(--accent); color:#1d1608; border-color:var(--accent); }
+  .v2-stage { position:relative; width:100%; aspect-ratio:16/10; max-height:340px; overflow:hidden; background:#0d0a08; user-select:none; touch-action:pan-y; }
+  .v2-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .v2-stage img.v2-old { filter:sepia(.2) contrast(1.04); }
+  .v2-after { position:absolute; inset:0; overflow:hidden; clip-path:inset(0 0 0 52%); }
+  .v2-div { position:absolute; top:0; bottom:0; left:52%; width:2px; background:var(--accent); pointer-events:none; z-index:4; }
+  .v2-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:var(--accent); color:#1d1608; border:2px solid #fffdf8; display:grid; place-items:center; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  .v2-tag { position:absolute; top:10px; z-index:3; padding:4px 9px; border-radius:999px; font:700 11px ui-monospace,monospace; background:rgba(16,12,9,.78); color:#f3eadb; border:1px solid rgba(243,234,219,.2); }
+  .v2-tag.l { left:10px; } .v2-tag.r { right:10px; }
+  .v2-hint { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:3; padding:4px 11px; border-radius:999px; background:rgba(16,12,9,.78); color:#f3eadb; font-size:11.5px; white-space:nowrap; pointer-events:none; border:1px solid rgba(217,164,65,.35); }
+  .v2-range { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:5; }
+  .v2-vstage { position:relative; width:100%; aspect-ratio:16/10; max-height:340px; background:#0b0907; display:none; }
+  .v2-vstage.on { display:block; }
+  .v2-vstage video { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .v2-csec { margin:18px 0 16px; }
+  .v2-chead { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .v2-chead h2 { margin:0; font:700 20px Georgia,serif; color:var(--text); }
+  .v2-chead small { color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .v2-rail { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 0 10px; scrollbar-width:thin; }
+  .v2-ccard { flex:0 0 212px; scroll-snap-align:start; padding:0; border-radius:14px; overflow:hidden; border:1px solid rgba(217,164,65,.24); background:#1c1610; color:var(--text); text-align:left; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; }
+  html[data-theme="light"] .v2-ccard { background:#fffdf8; border-color:rgba(179,122,28,.26); }
+  .v2-cthumb { position:relative; aspect-ratio:16/10; background:#0d0a08; overflow:hidden; }
+  .v2-cthumb video { width:100%; height:100%; object-fit:cover; display:block; }
+  .v2-cplay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:rgba(18,14,10,.78); border:2px solid var(--accent); color:var(--accent); display:grid; place-items:center; }
+  .v2-cep { position:absolute; top:7px; left:7px; padding:2px 7px; border-radius:999px; background:rgba(16,12,9,.82); color:#f3eadb; font:700 10.5px ui-monospace,monospace; border:1px solid rgba(217,164,65,.32); }
+  .v2-cmeta { padding:9px 10px 11px; }
+  .v2-cmeta b { display:block; font:700 13.5px/1.25 Georgia,serif; margin-bottom:2px; }
+  .v2-cmeta small { color:var(--muted); font-size:11.5px; }
+
+  #v2CinemaDlg { width:min(680px, calc(100vw - 24px)); padding:18px; border-radius:18px; border:1px solid rgba(217,164,65,.35); background:var(--panel); color:var(--text); box-shadow:0 16px 40px rgba(0,0,0,.6); }
+  #v2CinemaDlg::backdrop { background:rgba(10,8,6,.76); backdrop-filter:blur(6px); }
+  #v2CinemaDlg video { width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; display:block; margin:10px 0; }
+  .v2-dhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .v2-dnav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -1560,14 +1637,39 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   </header>
   <div id="subBar" hidden><button type="button" id="subBack" aria-label="Назад">‹</button><h2 id="subTitle"></h2></div>
   <div id="home">
+    <div class="v2-compare-card" id="v2Showcase">
+      <div class="v2-mode-bar" role="tablist">
+        <button type="button" class="v2-pill on" id="v2ModeCmp" role="tab" aria-selected="true">1918 ↔ 2026</button>
+        <button type="button" class="v2-pill" id="v2ModeVid" role="tab" aria-selected="false">▶ Живая хроника 1810</button>
+      </div>
+      <div class="v2-stage" id="v2CmpStage">
+        <img class="v2-old" src="photos/nikolaja-1918.jpg" alt="Николаевские ворота, 1918 год">
+        <div class="v2-after" id="v2After"><img src="photos/nikolaja-2026.jpg" alt="Николаевские ворота, 2026 год"></div>
+        <span class="v2-tag l">1918 · Двинск</span>
+        <span class="v2-tag r">2026 · Сегодня</span>
+        <div class="v2-div" id="v2Div"><div class="v2-knob" aria-hidden="true">↔</div></div>
+        <span class="v2-hint">Потяните шторку · Николаевские ворота</span>
+        <input class="v2-range" id="v2Range" type="range" min="5" max="95" value="52" aria-label="Сравнение 1918 и 2026">
+      </div>
+      <div class="v2-vstage" id="v2VidStage">
+        <video id="v2HeroVid" muted loop playsinline preload="none" poster="photos/nikolaja-1918.jpg"><source src="videos/12-procession-rampart.mp4" type="video/mp4"></video>
+        <span class="v2-tag l">1810–1812 · Ожившая история</span>
+      </div>
+    </div>
     <div id="nearCard" hidden></div>
     <div id="tourStrip" hidden><button type="button" id="tourStripGo">❓ Как пользоваться (10 шагов)</button><button type="button" id="tourStripX" aria-label="Закрыть">✕</button></div>
-    <button type="button" id="questRow" hidden></button>
-    <button type="button" id="galRow"><b>🖼️</b><span class="gT"></span><small class="gN"></small></button>
-    <button type="button" id="guideRow"><b>🎧</b><span class="gT"></span><small class="gN"></small></button>
-    <button type="button" id="guidesRow"><b>🧭</b><span class="gT"></span><small class="gN"></small></button>
-    <button type="button" id="bookRow"><b>📖</b><span class="gT"></span><small class="gN"></small></button>
-    <button type="button" id="eraRow"><b>✈️</b><span class="gT"></span><small class="gN"></small></button>
+    <div class="v2-bento">
+      <button type="button" id="questRow" hidden></button>
+      <button type="button" id="galRow"><b><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+      <button type="button" id="guideRow"><b><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+      <button type="button" id="guidesRow"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+      <button type="button" id="bookRow"><b><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+      <button type="button" id="eraRow"><b><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+    </div>
+    <section class="v2-csec" id="v2CinemaSec" aria-label="Ожившая хроника 1810–1812">
+      <div class="v2-chead"><h2>Ожившая хроника 1810–1812</h2><small>12 видео-глав</small></div>
+      <div class="v2-rail" id="v2Rail"></div>
+    </section>
     <div id="progLine"><span class="pBar"><i id="progFill"></i></span><span id="progTxt"></span></div>
     <div id="installBox" hidden>
       <button id="installBtn" class="main">Скачать на телефон</button>
@@ -2972,7 +3074,7 @@ function renderGallery() {
   // Период училища — отдельно, через то же предупреждение, что и на главной
   if (!$('eraRow').hidden) {
     const er = document.createElement('button'); er.type = 'button'; er.className = 'galEra'; er.id = 'galEraBtn';
-    er.innerHTML = '<b>✈️</b><span class="gT"></span><small class="gN"></small>';
+    er.innerHTML = '<b><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></b><span class="gT"></span><small class="gN"></small>';
     er.querySelector('.gT').textContent = T(ERA);
     er.querySelector('.gN').textContent = T('Снимки этого периода открываются отдельно, после короткого пояснения');
     er.onclick = () => $('eraRow').onclick();
@@ -2986,7 +3088,7 @@ function renderEraRow() {
   // По-русски — правильное окончание: 1 снимок, 2 снимка, 5 снимков (другие языки берут перевод как есть)
   const ruSn = k => (k % 10 === 1 && k % 100 !== 11) ? 'снимок' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? 'снимка' : 'снимков';
   let eraN = Tf('Советский период · курсанты и казармы · {n} снимков', { n });
-  if ((window.LANG || 'ru') === 'ru') eraN = eraN.replace(/снимков$/, ruSn(n));
+  if (String(window.LANG || (typeof lang === 'string' ? lang : 'ru')).startsWith('ru')) eraN = eraN.replace(/снимков$/, ruSn(n));
   $('eraRow').querySelector('.gN').textContent = eraN;
 }
 $('eraRow').onclick = () => {
@@ -3256,7 +3358,9 @@ function askDonateThen(kind, go) {
   if (typeof DONATE_URL !== 'string' || !DONATE_URL) { go(); return; }
   $('dlAskText').textContent = kind === 'ebook' ? T('Книга бесплатная. Если она вам нравится, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.') : kind === 'book' ? T('Аудиокнига бесплатная. Если она вам нравится, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.') : T('Аудиогид бесплатный. Если он вам полезен, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.');
   $('dlAskDonate').href = DONATE_URL;
-  $('dlAskDlg').querySelector('.thanksIcon').textContent = kind === 'ebook' ? '📖' : '🎧';
+  $('dlAskDlg').querySelector('.thanksIcon').innerHTML = kind === 'ebook'
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>';
   dlAskNext = go; track('feature', 'dl_ask_' + kind);
   navPush(); $('dlAskDlg').showModal();
 }
@@ -3785,6 +3889,7 @@ async function renderMap() {
     } });
     new PlanCtl().addTo(lmap);
   }
+  requestAnimationFrame(() => lmap && lmap.invalidateSize());
   setTimeout(() => {
     lmap.invalidateSize();
     if (mapFocus && mapFocus.spot) {
@@ -3801,6 +3906,7 @@ async function renderMap() {
     }
     drawPins();
   }, 60);
+  setTimeout(() => lmap && lmap.invalidateSize(), 280);
   if (!lmap._pinsHooked) { lmap.on('zoomend', drawPins); lmap.on('popupclose', () => setTimeout(drawPins, 0)); lmap._pinsHooked = true; }
   drawPins();
 }
@@ -4827,7 +4933,7 @@ async function updateShotStats() {
     el.textContent = `📷 Снимков всего: ${s.shots} · за 30 дней: ${s.shots30}`;
   } catch { /* без сети */ }
 }
-$('aboutLink').onclick = () => { navPush(); $('setDlg').showModal(); $('about').open = true; setTimeout(() => $('about').scrollIntoView({ block: 'start' }), 50); };
+$('aboutLink').onclick = () => { navPush(); $('setDlg').showModal(); $('about').open = true; setTimeout(() => $('about').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); };
 $('factsDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
 $('factsForm').onsubmit = async e => {
   e.preventDefault();
@@ -5856,6 +5962,78 @@ if (!new URLSearchParams(location.search).get('spot') && !FROM_PLACE) setTimeout
 if (document.documentElement.dir === 'rtl') {
   [['subBack', '›']].forEach(([id, ch]) => { const b = document.getElementById(id); if (b) b.textContent = ch; });
 }
+</script>
+<dialog id="v2CinemaDlg" aria-labelledby="v2DlgTitle">
+  <div class="v2-dhead">
+    <div><div id="v2DlgMeta" style="font:700 12px ui-monospace,monospace;color:var(--accent);"></div><h3 id="v2DlgTitle" style="margin:2px 0 0;font:700 19px Georgia,serif;"></h3></div>
+    <button type="button" id="v2DlgClose" aria-label="Закрыть" style="padding:6px 12px;">✕</button>
+  </div>
+  <video id="v2DlgVid" controls playsinline></video>
+  <p id="v2DlgCap" style="margin:0;font-size:14px;color:var(--muted);"></p>
+  <div class="v2-dnav">
+    <button type="button" id="v2DlgPrev">← Предыдущая</button>
+    <span id="v2DlgCnt" style="font:600 12px ui-monospace,monospace;color:var(--muted);"></span>
+    <button type="button" id="v2DlgNext" class="main">Следующая →</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  if (typeof translateDom === 'function') translateDom(document.getElementById('v2CinemaDlg')); // диалог стоит ниже первого перевода страницы
+  const rng = document.getElementById('v2Range'), aft = document.getElementById('v2After'), dv = document.getElementById('v2Div');
+  if (rng && aft && dv) {
+    const upd = v => { aft.style.clipPath = 'inset(0 0 0 ' + v + '%)'; dv.style.left = v + '%'; };
+    rng.addEventListener('input', e => upd(e.target.value)); upd(rng.value);
+  }
+  const bCmp = document.getElementById('v2ModeCmp'), bVid = document.getElementById('v2ModeVid');
+  const sCmp = document.getElementById('v2CmpStage'), sVid = document.getElementById('v2VidStage'), hVid = document.getElementById('v2HeroVid');
+  if (bCmp && bVid && sCmp && sVid && hVid) {
+    bCmp.onclick = () => { bCmp.classList.add('on'); bVid.classList.remove('on'); sCmp.style.display = ''; sVid.classList.remove('on'); hVid.pause(); };
+    bVid.onclick = () => { bVid.classList.add('on'); bCmp.classList.remove('on'); sCmp.style.display = 'none'; sVid.classList.add('on'); hVid.play().catch(() => {}); };
+  }
+  const CH = [
+    { no:'01', y:'1810', f:'01-surveyor-river.mp4', t:'Разведка берега Даугавы', d:'Военный топограф осматривает излучину реки для будущей крепости.' },
+    { no:'02', y:'1810', f:'02-surveyor-stake.mp4', t:'Закладка границ крепости', d:'Первые колья разметки по указу Александра I о строительстве Динабургской крепости.' },
+    { no:'03', y:'1810', f:'03-engineer-desk.mp4', t:'Чертёж бастионов', d:'Инженер сверяет топографическую съёмку и план восьми бастионов.' },
+    { no:'04', y:'1810–1811', f:'04-workers-fortress.mp4', t:'Первые укрепления', d:'Тысячи рабочих и солдат возводят земляные валы и рвы.' },
+    { no:'05', y:'1811', f:'05-mason-limestone.mp4', t:'Каменщик и известняк', d:'Ручная обработка каменных блоков для облицовки эскарпов и ворот.' },
+    { no:'06', y:'1812', f:'06-pontoon-bridge.mp4', t:'Понтонный мост через Даугаву', d:'Наплавная переправа соединяет цитадель с предмостным укреплением.' },
+    { no:'07', y:'1812', f:'07-cavalry-officer.mp4', t:'Кавалерийский офицер у реки', d:'Наблюдение за подходами к переправе накануне июльских боёв 1812 года.' },
+    { no:'08', y:'Июль 1812', f:'08-french-cavalry.mp4', t:'Французская кавалерия у Даугавы', d:'Передовые разъезды корпуса маршала Удино выходят к предмостному укреплению.' },
+    { no:'09', y:'1812', f:'09-officer-dispatch.mp4', t:'Донесение в полевом шатре', d:'Срочные депеши из штаба гарнизона о ходе обороны переправы.' },
+    { no:'10', y:'1812', f:'10-commander-troops.mp4', t:'Смотр гарнизона Динабурга', d:'Комендант крепости проверяет готовность войск на бастионах.' },
+    { no:'11', y:'1813+', f:'11-workers-embankments.mp4', t:'Усиление валов после 1812', d:'После войны строительство продолжается с новым размахом.' },
+    { no:'12', y:'XIX век', f:'12-procession-rampart.mp4', t:'Шествие на валах крепости', d:'Гарнизонная жизнь и прохождение вдоль бастионов Динабургской крепости.' }
+  ];
+  const rail = document.getElementById('v2Rail'), dlg = document.getElementById('v2CinemaDlg'), vid = document.getElementById('v2DlgVid');
+  const mEl = document.getElementById('v2DlgMeta'), tEl = document.getElementById('v2DlgTitle'), cEl = document.getElementById('v2DlgCap'), nEl = document.getElementById('v2DlgCnt');
+  let cur = 0;
+  function openCh(i) {
+    cur = (i + CH.length) % CH.length; const ch = CH[cur];
+    mEl.textContent = Tf('Глава {n} / {total}', { n: ch.no, total: CH.length }) + ' · ' + T(ch.y);
+    tEl.textContent = T(ch.t); cEl.textContent = T(ch.d); nEl.textContent = (cur + 1) + ' / ' + CH.length;
+    vid.src = 'videos/' + ch.f;
+    if (!dlg.open) dlg.showModal();
+    vid.play().catch(() => {});
+  }
+  function closeCh() { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.open) dlg.close(); }
+  if (rail) {
+    CH.forEach((ch, idx) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'v2-ccard';
+      b.innerHTML = '<div class="v2-cthumb"><video muted playsinline preload="metadata" src="videos/' + ch.f + '#t=0.5"></video><span class="v2-cep">' + ch.no + ' · ' + T(ch.y) + '</span><span class="v2-cplay">▶</span></div><div class="v2-cmeta"><b>' + T(ch.t) + '</b><small>' + T('Смотреть эпизод') + '</small></div>';
+      b.onclick = () => openCh(idx); rail.appendChild(b);
+    });
+  }
+  document.getElementById('v2DlgClose').onclick = closeCh;
+  document.getElementById('v2DlgPrev').onclick = () => openCh(cur - 1);
+  document.getElementById('v2DlgNext').onclick = () => openCh(cur + 1);
+  dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeCh(); });
+  document.addEventListener('keydown', e => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') openCh(cur - 1);
+    if (e.key === 'ArrowRight') openCh(cur + 1);
+  });
+})();
 </script>
 </body>
 </html>

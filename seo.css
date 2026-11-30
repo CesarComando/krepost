@@ -1,9 +1,9 @@
 /* Оформление статических страниц мест (ru/, lv/, en/) — tools/seo/make_pages.js. Цвета как в приложении (тёмная тема). */
-:root { --bg:#17130f; --panel:#1c1610; --text:#efe6d4; --muted:#b8a98f; --gold:#d9a441; --line:rgba(217,164,65,.3); }
-@media (prefers-color-scheme: light) { :root { --bg:#fbf8f6; --panel:#fff; --text:#2a1a1a; --muted:#7a6262; --gold:#b6162c; --line:rgba(182,22,44,.25); } }
+:root { --bg:#16120e; --panel:#221c16; --text:#f3eadb; --muted:#b5a68f; --gold:#d9a441; --brick:#b84a3e; --line:rgba(217,164,65,.28); }
+@media (prefers-color-scheme: light) { :root { --bg:#f5efe4; --panel:#fffdf8; --text:#221b14; --muted:#6e5f4e; --gold:#b37a1c; --brick:#8f2f26; --line:rgba(179,122,28,.28); } }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:1; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); z-index:10; }
 header .brand { font:700 20px Georgia,"Times New Roman",serif; color:var(--text); text-decoration:none; }
 header nav a { margin-left:6px; padding:6px 10px; border-radius:999px; color:var(--muted); text-decoration:none; font-weight:600; font-size:15px; }
 header nav a[aria-current] { background:var(--gold); color:var(--bg); }
