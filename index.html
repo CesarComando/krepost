@@ -2782,7 +2782,7 @@ function renderGuideRow() {
    добавить в INFO_EXTRA, когда Дайнис подтвердит.
    Уточнено в тот же день: транспорт и бесплатная парковка у музея — rothkomuseum.com/en/for-rothko-center-visitors/how-to-reach/;
    туалеты и доступность — …/availability; часы центра посетителей — visitdaugavpils.lv (изм. 10.09.2026); кафе 10–22 — visitdaugavpils.lv/en/turisma-objekts/kafejnica-arsenals/.
-   Магазин в крепости и точные координаты стоянки — не найдены. */
+   Магазин в крепости — не найден. Стоянка у Центра Ротко: 55°52'58.8"N 26°29'50.6"E (55.883000, 26.497389) — точка от Дайниса 30.11.2026. */
 const INFO_CENTER = { lat: 55.883883, lng: 26.495869 };
 const INFO_EXTRA = []; // [{ h: 'Парковка', p: '…', href: '…', a: '…' }] — после проверки на месте
 function renderGuidesRow() {
@@ -2827,7 +2827,7 @@ $('guidesRow').onclick = () => {
       T('Парковка: у Центра Ротко — бесплатная стоянка для машин и автобусов; во дворе есть место для велосипедов.')
     ], [
       [`https://www.google.com/maps/dir/?api=1&destination=${q}`, '🧭 ' + T('Маршрут до крепости'), 'route'],
-      ['https://www.google.com/maps/search/?api=1&query=55.883766,26.497355', '🅿️ ' + T('Парковка у Центра Ротко на карте'), 'parking'],
+      ['https://www.google.com/maps/search/?api=1&query=55.883000,26.497389', '🅿️ ' + T('Парковка у Центра Ротко на карте'), 'parking'],
       ['http://satiksme.daugavpils.lv/autobusu-kustibu-saraksts', '🚌 ' + T('Расписание городских автобусов'), 'bus_city'],
       ['http://satiksme.daugavpils.lv/tramvaju-kustibu-saraksts', '🚋 ' + T('Расписание трамваев'), 'tram'],
       ['https://www.autoosta.lv', '🚍 ' + T('Междугородние автобусы: autoosta.lv'), 'bus']]),
