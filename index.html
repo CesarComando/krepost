@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,9 +11,13 @@
 <meta name="theme-color" content="#17130f">
 <!-- Описание и картинка для поиска Google и для превью ссылки в Facebook, WhatsApp, Telegram -->
 <meta name="description" content="Daugavpils cietoksnis toreiz un tagad: vecas fotogrāfijas kartē, kamera «toreiz / tagad», audiogids. Daugavpils Fortress then and now: old photos on a map, then-and-now camera, audio guide. Free.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dinaburga 1810 — Daugavpils cietoksnis toreiz un tagad","url":"https://dinaburga1810.lv/","applicationCategory":"TravelApplication","operatingSystem":"Any (web, PWA)","inLanguage":["ru","lv","en","lt","pl","de","cs","et","fr","it","es","zh","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"about":{"@id":"https://dinaburga1810.lv/#fortress"}},{"@type":"TouristAttraction","@id":"https://dinaburga1810.lv/#fortress","name":"Daugavpils cietoksnis / Daugavpils Fortress","url":"https://dinaburga1810.lv/en/","geo":{"@type":"GeoCoordinates","latitude":55.8839,"longitude":26.4959},"address":{"@type":"PostalAddress","streetAddress":"Nikolaja iela 5","addressLocality":"Daugavpils","postalCode":"LV-5401","addressCountry":"LV"},"isAccessibleForFree":true,"publicAccess":true}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dinaburga 1810 — Daugavpils cietoksnis toreiz un tagad","url":"https://dinaburga1810.lv/","applicationCategory":"TravelApplication","operatingSystem":"Any (web, PWA)","inLanguage":["ru","lv","en","lt","pl","de","cs","et","fr","it","es","zh","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"about":{"@id":"https://dinaburga1810.lv/#fortress"}},{"@type":"TouristAttraction","@id":"https://dinaburga1810.lv/#fortress","name":"Daugavpils cietoksnis / Daugavpils Fortress","url":"https://dinaburga1810.lv/","geo":{"@type":"GeoCoordinates","latitude":55.8839,"longitude":26.4959},"address":{"@type":"PostalAddress","streetAddress":"Nikolaja iela 5","addressLocality":"Daugavpils","postalCode":"LV-5401","addressCountry":"LV"},"isAccessibleForFree":true,"publicAccess":true}]}</script>
 <meta name="google-site-verification" content="xfYfbz1NNkMbkl8XwLBh0qIHtIGnfbegGRiwQGe3iTY" />
 <link rel="canonical" href="https://dinaburga1810.lv/">
+<link rel="alternate" hreflang="x-default" href="https://dinaburga1810.lv/">
+<link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/">
+<link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/">
+<link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dinaburga 1810">
 <meta property="og:title" content="Dinaburga 1810 — Daugavpils cietoksnis toreiz un tagad">
@@ -963,7 +967,7 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #botNav .tab.on::after { content:""; position:absolute; bottom:-2px; left:28%; right:28%; height:3px; border-radius:2px; background:#f3c650; }
 
   #mapView { margin:0; }
-  #map { height:calc(100dvh - 205px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); min-height:280px; background:#2a231b; }
+  #map { height:calc(100dvh - 250px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); min-height:280px; background:#2a231b; }
   #mapBar { display:flex; align-items:center; gap:10px; padding:10px 16px 4px; }
   #locBtn { flex:none; min-height:0; padding:9px 14px; border-radius:12px; background:linear-gradient(#f4c64b,#d9a52c); color:#2b1d08; font:700 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
   #mapInfo { color:var(--muted); font-size:13px; }
@@ -1543,7 +1547,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 
 <section id="list" class="screen">
   <header id="hero">
-    <img id="heroImg" src="photos/hero.jpg" alt="" fetchpriority="high">
+    <img id="heroImg" src="photos/hero.jpg" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
     <div id="heroTop">
       <div id="langBox"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Valoda / Язык / Language">🌐 <b id="langCur">RU</b> ▾</button><div id="langList" role="listbox" hidden></div></div>
       <button type="button" id="setOpen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -1558,7 +1562,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <div id="nearCard" hidden></div>
     <div id="tourStrip" hidden><button type="button" id="tourStripGo">❓ Как пользоваться (10 шагов)</button><button type="button" id="tourStripX" aria-label="Закрыть">✕</button></div>
     <button type="button" id="questRow" hidden></button>
-    <button type="button" id="galRow"><b>🖼</b><span class="gT"></span><small class="gN"></small></button>
+    <button type="button" id="galRow"><b>🖼️</b><span class="gT"></span><small class="gN"></small></button>
     <button type="button" id="guideRow"><b>🎧</b><span class="gT"></span><small class="gN"></small></button>
     <button type="button" id="guidesRow"><b>🧭</b><span class="gT"></span><small class="gN"></small></button>
     <button type="button" id="bookRow"><b>📖</b><span class="gT"></span><small class="gN"></small></button>
@@ -1925,6 +1929,12 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <script src="i18n.js"></script>
 <script>
 translateDom(document.body); // язык: i18n.js
+/* Заголовок вкладки и описание для поиска — на языке приложения (30.11.2026, по аудиту SEO) */
+(function () {
+  document.title = 'Dinaburga 1810 — ' + T('Крепость сквозь время');
+  var m = document.querySelector('meta[name="description"]');
+  if (m) m.content = T('Найди в Даугавпилсской крепости место со старой фотографии и встань точно туда, откуда снимал фотограф.');
+})();
 /* Выбор языка: кнопка 🌐 открывает список. Названия языков — на самих языках. */
 (() => {
   const NAMES = { lv: 'Latviešu', en: 'English', ru: 'Русский', lt: 'Lietuvių', et: 'Eesti', pl: 'Polski', de: 'Deutsch', cs: 'Čeština', fr: 'Français', it: 'Italiano', es: 'Español', zh: '中文', ar: 'العربية' };
@@ -2638,11 +2648,11 @@ function renderNear() {
   box.hidden = !n; box.replaceChildren();
   if (!n) return;
   const s = n.spot, head = document.createElement('div'); head.className = 'nHead';
-  const lbl = document.createElement('span'); lbl.className = 'nLbl'; lbl.textContent = T(n.route ? (n.first ? 'Начните отсюда — дальний вид на Михайловские ворота' : 'Следующая точка маршрута') : n.d == null ? 'Следующая точка' : 'Ближайшая точка');
+  const lbl = document.createElement('span'); lbl.className = 'nLbl'; lbl.textContent = T(n.route ? (n.first ? 'Начните отсюда' : 'Следующая точка маршрута') : n.d == null ? 'Следующая точка' : 'Ближайшая точка');
   head.append(lbl);
   if (n.d != null) { const d = document.createElement('span'); d.className = 'nDist'; const min = Math.max(1, Math.round(n.d / 80)); d.textContent = n.d < 1000 ? Tf('≈ {m} м · {min} мин', { m: Math.round(n.d / 10) * 10, min }) : Tf('≈ {m} км · {min} мин', { m: (n.d / 1000).toFixed(1), min }); head.append(d); }
   const body = document.createElement('button'); body.type = 'button'; body.className = 'nBody';
-  const img = document.createElement('img'); img.src = s.thumb || s.src; img.alt = ''; img.decoding = 'async';
+  const img = document.createElement('img'); img.src = s.thumb || s.src; img.alt = s.title || ''; img.decoding = 'async';
   const txt = document.createElement('span');
   const b = document.createElement('b'); b.textContent = s.title;
   const m = document.createElement('small'); m.textContent = [yearT(s.year), spotNo(s) ? Tf('снимок №{n}', { n: spotNo(s) }) : ''].filter(Boolean).join(' · ');
@@ -2691,7 +2701,7 @@ function renderHome() {
     row.type = 'button';
     row.className = 'ptile' + (name === ALL ? ' all' : '');
     const img = document.createElement('img');
-    img.src = pic.thumb || pic.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.src = pic.thumb || pic.src; img.alt = pic.title || ''; img.loading = 'lazy'; img.decoding = 'async';
     const b = document.createElement('b'); b.textContent = name === ALL ? T('Все места') : T(name);
     const m = document.createElement('small');
     m.textContent = Tf('{a} из {b}', { a: done, b: list.length });
@@ -2972,7 +2982,11 @@ function renderEraRow() {
   const n = allSpots().filter(s => s.era && !s.hidden && !hiddenIds.includes(s.id)).length;
   $('eraRow').hidden = !n;
   $('eraRow').querySelector('.gT').textContent = T(ERA);
-  $('eraRow').querySelector('.gN').textContent = Tf('Советский период · курсанты и казармы · {n} снимков', { n });
+  // По-русски — правильное окончание: 1 снимок, 2 снимка, 5 снимков (другие языки берут перевод как есть)
+  const ruSn = k => (k % 10 === 1 && k % 100 !== 11) ? 'снимок' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? 'снимка' : 'снимков';
+  let eraN = Tf('Советский период · курсанты и казармы · {n} снимков', { n });
+  if ((window.LANG || 'ru') === 'ru') eraN = eraN.replace(/снимков$/, ruSn(n));
+  $('eraRow').querySelector('.gN').textContent = eraN;
 }
 $('eraRow').onclick = () => {
   track('feature', 'era');
@@ -3241,6 +3255,7 @@ function askDonateThen(kind, go) {
   if (typeof DONATE_URL !== 'string' || !DONATE_URL) { go(); return; }
   $('dlAskText').textContent = kind === 'ebook' ? T('Книга бесплатная. Если она вам нравится, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.') : kind === 'book' ? T('Аудиокнига бесплатная. Если она вам нравится, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.') : T('Аудиогид бесплатный. Если он вам полезен, поддержите проект любой суммой — она пойдёт на развитие приложения и связанные расходы.');
   $('dlAskDonate').href = DONATE_URL;
+  $('dlAskDlg').querySelector('.thanksIcon').textContent = kind === 'ebook' ? '📖' : '🎧';
   dlAskNext = go; track('feature', 'dl_ask_' + kind);
   navPush(); $('dlAskDlg').showModal();
 }
@@ -3536,7 +3551,7 @@ function renderObj() {
     const gi = document.createElement('div'); gi.className = 'oIll';
     for (const s of ill) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'oIllItem';
-      const im = document.createElement('img'); im.src = s.thumb || s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      const im = document.createElement('img'); im.src = s.thumb || s.src; im.alt = s.title || ''; im.loading = 'lazy'; im.decoding = 'async';
       const t = document.createElement('span'); t.textContent = [s.title, s.year].filter(Boolean).join(', ');
       b.append(im, t);
       b.onclick = () => openIllus(s);
@@ -3558,7 +3573,7 @@ function renderObj() {
     grid.replaceChildren();
     for (const s of sel) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'oPic' + (found.includes(s.id) ? ' been' : '');
-      const im = document.createElement('img'); im.src = s.thumb || s.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      const im = document.createElement('img'); im.src = s.thumb || s.src; im.alt = s.title || ''; im.loading = 'lazy'; im.decoding = 'async';
       const y = document.createElement('span'); y.textContent = s.year || '—';
       b.append(im, y);
       b.onclick = () => openSpot(s);
@@ -3729,6 +3744,8 @@ async function renderMap() {
   if (view !== 'map') return;
   if (!lmap) {
     lmap = L.map('map', { zoomControl: true, attributionControl: true }).setView([55.8838, 26.4985], 15);
+    // Карта показывается из скрытого блока: при любом изменении размера пересчитать плитки (иначе часть карты пустая)
+    try { new ResizeObserver(() => lmap && lmap.invalidateSize()).observe($('map')); } catch (e) {}
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap', crossOrigin: true }).addTo(lmap);
     markLayer = L.layerGroup().addTo(lmap);
     // Первое открытие: вписать в экран все точки снимков
@@ -3870,7 +3887,7 @@ function mapPopup(list, near) {
   here.append(hb, hm); box.append(here);
   for (const s of list) {
     const row = document.createElement('div'); row.className = 'mrow';
-    const img = document.createElement('img'); img.src = s.thumb || s.src; img.alt = '';
+    const img = document.createElement('img'); img.src = s.thumb || s.src; img.alt = s.title || '';
     const t = document.createElement('div');
     const b = document.createElement('b'); b.textContent = s.title;
     const y = document.createElement('small'); y.textContent = [s.year, T(groupOf(s))].filter(Boolean).join(' · ');
@@ -4161,6 +4178,7 @@ function tourShow(i) {
 $('tourNext').onclick = () => { if (tourI >= TOUR_STEPS.length - 1) tourEnd(true); else tourShow(tourI + 1); };
 $('tourBack').onclick = () => { if (tourI > 0) tourShow(tourI - 1); };
 $('tourClose').onclick = () => tourEnd(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tour').hidden) tourEnd(false); });
 $('tourAgain').onclick = () => { $('setDlg').close(); startTour(); };
 addEventListener('resize', () => { if (tourI >= 0) tourShow(tourI); });
 addEventListener('scroll', () => { if (tourI >= 0 && tourPlace) tourPlace(); }, { capture: true, passive: true });
@@ -4178,7 +4196,7 @@ function renderMosaicList(box) {
   const grid = document.createElement('div'); grid.className = 'mgrid';
   for (const m of mosaicList()) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'mcard';
-    const img = document.createElement('img'); img.src = m.s.thumb || m.s.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    const img = document.createElement('img'); img.src = m.s.thumb || m.s.src; img.alt = m.s.title || ''; img.loading = 'lazy'; img.decoding = 'async';
     const t = document.createElement('b'); t.textContent = m.s.title;
     const y = document.createElement('small'); const rec = st[m.id] || {};
     y.textContent = (m.s.year ? yearT(m.s.year) : '') + (rec.pos && !rec.done ? ' · ' + T('начата') : '');
@@ -4510,7 +4528,7 @@ function renderHistory(spot) {
       const gi = document.createElement('div'); gi.className = 'oIll';
       for (const sp of l) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'oIllItem';
-        const im = document.createElement('img'); im.src = sp.thumb || sp.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+        const im = document.createElement('img'); im.src = sp.thumb || sp.src; im.alt = sp.title || ''; im.loading = 'lazy'; im.decoding = 'async';
         const t = document.createElement('span'); t.textContent = [sp.title, sp.year].filter(Boolean).join(', ');
         b.append(im, t); b.onclick = () => openIllus(sp); gi.append(b);
       }
@@ -4808,7 +4826,7 @@ async function updateShotStats() {
     el.textContent = `📷 Снимков всего: ${s.shots} · за 30 дней: ${s.shots30}`;
   } catch { /* без сети */ }
 }
-$('aboutLink').onclick = () => { navPush(); $('setDlg').showModal(); $('about').open = true; };
+$('aboutLink').onclick = () => { navPush(); $('setDlg').showModal(); $('about').open = true; setTimeout(() => $('about').scrollIntoView({ block: 'start' }), 50); };
 $('factsDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
 $('factsForm').onsubmit = async e => {
   e.preventDefault();

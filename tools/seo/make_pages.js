@@ -45,7 +45,22 @@ const D = l => (l === 'ru' ? null : I18N[l]);
 function tr(l, ru) { const d = D(l); if (!d) return ru; return (d.titles && d.titles[ru]) || (d.ui && d.ui[ru]) || ru; }
 function hist(l, g) { const d = D(l); const h = d ? d.history : HIST; return (h.groups && h.groups[g] && h.groups[g].text) || (HIST.groups[g] && HIST.groups[g].text) || []; }
 function stopText(l, s) { return l === 'ru' ? s.text : ((s.texts && s.texts[l]) || ''); }
-function desc(l, g) { const t = hist(l, g).join(' ').replace(/\s+/g, ' '); return t.length > 155 ? t.slice(0, 152).replace(/\s+\S*$/, '').replace(/[.,;:—–\s]+$/, '') + '…' : t; }
+// Описание для Google: целые предложения, не длиннее ~160 знаков (без обрыва на середине)
+function desc(l, g) {
+  const t = hist(l, g).join(' ').replace(/\s+/g, ' ').trim();
+  const sent = t.match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)/g) || [t];
+  let out = '';
+  for (const x of sent) { const n = (out + ' ' + x.trim()).trim(); if (n.length > 160 && out) break; out = n; }
+  if (out.length > 200) out = out.slice(0, 197).replace(/[\s,;:—–]+\S*$/, '') + '…';
+  return out;
+}
+// Год на языке страницы (как yearT в i18n.js): «ок. 1910» → «c. 1910», «1920-е» → «1920s»
+const APPROX = { lv: 'ap. ', en: 'c. ' }, DECADE = { lv: d => d + '. gadi', en: d => d + 's' }, BEFORE = { lv: d => 'līdz ' + d, en: d => 'before ' + d };
+function yr(l, y) {
+  if (!y || l === 'ru') return y;
+  const t = tr(l, y); if (t !== y) return t;
+  return String(y).replace(/^ок\. /, APPROX[l]).replace(/^до (\d{4})/, (m, d) => BEFORE[l](d)).replace(/(\d{4})-е/g, (m, d) => DECADE[l](d));
+}
 // Те же снимки, что видит посетитель: без скрытых, без периода училища и без снимков с символикой
 const photosOf = g => SPOTS.filter(s => s.group === g && !s.hidden && !s.era && !s.naz && !s.blur).slice(0, 8);
 function geoOf(g) {
@@ -102,7 +117,7 @@ function placePage(l, g, slug, i) {
   h += `<p class="cta"><a class="btn" href="${appUrl(l, g)}">${esc(u.open)}</a><br><small>${esc(u.openD)}</small></p>\n`;
   if (ph.length) {
     h += `<h2>${esc(u.photos)}</h2>\n<div class="grid">\n`;
-    for (const s of ph) h += `<figure><img src="/${s.thumb}" alt="${esc(tr(l, s.title))}${s.year ? ', ' + esc(s.year) : ''}" loading="lazy" width="320" height="240"><figcaption>${esc(tr(l, s.title))}${s.year ? ' · ' + esc(s.year) : ''}</figcaption></figure>\n`;
+    for (const s of ph) h += `<figure><img src="/${s.thumb}" alt="${esc(tr(l, s.title))}${s.year ? ', ' + esc(yr(l, s.year)) : ''}" loading="lazy" width="320" height="240"><figcaption>${esc(tr(l, s.title))}${s.year ? ' · ' + esc(yr(l, s.year)) : ''}</figcaption></figure>\n`;
     h += `</div>\n`;
   }
   const ht = hist(l, g);
