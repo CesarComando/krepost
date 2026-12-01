@@ -137,6 +137,125 @@
     font-size: 0.9rem;
   }
 
+  /* ── 1. Persistent Roman-Numeral Chapter Rail (Shopify Editions motif) ── */
+  .roman-rail {
+    position: fixed;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    padding: 0.55rem 0.45rem;
+    background: rgba(23, 19, 15, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--arch-border);
+    border-radius: var(--arch-radius);
+  }
+
+  .roman-rail a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sc-ink-soft);
+    padding: 0.15rem 0.2rem;
+    transition: color 150ms var(--sc-ease-out);
+  }
+
+  .roman-rail__flyout {
+    position: absolute;
+    right: calc(100% + 0.45rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.55rem;
+    background: rgba(23, 19, 15, 0.94);
+    border: 1px solid var(--arch-border-hi);
+    border-radius: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 150ms var(--sc-ease-out), transform 150ms var(--sc-ease-out);
+  }
+
+  .roman-rail__dots {
+    width: 18px;
+    border-bottom: 1px dotted var(--sc-accent);
+  }
+
+  .roman-rail__num {
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    min-width: 1.45rem;
+    text-align: center;
+    color: var(--sc-ink-soft);
+  }
+
+  .roman-rail a:hover,
+  .roman-rail a:focus-visible,
+  .roman-rail a.is-active {
+    color: var(--sc-ink);
+  }
+
+  .roman-rail a:hover .roman-rail__flyout,
+  .roman-rail a:focus-visible .roman-rail__flyout {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .roman-rail a.is-active .roman-rail__num {
+    color: var(--sc-accent);
+    border-bottom: 1px solid var(--sc-accent);
+  }
+
+  @media (max-width: 1320px) {
+    .roman-rail {
+      display: none;
+    }
+  }
+
+  /* ── Fortification Drafting SVG Lines Overlay ──────────────────────────── */
+  .drafting-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* ── Z-Layered Monumental Wordmark Occluded by Rising Plates (Collienne) ─ */
+  .hero-monument-mark {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    font-size: clamp(3.3rem, 10.8vw, 9.8rem);
+    line-height: 0.9;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(242, 232, 216, 0.12);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    transform: translate3d(-50%, var(--hy-mark, 0px), 0);
+    will-change: transform;
+  }
+
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -379,14 +498,26 @@
     margin-top: 0.4rem;
   }
 
-  /* Dense 1930s archival ledger strip in hero right column */
+  /* Dense 1930s archival ledger strip in hero right column (z-occludes mark) */
   .hero-dossier {
-    background: rgba(23, 19, 15, 0.86);
-    border: 1px solid var(--arch-border);
+    position: relative;
+    z-index: 6;
+    background: rgba(23, 19, 15, 0.92);
+    border: 1px solid var(--arch-border-hi);
     border-top: 2px solid var(--sc-accent);
+    box-shadow: 0 24px 48px rgba(8, 6, 4, 0.72);
     padding: 1.15rem 1.25rem;
     display: grid;
     gap: 0.7rem;
+    transform: translate3d(0, var(--hy-card, 0px), 0);
+    will-change: transform;
+  }
+
+  /* Act 2 rises physically over Act 1's monumental title sheet */
+  #ghost {
+    position: relative;
+    z-index: 8;
+    box-shadow: 0 -28px 64px rgba(10, 8, 5, 0.82);
   }
 
   .hero-dossier__head {
@@ -787,10 +918,10 @@
     color: var(--sc-ink-soft);
   }
 
-  /* ── ACT 4: Quiet Valley : Аудиогид и план бастионов (Flow + Reveal + Count) */
+  /* ── ACT 4: Quiet Valley : Sticky Left Metadata + Margin Gutter (Schemas) */
   .quiet-guide {
     position: relative;
-    padding: clamp(2.4rem, 4.5vw, 4rem) var(--sc-gutter) clamp(4.5rem, 8vw, 6.5rem);
+    padding: clamp(3rem, 5.5vw, 5rem) var(--sc-gutter) clamp(4.5rem, 8vw, 6.5rem);
     background: #19140f;
     border-top: 1px solid var(--arch-border);
   }
@@ -799,15 +930,39 @@
     max-width: 1240px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .quiet-sticky-rail {
+    position: sticky;
+    top: 5.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .quiet-rail-meta {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    padding: 0.55rem 0.8rem;
+    background: var(--arch-paper);
+    border: 1px solid var(--arch-border);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
+    font-weight: 700;
   }
 
   .quiet-copy {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.15rem;
+    border-left: 1px solid var(--arch-border);
+    padding-left: clamp(1.25rem, 3vw, 2.5rem);
   }
 
   .quiet-copy h2 {
@@ -824,34 +979,43 @@
     font-size: 1.04rem;
     line-height: 1.66;
     color: var(--sc-ink-soft);
-    max-width: 54ch;
+    max-width: 56ch;
     text-wrap: pretty;
   }
 
   .stops-ledger {
     margin: 0.6rem 0 0;
-    padding: 0;
+    padding: 1rem 0 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem 1.4rem;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
     border-top: 1px solid var(--arch-border);
-    padding-top: 1rem;
   }
 
   .stops-ledger li {
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     color: var(--sc-ink);
-    display: flex;
-    gap: 0.55rem;
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0.75rem;
     align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(217, 164, 65, 0.15);
+  }
+
+  .stops-ledger li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
 
   .stops-ledger span {
     color: var(--sc-accent);
+    font-family: var(--sc-font-display);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
   }
 
   .facts-strip {
@@ -946,6 +1110,21 @@
   .visitor-block {
     border-top: 1px solid var(--arch-border);
     padding-top: 0.9rem;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  .visitor-roman {
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--sc-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .visitor-block__body {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -1184,6 +1363,15 @@
       grid-template-columns: 1fr;
     }
 
+    .quiet-sticky-rail {
+      position: static;
+    }
+
+    .quiet-copy {
+      border-left: 0;
+      padding-left: 0;
+    }
+
     .ghost-stage {
       align-content: start;
       gap: 1.15rem;
@@ -1280,8 +1468,12 @@
 
   /* ── Reduced Motion Floor ──────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    .hero-plane {
+    .hero-plane,
+    .hero-dossier {
       transform: none !important;
+    }
+    .hero-monument-mark {
+      transform: translate3d(-50%, 0, 0) !important;
     }
 
     .ghost-copy {
@@ -1322,12 +1514,40 @@
 
   <div class="ledger-right">
     <div class="era-dial" aria-live="polite">
-      <span>Эпоха</span>
+      <span>[ ЭПОХА ·</span>
       <strong id="eraYear">1810</strong>
+      <span>]</span>
     </div>
     <a class="btn-primary" href="https://dinaburga1810.lv/" target="_blank" rel="noopener">Встать на точку</a>
   </div>
 </header>
+
+<nav class="roman-rail" aria-label="Указатель глав">
+  <a href="#hero" class="is-active">
+    <span class="roman-rail__flyout"><span>Открытие</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">I</span>
+  </a>
+  <a href="#ghost">
+    <span class="roman-rail__flyout"><span>Просвечивание</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">II</span>
+  </a>
+  <a href="#archive">
+    <span class="roman-rail__flyout"><span>Архив 1930-х</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">III</span>
+  </a>
+  <a href="#guide">
+    <span class="roman-rail__flyout"><span>Аудиогид</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">IV</span>
+  </a>
+  <a href="#chronicle">
+    <span class="roman-rail__flyout"><span>Хроника 1812</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">V</span>
+  </a>
+  <a href="#close">
+    <span class="roman-rail__flyout"><span>Крепость</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__num">VI</span>
+  </a>
+</nav>
 
 <main id="top">
 
@@ -1343,12 +1563,26 @@
       <img src="assets/hero.webp" width="900" height="554" alt="">
     </div>
 
+    <!-- Monumental background title occluded by rising dossier & Act 2 -->
+    <div class="hero-monument-mark" aria-hidden="true">DINABURGA 1810</div>
+
+    <!-- Fortification drafting axes & star-bastion geometry -->
+    <svg class="drafting-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(217, 164, 65, 0.16)" stroke-width="1">
+        <circle cx="1040" cy="390" r="260" stroke-dasharray="4 6"/>
+        <circle cx="1040" cy="390" r="175"/>
+        <polygon points="1040,115 1145,285 1315,390 1145,495 1040,665 935,495 765,390 935,285" stroke="rgba(217, 164, 65, 0.13)"/>
+        <line x1="0" y1="390" x2="1440" y2="390" stroke-dasharray="2 8"/>
+        <line x1="1040" y1="0" x2="1040" y2="900" stroke-dasharray="2 8"/>
+      </g>
+    </svg>
+
     <!-- Plane 3: Sibling scrim & floor fade -->
     <div class="hero-scrim" aria-hidden="true"></div>
 
     <!-- Plane 4: Near foreground 1930s brass survey frame -->
     <div class="hero-plane hero-plane--reticle" aria-hidden="true">
-      <span class="hero-plate-stamp">ДИНАБУРГ · ДАУГАВПИЛС · ПЛАСТИНА I</span>
+      <span class="hero-plate-stamp">[ ДИНАБУРГ · ПЛАСТИНА I · 1810-2026 ]</span>
     </div>
 
     <div class="hero-grid">
@@ -1365,7 +1599,7 @@
       </div>
 
       <aside class="hero-dossier" aria-label="Сводка архива">
-        <div class="hero-dossier__head">Полевой журнал · dinaburga1810.lv</div>
+        <div class="hero-dossier__head">[ КАТАЛОГ · DINABURGA1810.LV ]</div>
         <dl style="margin:0; display:grid; gap:0.7rem;">
           <div class="dossier-row">
             <dt>Архив фото и точек на карте</dt>
@@ -1399,26 +1633,26 @@
             <div class="ghost-reticle__cross"></div>
           </div>
           <div class="ghost-readout" aria-live="polite">
-            <span>Николаевские ворота · 1921 / 2026</span>
+            <span>[ НИКОЛАЕВСКИЕ ВОРОТА · 1921 / 2026 ]</span>
             <span>Просвечивание: <strong id="ghostPct">50%</strong></span>
           </div>
         </div>
 
         <div class="ghost-controls">
           <div class="ghost-slider-group">
-            <label for="ghostRange">Пластина 1921</label>
+            <label for="ghostRange">[ ПЛАСТИНА 1921 ]</label>
             <input id="ghostRange" type="range" min="0" max="100" value="50" aria-label="Прозрачность архивного снимка Николаевских ворот 1921 года">
           </div>
           <div class="ghost-modes" role="group" aria-label="Режим просвечивания">
-            <button type="button" class="mode-btn" data-ghost-mode="blend" aria-pressed="true">Просвечивание</button>
-            <button type="button" class="mode-btn" data-ghost-mode="loupe" aria-pressed="false">Лупа 1921</button>
+            <button type="button" class="mode-btn" data-ghost-mode="blend" aria-pressed="true">[ ПРОСВЕЧИВАНИЕ ]</button>
+            <button type="button" class="mode-btn" data-ghost-mode="loupe" aria-pressed="false">[ ЛУПА 1921 ]</button>
           </div>
         </div>
       </div>
 
       <div class="ghost-copy">
         <div class="ghost-copy__beat" data-sc-cue="0 0.48 0 0.08">
-          <span class="ghost-note">Оптическое совмещение 1 в 1</span>
+          <span class="ghost-note">[ II · ОПТИЧЕСКОЕ СОВМЕЩЕНИЕ 1 В 1 ]</span>
           <h2>Наведи старую пластину на сегодняшний кирпич</h2>
           <p>
             Скролл плавно проявляет снимок 1921 года прямо поверх современных Николаевских ворот: совпадают арка, алебарды, орёл на фронтоне, окна и настил моста.
@@ -1426,7 +1660,7 @@
         </div>
 
         <div class="ghost-copy__beat" data-sc-cue="0.46 0.96 0.08 0.06">
-          <span class="ghost-note">Точно с точки фотографа</span>
+          <span class="ghost-note">[ КАМЕРА · ТОЧНО С ТОЧКИ ФОТОГРАФА ]</span>
           <h2>Солдаты 1921 года стоят прямо в той же арке</h2>
           <p>
             В приложении камера телефона работает точно так же: ты видишь полупрозрачный архивный кадр поверх живой улицы, совмещаешь линии свода и сохраняешь свой снимок «тогда и сейчас».
@@ -1452,7 +1686,7 @@
             <img src="assets/gx_verh_kopskats.webp" width="1400" height="905" alt="Открытка 1930-х годов D-pils cietoksnis Kopskats">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">1930-е · Открытка «Kopskats»</span>
+            <span class="plate-card__meta">[ 1930-Е · ОТКРЫТКА «KOPSKATS» ]</span>
             <h3>Кварталы гарнизона сверху</h3>
             <p>Регулярная сетка улиц и казарм 1820-х годов, снятая с высоты башен крепостного собора.</p>
           </div>
@@ -1463,7 +1697,7 @@
             <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="Старинный план цитадели и мостового укрепления">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">1810-1812 · Вторая крепость</span>
+            <span class="plate-card__meta">[ 1810-1812 · ВТОРАЯ КРЕПОСТЬ ]</span>
             <h3>Мостовое укрепление на левом берегу</h3>
             <p>Отдельный предмостный узел за Даугавой, который трое суток держал переправу против корпуса маршала Удино.</p>
           </div>
@@ -1474,7 +1708,7 @@
             <img src="assets/guide_mikhail_gate.webp" width="1056" height="1365" alt="Михайловские ворота в архивной съёмке">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">Квест · 10 ворот крепости</span>
+            <span class="plate-card__meta">[ КВЕСТ · 10 ВОРОТ КРЕПОСТИ ]</span>
             <h3>Михайловские ворота</h3>
             <p>Парадный въезд из города и 31 архивная фототочка вокруг моста, рва и караульных помещений.</p>
           </div>
@@ -1485,7 +1719,7 @@
             <img src="assets/guide_cathedral.webp" width="1080" height="1657" alt="Крепостной собор, 1920-1930 годы">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">1920-1930 · Снимок №47</span>
+            <span class="plate-card__meta">[ 1920-1930 · СНИМОК №47 ]</span>
             <h3>Крепостной собор</h3>
             <p>51 архивный ракурс главного силуэта крепости, от которого удобно начинать прогулку с камерой.</p>
           </div>
@@ -1496,7 +1730,7 @@
             <img src="assets/guide_garden_postcard.webp" width="1080" height="700" alt="Комендантский сад на старой открытке">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">34 точки · Память 1812 года</span>
+            <span class="plate-card__meta">[ 34 ТОЧКИ · ПАМЯТЬ 1812 ГОДА ]</span>
             <h3>Комендантский сад и памятник-фонтан</h3>
             <p>Тихий центр цитадели, заложенный вокруг памятника к столетию Отечественной войны 1812 года.</p>
           </div>
@@ -1507,7 +1741,7 @@
             <img src="assets/gx_verh_daugava.webp" width="1400" height="894" alt="Казармы и Даугава с высоты, 1930-е годы">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">1948-1993 · 52 снимка</span>
+            <span class="plate-card__meta">[ 1948-1993 · 52 СНИМКА ]</span>
             <h3>Авиационное училище ДВВАИУ</h3>
             <p>Отдельный раздел советской эпохи крепости: курсанты, плац, казармы и редкие кадры из личных альбомов.</p>
           </div>
@@ -1522,9 +1756,22 @@
     </div>
   </section>
 
-  <!-- ACT 4: Quiet Valley : Спокойный аудиогид и справка для посетителей (Flow + Reveal + Count) -->
+  <!-- ACT 4: Quiet Valley : Sticky Left Metadata + Indented Gutter (Schemas) -->
   <section id="guide" class="quiet-guide" data-sc-act="flow" data-sc-drift="#19140f" data-era="1833">
     <div class="quiet-inner">
+      <aside class="quiet-sticky-rail" aria-label="Карта маршрута">
+        <div class="quiet-rail-meta">
+          <span>[ МАРШРУТ · 13 ТОЧЕК ]</span>
+          <span>RU · LV · EN</span>
+        </div>
+        <figure class="plan-figure" data-sc-reveal="left" data-sc-reveal-at="0.02 0.28">
+          <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="Исторический план Динабургской крепости с цитаделью и мостовым укреплением на Даугаве">
+          <figcaption>
+            План инженер-полковника Е. Ф. Гекеля и генерала К. И. Оппермана: цитадель (8 казематированных бастионов) на правом берегу и мостовое укрепление на левом берегу Двины.
+          </figcaption>
+        </figure>
+      </aside>
+
       <div class="quiet-copy" data-sc-in data-sc-stagger="65">
         <h2>Тишина на валах: спокойный круг аудиогида</h2>
         <p>
@@ -1532,12 +1779,12 @@
         </p>
 
         <ol class="stops-ledger">
-          <li><span>01</span> Михайловские ворота (31 точка)</li>
-          <li><span>02</span> Крепостной собор (51 точка)</li>
-          <li><span>03</span> Артиллерийский арсенал (6 точек)</li>
-          <li><span>04</span> Водоподъёмное здание · Инфоцентр</li>
-          <li><span>05</span> Николаевские ворота и ров (16 точек)</li>
-          <li><span>06</span> Комендантский сад и парк (34 точки)</li>
+          <li><span>I · 01</span> <div>Михайловские ворота и въезд из города (31 точка)</div></li>
+          <li><span>II · 02</span> <div>Крепостной собор и коллегиум (51 точка)</div></li>
+          <li><span>III · 03</span> <div>Артиллерийский арсенал и пороховой погреб (6 точек)</div></li>
+          <li><span>IV · 04</span> <div>Водоподъёмное здание · Инфоцентр крепости</div></li>
+          <li><span>V · 05</span> <div>Николаевские ворота и деревянный мост через ров (16 точек)</div></li>
+          <li><span>VI · 06</span> <div>Комендантский дом, сад и памятник 1812 года (34 точки)</div></li>
         </ol>
 
         <div class="facts-strip">
@@ -1559,44 +1806,49 @@
           </div>
         </div>
       </div>
-
-      <figure class="plan-figure" data-sc-reveal="left" data-sc-reveal-at="0.14 0.56">
-        <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="Исторический план Динабургской крепости с цитаделью и мостовым укреплением на Даугаве">
-        <figcaption>
-          План инженер-полковника Е. Ф. Гекеля и генерала К. И. Оппермана: цитадель (8 казематированных бастионов) на правом берегу и мостовое укрепление на левом берегу Двины.
-        </figcaption>
-      </figure>
     </div>
 
     <div class="visitor-ledger" data-sc-in data-sc-stagger="50">
       <div class="visitor-ledger__head">
         <h3>Информация и как добраться</h3>
-        <span>Территория крепости открыта 24/7 · вход свободный</span>
+        <span>[ ТЕРРИТОРИЯ ОТКРЫТА 24/7 · ВХОД СВОБОДНЫЙ ]</span>
       </div>
 
       <div class="visitor-grid">
         <div class="visitor-block">
-          <h4>Центр культуры и информации крепости</h4>
-          <p><strong>Адрес:</strong> ул. Николая 5 (Водоподъёмное здание), Даугавпилс, LV-5401. Ежедневно 10:00-18:00. Заказ экскурсий (1 час).</p>
-          <p><strong>Контакты:</strong> <a href="tel:+37165424043">+371 654 24043</a>, <a href="tel:+37128686331">+371 286 86331</a> · <a href="mailto:cietoksnis@daugavpils.lv">cietoksnis@daugavpils.lv</a> · <a href="https://www.google.com/maps/search/?api=1&query=55.883883,26.495869" target="_blank" rel="noopener">Google Maps</a></p>
+          <span class="visitor-roman">I.</span>
+          <div class="visitor-block__body">
+            <h4>Центр культуры и информации крепости</h4>
+            <p><strong>Адрес:</strong> ул. Николая 5 (Водоподъёмное здание), Даугавпилс, LV-5401. Ежедневно 10:00-18:00. Заказ экскурсий (1 час).</p>
+            <p><strong>Контакты:</strong> <a href="tel:+37165424043">+371 654 24043</a>, <a href="tel:+37128686331">+371 286 86331</a> · <a href="mailto:cietoksnis@daugavpils.lv">cietoksnis@daugavpils.lv</a> · <a href="https://www.google.com/maps/search/?api=1&query=55.883883,26.495869" target="_blank" rel="noopener">Google Maps</a></p>
+          </div>
         </div>
 
         <div class="visitor-block">
-          <h4>Музей Ротко и Дом Мартинсона</h4>
-          <p><strong>Билеты:</strong> 10 € (льготный 5 €), единый 16 € / 8 €, семейный 32 €, детям до 6 лет бесплатно.</p>
-          <p><strong>Телефон и расписание:</strong> <a href="tel:+37122471925">+371 224 71925</a> · <a href="https://rothkomuseum.com/en/for-rothko-center-visitors" target="_blank" rel="noopener">rothkomuseum.com</a></p>
+          <span class="visitor-roman">II.</span>
+          <div class="visitor-block__body">
+            <h4>Музей Ротко и Дом Мартинсона</h4>
+            <p><strong>Билеты:</strong> 10 € (льготный 5 €), единый 16 € / 8 €, семейный 32 €, детям до 6 лет бесплатно.</p>
+            <p><strong>Телефон и расписание:</strong> <a href="tel:+37122471925">+371 224 71925</a> · <a href="https://rothkomuseum.com/en/for-rothko-center-visitors" target="_blank" rel="noopener">rothkomuseum.com</a></p>
+          </div>
         </div>
 
         <div class="visitor-block">
-          <h4>Транспорт и кафе в крепости</h4>
-          <p><strong>Как добраться:</strong> трамвай №3 и городские автобусы до остановки «Cietoksnis» (<a href="http://satiksme.daugavpils.lv/tramvaju-kustibu-saraksts" target="_blank" rel="noopener">трамваи</a>, <a href="http://satiksme.daugavpils.lv/autobusu-kustibu-saraksts" target="_blank" rel="noopener">автобусы</a>).</p>
-          <p><strong>Кафе «Arsenāls»:</strong> ул. Михаила 3, ежедневно 10:00-22:00 · <a href="tel:+37127757872">+371 277 57872</a></p>
+          <span class="visitor-roman">III.</span>
+          <div class="visitor-block__body">
+            <h4>Транспорт и кафе в крепости</h4>
+            <p><strong>Как добраться:</strong> трамвай №3 и городские автобусы до остановки «Cietoksnis» (<a href="http://satiksme.daugavpils.lv/tramvaju-kustibu-saraksts" target="_blank" rel="noopener">трамваи</a>, <a href="http://satiksme.daugavpils.lv/autobusu-kustibu-saraksts" target="_blank" rel="noopener">автобусы</a>).</p>
+            <p><strong>Кафе «Arsenāls»:</strong> ул. Михаила 3, ежедневно 10:00-22:00 · <a href="tel:+37127757872">+371 277 57872</a></p>
+          </div>
         </div>
 
         <div class="visitor-block">
-          <h4>Книга, офлайн-режим и поддержка</h4>
-          <p><strong>Внутри приложения:</strong> бесплатная книга-путеводитель в PDF, 18 категорий мест, квест «Ворота крепости» (0/10) и работа без интернета.</p>
-          <p><strong>Проект бесплатный:</strong> без рекламы и регистрации. <a href="https://revolut.me/dainis9d0x" target="_blank" rel="noopener">Поддержать разработчика (Revolut)</a></p>
+          <span class="visitor-roman">IV.</span>
+          <div class="visitor-block__body">
+            <h4>Книга, офлайн-режим и поддержка</h4>
+            <p><strong>Внутри приложения:</strong> бесплатная книга-путеводитель в PDF, 18 категорий мест, квест «Ворота крепости» (0/10) и работа без интернета.</p>
+            <p><strong>Проект бесплатный:</strong> без рекламы и регистрации. <a href="https://revolut.me/dainis9d0x" target="_blank" rel="noopener">Поддержать разработчика (Revolut)</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1608,9 +1860,16 @@
       <img class="sc-stage__poster" src="assets/cavalry-1812-poster.webp" alt="Туманный понтонный мост через Даугаву в июле 1812 года">
       <video id="chronicleVideo" class="peak-video" data-src-desktop="assets/cavalry-1812.mp4" data-src-mobile="assets/cavalry-1812-m.mp4" muted playsinline preload="auto"></video>
       <div class="peak-scrim" aria-hidden="true"></div>
+      <svg class="drafting-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="rgba(217, 164, 65, 0.14)" stroke-width="1">
+          <circle cx="980" cy="450" r="290" stroke-dasharray="3 7"/>
+          <line x1="980" y1="90" x2="980" y2="810" stroke-dasharray="2 8"/>
+          <line x1="560" y1="450" x2="1400" y2="450" stroke-dasharray="2 8"/>
+        </g>
+      </svg>
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0 0.34 0 0.08">
-        <span class="peak-date">Июль 1812 · Глава 08</span>
+        <span class="peak-date">[ V · ИЮЛЬ 1812 · ГЛАВА 08 ]</span>
         <h2 class="peak-headline" data-sc-kinetic="lines">Трое суток на переправе через Даугаву</h2>
         <p class="peak-text">
           1-4 (13-16) июля 1812 года недостроенное предмостное укрепление встречает авангард корпуса маршала Удино.
@@ -1618,7 +1877,7 @@
       </div>
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0.32 0.66 0.08 0.08">
-        <span class="peak-date">2 500 защитников · до 80 орудий</span>
+        <span class="peak-date">[ 2 500 ЗАЩИТНИКОВ · ДО 80 ОРУДИЙ ]</span>
         <h2 class="peak-headline">Полк полковника Марбо остановлен у моста</h2>
         <p class="peak-text">
           Кавалерийские разъезды выходят к наплавной переправе. Огонь недостроенных бастионов отбивает штурм за штурмом.
@@ -1626,7 +1885,7 @@
       </div>
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0.64 0.96 0.08 0.06">
-        <span class="peak-date">Ожившая хроника 1810-1812</span>
+        <span class="peak-date">[ ОЖИВШАЯ ХРОНИКА · 12 ГЛАВ ]</span>
         <h2 class="peak-headline">Двенадцать видео-глав от разметки берега до новых бастионов</h2>
         <p class="peak-text">
           От первых кольев топографа в 1810 году и каменщиков на эскарпах до июльских депеш 1812 года и усиления валов.
@@ -1710,6 +1969,8 @@
           hero.style.setProperty('--hx-mid',  `${(curX * -16).toFixed(1)}px`);
           hero.style.setProperty('--hy-near', `${(t * 22 + curY * 10).toFixed(1)}px`);
           hero.style.setProperty('--hx-near', `${(curX * 12).toFixed(1)}px`);
+          hero.style.setProperty('--hy-mark', `${(t * 78).toFixed(1)}px`);
+          hero.style.setProperty('--hy-card', `${(-t * 44).toFixed(1)}px`);
         }
         requestAnimationFrame(updateHeroPlanes);
       };
@@ -1788,10 +2049,10 @@
       requestAnimationFrame(syncGhost);
     }
 
-    /* ── 3. Live Era Dial & Active Ledger Nav ───────────────────────────── */
+    /* ── 3. Live Era Dial, Active Ledger Nav & Roman Chapter Rail ──────── */
     const eraYear = document.getElementById('eraYear');
     const sections = [...document.querySelectorAll('section[data-era]')];
-    const navLinks = [...document.querySelectorAll('.ledger-nav a')];
+    const navLinks = [...document.querySelectorAll('.ledger-nav a, .roman-rail a')];
 
     const updateEra = () => {
       const mid = window.scrollY + window.innerHeight * 0.45;
