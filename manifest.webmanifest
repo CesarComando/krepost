@@ -4,7 +4,7 @@
   "short_name": "Dinaburga 1810",
   "description": "Daugavpils cietoksnis toreiz un tagad · Daugavpils Fortress then and now · Даугавпилсская крепость тогда и сейчас",
   "lang": "lv",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

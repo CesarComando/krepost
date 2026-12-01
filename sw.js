@@ -4,7 +4,7 @@
 //   Хранятся в отдельном складе, который не стирается при обновлении приложения.
 // • Шрифты (лежат на самом сайте) — тоже сохраняются.
 // • Плитки карты OpenStreetMap: сохраняются те, что уже открывались (не больше ~1500 штук).
-const CACHE = 'krepost-v175';
+const CACHE = 'krepost-v176';
 const PHOTO_CACHE = 'krepost-photos';
 const TILE_CACHE = 'krepost-tiles';
 const TILE_MAX = 1500;
@@ -52,6 +52,11 @@ async function cached(req) {
 // а не index.html вместо скрипта или картинки
 async function fallback(req) {
   if (req.mode === 'navigate') {
+    const u = new URL(req.url);
+    if (u.pathname.endsWith('/app.html') || u.pathname.startsWith('/app/')) {
+      const appPage = await caches.match('./app.html', { ignoreSearch: true });
+      if (appPage) return appPage;
+    }
     const page = await caches.match('./index.html', { ignoreSearch: true });
     if (page) return page;
   }
@@ -66,7 +71,7 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'tile.openstreetmap.org') { staleWhileRevalidate(e, TILE_CACHE, trimTiles); return; }
   if (url.origin !== location.origin) return;
   // Видео (byte-range 206) отдаём напрямую из сети, не перехватывая кэшем SW
-  if (url.pathname.includes('/videos/') || req.headers.has('range')) return;
+  if (url.pathname.includes('/videos/') || url.pathname.endsWith('.mp4') || req.headers.has('range')) return;
   // Шрифты лежат на самом сайте: сохранить отдельно, чтобы не скачивать заново при каждом обновлении приложения
   if (url.pathname.includes('/vendor/fonts/')) { staleWhileRevalidate(e, FONT_CACHE); return; }
   if (url.pathname.includes('/photos/')) { staleWhileRevalidate(e, PHOTO_CACHE); return; }
