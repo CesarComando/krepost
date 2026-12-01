@@ -10,19 +10,20 @@
 <link rel="stylesheet" href="scrollcraft.css">
 <style>
   :root {
-    --sc-canvas:       #17130f;
-    --sc-surface:      #241e18;
-    --sc-ink:          #f2e8d8;
-    --sc-ink-soft:     #c4b59f;
+    --sc-canvas:       #15110d;
+    --sc-surface:      #211b15;
+    --sc-ink:          #f3ead8;
+    --sc-ink-soft:     #c7b79e;
     --sc-accent:       #d9a441;
-    --sc-accent-ink:   #17130f;
+    --sc-accent-ink:   #15110d;
     --sc-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
     --sc-font-text:    "Inter", system-ui, -apple-system, sans-serif;
 
-    --arch-border:     rgba(217, 164, 65, 0.28);
-    --arch-border-hi:  rgba(217, 164, 65, 0.56);
-    --arch-paper:      #262019;
-    --arch-radius:     4px;
+    --arch-border:     rgba(217, 164, 65, 0.26);
+    --arch-border-hi:  rgba(217, 164, 65, 0.58);
+    --arch-paper:      #221c16;
+    --arch-mat:        #e8dec9;
+    --arch-radius:     2px;
   }
 
   * { box-sizing: border-box; }
@@ -37,7 +38,23 @@
     overflow-x: clip;
   }
 
-  /* ── Top Archival Folio Ledger (Nav) ───────────────────────────────────── */
+  /* Typographic italic accent inside Playfair Display headings */
+  h1 em, h2 em, h3 em {
+    font-family: var(--sc-font-display);
+    font-style: italic;
+    font-weight: 500;
+    color: #ebd3a4;
+  }
+
+  /* Classical 1930s Scotch / Oxford Double Rule */
+  .scotch-rule {
+    width: 76px;
+    height: 5px;
+    border-top: 2px solid var(--sc-accent);
+    border-bottom: 1px solid var(--arch-border-hi);
+  }
+
+  /* ── Top Archival Masthead (1930s Monograph Header) ────────────────────── */
   .ledger-bar {
     position: fixed;
     top: 0;
@@ -47,66 +64,88 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--sc-4);
-    padding: 0.7rem var(--sc-gutter);
-    background: rgba(23, 19, 15, 0.88);
+    padding: 0.62rem var(--sc-gutter);
+    background: rgba(21, 17, 13, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--arch-border);
+    border-bottom: 3px double rgba(217, 164, 65, 0.42);
   }
 
   .ledger-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.7rem;
     text-decoration: none;
     color: var(--sc-ink);
     white-space: nowrap;
   }
 
   .ledger-brand img {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
-    border-radius: 3px;
+    border: 1px solid var(--arch-border-hi);
+    padding: 2px;
+    background: #15110d;
   }
 
   .ledger-brand__name {
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
+    font-size: 1.04rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .ledger-coords {
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
     color: var(--sc-ink-soft);
     font-variant-numeric: tabular-nums;
     border-left: 1px solid var(--arch-border);
-    padding-left: 0.75rem;
+    padding-left: 0.85rem;
   }
 
   .ledger-nav {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 1.35rem;
   }
 
   .ledger-nav a {
+    position: relative;
     color: var(--sc-ink-soft);
     text-decoration: none;
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    padding-block: 0.2rem;
     transition: color 150ms var(--sc-ease-out);
     white-space: nowrap;
+  }
+
+  .ledger-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--sc-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms var(--sc-ease-out);
   }
 
   .ledger-nav a:hover,
   .ledger-nav a:focus-visible,
   .ledger-nav a.is-active {
     color: var(--sc-ink);
+  }
+
+  .ledger-nav a.is-active::after,
+  .ledger-nav a:hover::after {
+    transform: scaleX(1);
   }
 
   .ledger-right {
@@ -118,15 +157,13 @@
   .era-dial {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.42rem;
     padding: 0.28rem 0.65rem;
-    border: 1px solid var(--arch-border);
-    border-radius: var(--arch-radius);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    border-inline: 1px solid var(--arch-border-hi);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
     color: var(--sc-ink-soft);
     font-variant-numeric: tabular-nums;
-    background: rgba(36, 30, 24, 0.72);
     white-space: nowrap;
   }
 
@@ -134,10 +171,88 @@
     color: var(--sc-accent);
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
   }
 
-  /* ── 1. Persistent Roman-Numeral Chapter Rail (Shopify Editions motif) ── */
+  /* Tactile 1930s Engraved Stamp Primary CTA */
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.62rem 1.25rem;
+    background: var(--sc-accent);
+    color: var(--sc-accent-ink);
+    font-family: var(--sc-font-text);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid #ecc36d;
+    border-radius: var(--arch-radius);
+    outline: 1px solid rgba(21, 17, 13, 0.38);
+    outline-offset: -4px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+  }
+
+  .btn-primary:hover {
+    background: #e6b655;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--sc-ink);
+    outline-offset: 3px;
+  }
+
+  .btn-primary--lg {
+    padding: 0.92rem 1.85rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.09em;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.9rem 1.45rem;
+    background: rgba(21, 17, 13, 0.78);
+    color: var(--sc-ink);
+    font-weight: 600;
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--arch-border-hi);
+    border-radius: var(--arch-radius);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--sc-accent);
+    background: rgba(36, 29, 22, 0.92);
+  }
+
+  .btn-ghost:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ghost:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 3px;
+  }
+
+  /* ── Persistent Roman-Numeral Chapter Spine ────────────────────────────── */
   .roman-rail {
     position: fixed;
     right: 0.75rem;
@@ -148,12 +263,11 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 0.4rem;
-    padding: 0.55rem 0.45rem;
-    background: rgba(23, 19, 15, 0.78);
+    padding: 0.55rem 0.42rem;
+    background: rgba(21, 17, 13, 0.82);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--arch-border);
-    border-radius: var(--arch-radius);
   }
 
   .roman-rail a {
@@ -162,8 +276,8 @@
     align-items: center;
     justify-content: flex-end;
     text-decoration: none;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--sc-ink-soft);
     padding: 0.15rem 0.2rem;
@@ -177,9 +291,8 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.22rem 0.55rem;
-    background: rgba(23, 19, 15, 0.94);
+    background: rgba(21, 17, 13, 0.95);
     border: 1px solid var(--arch-border-hi);
-    border-radius: 3px;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
@@ -231,24 +344,24 @@
     height: 100%;
     z-index: 3;
     pointer-events: none;
-    opacity: 0.55;
+    opacity: 0.6;
   }
 
-  /* ── Z-Layered Monumental Wordmark Occluded by Rising Plates (Collienne) ─ */
+  /* ── Z-Layered Monumental Wordmark Occluded by Rising Plates ───────────── */
   .hero-monument-mark {
     position: absolute;
-    top: 15%;
+    top: 13%;
     left: 50%;
     z-index: 2;
     width: 100%;
     text-align: center;
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: clamp(3.3rem, 10.8vw, 9.8rem);
+    font-size: clamp(3.3rem, 11vw, 10.2rem);
     line-height: 0.9;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(242, 232, 216, 0.12);
+    color: rgba(243, 234, 216, 0.095);
     white-space: nowrap;
     pointer-events: none;
     user-select: none;
@@ -256,86 +369,15 @@
     will-change: transform;
   }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.62rem 1.2rem;
-    background: var(--sc-accent);
-    color: var(--sc-accent-ink);
-    font-family: var(--sc-font-text);
-    font-weight: 700;
-    font-size: 0.88rem;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    border: 1px solid var(--sc-accent);
-    border-radius: var(--arch-radius);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 140ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
-  }
-
-  .btn-primary:hover {
-    background: #e8b857;
-  }
-
-  .btn-primary:active {
-    transform: scale(0.97);
-  }
-
-  .btn-primary:focus-visible {
-    outline: 2px solid var(--sc-ink);
-    outline-offset: 3px;
-  }
-
-  .btn-primary--lg {
-    padding: 0.9rem 1.8rem;
-    font-size: 1rem;
-    letter-spacing: 0.05em;
-  }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    padding: 0.88rem 1.4rem;
-    background: rgba(23, 19, 15, 0.78);
-    color: var(--sc-ink);
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    border: 1px solid var(--arch-border-hi);
-    border-radius: var(--arch-radius);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: border-color 140ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--sc-accent);
-    background: rgba(36, 30, 24, 0.92);
-  }
-
-  .btn-ghost:active {
-    transform: scale(0.97);
-  }
-
-  .btn-ghost:focus-visible {
-    outline: 2px solid var(--sc-accent);
-    outline-offset: 3px;
-  }
-
-  /* ── ACT 1: Dimensional 4-Plane Archival Hero (Natural Flow + Parallax) ─ */
+  /* ── ACT 1: Exhibition Poster Hero (4-Plane Depth + Open Typographic Grid) */
   .hero-expedition {
     position: relative;
     min-height: 100svh;
     display: grid;
     align-items: end;
-    padding: 5.5rem var(--sc-gutter) clamp(2.5rem, 6vh, 4.5rem);
+    padding: 5.8rem var(--sc-gutter) clamp(2.6rem, 6vh, 4.5rem);
     overflow: hidden;
-    background: #17130f;
+    background: #15110d;
     isolation: isolate;
   }
 
@@ -346,10 +388,9 @@
     will-change: transform;
   }
 
-  /* Plane 1: Far environment - 1810 star-fortress map */
   .hero-plane--map {
     z-index: 1;
-    opacity: 0.30;
+    opacity: 0.28;
     transform: translate3d(var(--hx-far, 0px), var(--hy-far, 0px), 0) scale(1.1);
   }
 
@@ -359,10 +400,9 @@
     max-width: none;
     object-fit: cover;
     object-position: 65% 42%;
-    filter: sepia(0.45) contrast(1.08) brightness(0.75);
+    filter: sepia(0.48) contrast(1.08) brightness(0.74);
   }
 
-  /* Plane 2: Midground - 1920s-30s Fortress Cathedral & winter bastion */
   .hero-plane--cathedral {
     z-index: 2;
     inset: 0;
@@ -374,28 +414,28 @@
     height: 100%;
     max-width: none;
     object-fit: cover;
-    object-position: 62% 36%;
-    filter: sepia(0.32) contrast(1.08) brightness(0.78);
-    -webkit-mask-image: linear-gradient(105deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.95) 100%);
-    mask-image: linear-gradient(105deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.95) 100%);
+    object-position: 58% 34%;
+    filter: sepia(0.32) contrast(1.1) brightness(0.80);
+    -webkit-mask-image: linear-gradient(105deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.88) 100%);
+    mask-image: linear-gradient(105deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.92) 48%, rgba(0,0,0,0.88) 100%);
   }
 
-  /* Plane 3: Sibling scrim + floor fade (hides plane clip line cleanly) */
   .hero-scrim {
     position: absolute;
     inset: 0;
     z-index: 3;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(23, 19, 15, 0.92) 0%, rgba(23, 19, 15, 0.72) 46%, rgba(23, 19, 15, 0.24) 100%),
-      linear-gradient(180deg, rgba(23, 19, 15, 0.55) 0%, rgba(23, 19, 15, 0.08) 38%, rgba(23, 19, 15, 0.96) 96%, #17130f 100%);
+      linear-gradient(90deg, rgba(21, 17, 13, 0.94) 0%, rgba(21, 17, 13, 0.68) 44%, rgba(21, 17, 13, 0.30) 70%, rgba(21, 17, 13, 0.86) 100%),
+      linear-gradient(180deg, rgba(21, 17, 13, 0.58) 0%, rgba(21, 17, 13, 0.08) 38%, rgba(21, 17, 13, 0.96) 95%, #15110d 100%);
   }
 
-  /* Plane 4: Near foreground - 1930s brass survey reticle & archival plate border */
   .hero-plane--reticle {
     z-index: 4;
     inset: 4.5rem var(--sc-gutter) 1.5rem;
-    border: 1px solid rgba(217, 164, 65, 0.24);
+    border: 1px solid rgba(217, 164, 65, 0.28);
+    outline: 1px solid rgba(217, 164, 65, 0.10);
+    outline-offset: -5px;
     transform: translate3d(var(--hx-near, 0px), var(--hy-near, 0px), 0);
   }
 
@@ -403,9 +443,9 @@
   .hero-plane--reticle::after {
     content: "";
     position: absolute;
-    width: 22px;
-    height: 22px;
-    border-color: rgba(217, 164, 65, 0.65);
+    width: 20px;
+    height: 20px;
+    border-color: var(--sc-accent);
     border-style: solid;
   }
 
@@ -423,70 +463,61 @@
 
   .hero-plate-stamp {
     position: absolute;
-    top: 1rem;
+    top: 0.95rem;
     right: 1.25rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(242, 232, 216, 0.74);
+    color: rgba(243, 234, 216, 0.78);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Semantic foreground content (rides at 1x) */
   .hero-grid {
     position: relative;
-    z-index: 5;
+    z-index: 6;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1260px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.65fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.68fr);
+    gap: clamp(1.75rem, 4.5vw, 4rem);
     align-items: end;
   }
 
   .hero-editorial {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.1rem;
   }
 
   .hero-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
+    gap: 0.65rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--sc-accent);
-    font-weight: 700;
-  }
-
-  .hero-kicker::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: var(--sc-accent);
+    font-weight: 600;
   }
 
   .hero-title {
     margin: 0;
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: clamp(2.65rem, 5.6vw, 4.9rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.85rem, 6.2vw, 5.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
     color: var(--sc-ink);
-    text-wrap: balance;
-    max-width: 15ch;
+    max-width: 14ch;
   }
 
   .hero-sub {
     margin: 0;
-    font-size: clamp(1.02rem, 1.35vw, 1.22rem);
-    line-height: 1.62;
+    font-size: clamp(1rem, 1.28vw, 1.18rem);
+    line-height: 1.64;
     color: var(--sc-ink);
-    max-width: 48ch;
+    max-width: 46ch;
     text-wrap: pretty;
   }
 
@@ -495,85 +526,119 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.85rem;
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
   }
 
-  /* Dense 1930s archival ledger strip in hero right column (z-occludes mark) */
-  .hero-dossier {
+  /* Open Architectural Cross-Grid Index (replaces boxy SaaS card) */
+  .hero-colophon {
     position: relative;
     z-index: 6;
-    background: rgba(23, 19, 15, 0.92);
-    border: 1px solid var(--arch-border-hi);
-    border-top: 2px solid var(--sc-accent);
-    box-shadow: 0 24px 48px rgba(8, 6, 4, 0.72);
-    padding: 1.15rem 1.25rem;
-    display: grid;
-    gap: 0.7rem;
+    border-top: 3px double var(--arch-border-hi);
+    border-bottom: 1px solid var(--arch-border);
+    padding: 1rem 0 0.9rem;
+    background: linear-gradient(180deg, rgba(21, 17, 13, 0.76) 0%, rgba(21, 17, 13, 0.88) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     transform: translate3d(0, var(--hy-card, 0px), 0);
     will-change: transform;
+  }
+
+  .hero-colophon__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem 0.7rem;
+    border-bottom: 1px solid var(--arch-border);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
+    font-weight: 600;
+  }
+
+  .hero-colophon__grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colophon-cell {
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    border-right: 1px solid var(--arch-border);
+    border-bottom: 1px solid var(--arch-border);
+  }
+
+  .colophon-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .colophon-cell:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+
+  .colophon-cell dd {
+    margin: 0;
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--sc-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .colophon-cell dd small {
+    font-family: var(--sc-font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--sc-accent);
+    margin-left: 0.2rem;
+  }
+
+  .colophon-cell dt {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--sc-ink-soft);
+    letter-spacing: 0.02em;
   }
 
   /* Act 2 rises physically over Act 1's monumental title sheet */
   #ghost {
     position: relative;
     z-index: 8;
-    box-shadow: 0 -28px 64px rgba(10, 8, 5, 0.82);
+    box-shadow: 0 -28px 64px rgba(8, 6, 4, 0.86);
   }
 
-  .hero-dossier__head {
-    font-size: 0.74rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--sc-accent);
-    font-weight: 700;
-    border-bottom: 1px solid var(--arch-border);
-    padding-bottom: 0.5rem;
-  }
-
-  .dossier-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.8rem;
-    font-size: 0.86rem;
-    border-bottom: 1px dashed rgba(217, 164, 65, 0.16);
-    padding-bottom: 0.45rem;
-  }
-
-  .dossier-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .dossier-row dt {
-    color: var(--sc-ink-soft);
-  }
-
-  .dossier-row dd {
-    margin: 0;
-    font-weight: 700;
-    color: var(--sc-ink);
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-  }
-
-  /* ── ACT 2: SIGNATURE MOVE : Просвечивание старых фото (1918 ↔ 2026) ──── */
+  /* ── ACT 2: Optical Darkroom Negatoscope (1921 ↔ 2026) ─────────────────── */
   .ghost-stage {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
     align-items: center;
-    gap: clamp(1.5rem, 3.5vw, 3rem);
+    gap: clamp(1.5rem, 3.8vw, 3.4rem);
     padding: 4.8rem var(--sc-gutter) 2rem;
-    background: #1b1611;
+    background: #1a1510;
+    border-top: 1px solid var(--arch-border);
   }
 
   .ghost-viewer-wrap {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.7rem;
     width: 100%;
     max-width: 820px;
     justify-self: center;
+  }
+
+  /* Glass-plate mount with millimeter vernier ticks */
+  .ghost-plate-bezel {
+    padding: 8px;
+    background: #110d0a;
+    border: 1px solid var(--arch-border-hi);
+    box-shadow: 0 26px 60px rgba(6, 4, 3, 0.75);
   }
 
   .ghost-frame {
@@ -581,9 +646,8 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border: 1px solid var(--arch-border-hi);
-    background: #120f0c;
-    box-shadow: 0 22px 54px rgba(10, 8, 5, 0.65);
+    border: 1px solid rgba(243, 234, 216, 0.22);
+    background: #110d0a;
     cursor: ew-resize;
     touch-action: pan-y;
     user-select: none;
@@ -613,69 +677,80 @@
     filter: sepia(0.28) contrast(1.06);
   }
 
-  /* Mode: Optical Loupe / X-Ray lens that reveals 1918 inside pointer circle */
   .ghost-frame[data-mode="loupe"] .ghost-img--past {
     opacity: 0.96;
     clip-path: circle(var(--loupe-r, 24%) at var(--loupe-x, 50%) var(--loupe-y, 50%));
   }
 
-  /* Optical brass crosshair & 1920s glass-plate survey markings */
   .ghost-reticle {
     position: absolute;
     inset: 0;
     z-index: 3;
     pointer-events: none;
-    border: 12px solid rgba(23, 19, 15, 0.35);
+  }
+
+  /* Engraved vernier millimeter ruler along top of glass plate */
+  .ghost-vernier {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg, rgba(243, 234, 216, 0.45) 0 1px, transparent 1px 2.5%),
+      linear-gradient(180deg, rgba(17, 13, 10, 0.72), transparent);
+    opacity: 0.75;
   }
 
   .ghost-reticle__cross {
     position: absolute;
     left: var(--loupe-x, 50%);
     top: var(--loupe-y, 50%);
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
     transform: translate(-50%, -50%);
-    border: 1px solid rgba(217, 164, 65, 0.85);
+    border: 1px solid rgba(217, 164, 65, 0.88);
     border-radius: 50%;
-    opacity: 0.72;
+    opacity: 0.78;
   }
 
   .ghost-reticle__cross::before,
   .ghost-reticle__cross::after {
     content: "";
     position: absolute;
-    background: rgba(217, 164, 65, 0.85);
+    background: rgba(217, 164, 65, 0.88);
   }
 
   .ghost-reticle__cross::before {
     left: 50%;
-    top: -10px;
-    bottom: -10px;
+    top: -12px;
+    bottom: -12px;
     width: 1px;
     transform: translateX(-50%);
   }
 
   .ghost-reticle__cross::after {
     top: 50%;
-    left: -10px;
-    right: -10px;
+    left: -12px;
+    right: -12px;
     height: 1px;
     transform: translateY(-50%);
   }
 
   .ghost-readout {
     position: absolute;
-    left: 1rem;
-    right: 1rem;
-    bottom: 0.9rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.75rem;
     z-index: 4;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.42rem 0.75rem;
-    background: rgba(23, 19, 15, 0.86);
-    border: 1px solid var(--arch-border);
-    font-size: 0.8rem;
+    padding: 0.38rem 0.75rem;
+    background: rgba(17, 13, 10, 0.88);
+    border-top: 1px solid var(--arch-border-hi);
+    border-bottom: 1px solid var(--arch-border);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
     color: var(--sc-ink);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
@@ -691,46 +766,80 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1.2rem;
-    padding: 0.75rem 1rem;
-    background: var(--arch-paper);
+    padding: 0.65rem 0.9rem;
+    background: #14100c;
     border: 1px solid var(--arch-border);
   }
 
   .ghost-slider-group {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.85rem;
     flex: 1 1 240px;
   }
 
   .ghost-slider-group label {
-    font-size: 0.82rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
     color: var(--sc-ink-soft);
     white-space: nowrap;
   }
 
+  /* Custom Machined Brass Vernier Range Slider */
   .ghost-slider-group input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
     flex: 1;
-    accent-color: var(--sc-accent);
     height: 24px;
+    background: transparent;
     cursor: pointer;
+  }
+
+  .ghost-slider-group input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(90deg, var(--arch-border), var(--sc-accent));
+  }
+
+  .ghost-slider-group input[type="range"]::-moz-range-track {
+    height: 2px;
+    background: linear-gradient(90deg, var(--arch-border), var(--sc-accent));
+  }
+
+  .ghost-slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 20px;
+    margin-top: -9px;
+    background: var(--sc-accent);
+    border: 1px solid #15110d;
+    box-shadow: 0 0 0 1px var(--sc-accent);
+  }
+
+  .ghost-slider-group input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 20px;
+    border-radius: 0;
+    background: var(--sc-accent);
+    border: 1px solid #15110d;
   }
 
   .ghost-modes {
     display: inline-flex;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .mode-btn {
-    padding: 0.45rem 0.85rem;
-    min-height: 38px;
+    padding: 0.44rem 0.8rem;
+    min-height: 36px;
     background: transparent;
     color: var(--sc-ink-soft);
     border: 1px solid var(--arch-border);
     border-radius: var(--arch-radius);
     font-family: var(--sc-font-text);
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 140ms var(--sc-ease-out), color 140ms var(--sc-ease-out), border-color 140ms var(--sc-ease-out);
   }
@@ -748,7 +857,7 @@
 
   .ghost-copy {
     position: relative;
-    min-height: 260px;
+    min-height: 270px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -765,9 +874,9 @@
   .ghost-copy__beat h2 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
     color: var(--sc-ink);
     text-wrap: balance;
   }
@@ -775,80 +884,95 @@
   .ghost-copy__beat p {
     margin: 0;
     font-size: 1rem;
-    line-height: 1.62;
+    line-height: 1.64;
     color: var(--sc-ink-soft);
     max-width: 42ch;
     text-wrap: pretty;
   }
 
   .ghost-note {
-    font-size: 0.84rem;
+    font-size: 0.76rem;
     color: var(--sc-accent);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
   }
 
-  /* ── ACT 3: Lateral Archival Rail (Две крепости и архив 1920-30-х) ────── */
+  /* ── ACT 3: Mounted Museum Archival Contact Prints (1920-30s Portfolio) ─ */
   .rail-stage {
     display: flex;
     align-items: center;
     padding-top: 3.6rem;
-    background: #15120e;
+    background: #14100c;
+    border-top: 1px solid var(--arch-border);
   }
 
   .arch-rail {
     display: flex;
-    align-items: stretch;
-    gap: clamp(1.25rem, 2.2vw, 2rem);
+    align-items: flex-start;
+    gap: clamp(1.6rem, 2.8vw, 2.6rem);
     padding: 0 var(--sc-gutter);
     width: max-content;
   }
 
   .rail-lead {
-    width: clamp(290px, 28vw, 400px);
+    width: clamp(290px, 27vw, 390px);
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 1rem;
-    padding-right: 1rem;
-    border-right: 1px solid var(--arch-border);
+    padding: 0.5rem 1.5rem 0.5rem 0;
+    border-right: 3px double var(--arch-border-hi);
+    align-self: stretch;
+  }
+
+  .rail-lead__year {
+    font-family: var(--sc-font-display);
+    font-style: italic;
+    font-size: 3.2rem;
+    line-height: 0.9;
+    color: rgba(217, 164, 65, 0.36);
+    letter-spacing: -0.03em;
   }
 
   .rail-lead h2 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: clamp(1.9rem, 3.1vw, 2.7rem);
-    line-height: 1.08;
+    font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+    line-height: 1.06;
     color: var(--sc-ink);
     text-wrap: balance;
   }
 
   .rail-lead p {
     margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.6;
+    font-size: 0.97rem;
+    line-height: 1.62;
     color: var(--sc-ink-soft);
   }
 
+  /* Real Matted Photographic Print on Open Archival Table (not a SaaS card!) */
   .plate-card {
-    width: clamp(295px, 27vw, 375px);
+    width: clamp(290px, 25.5vw, 360px);
     flex: 0 0 auto;
-    background: var(--arch-paper);
-    border: 1px solid var(--arch-border);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    gap: 0.95rem;
+  }
+
+  /* Subtle alternating museum hang rhythm */
+  .plate-card:nth-child(odd) {
+    margin-top: 1.1rem;
   }
 
   .plate-card__media {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #0f0c09;
-    border-bottom: 1px solid var(--arch-border);
+    padding: 7px;
+    background: var(--arch-mat);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
   }
 
   .plate-card__media img {
@@ -856,81 +980,102 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: sepia(0.24) contrast(1.05);
+    border: 1px solid rgba(21, 17, 13, 0.28);
+    filter: sepia(0.24) contrast(1.06);
   }
 
   .plate-card__body {
-    padding: 1.05rem 1.15rem 1.25rem;
+    padding: 0.1rem 0.15rem 0;
+    border-top: 1px solid var(--arch-border);
+    padding-top: 0.7rem;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    flex: 1;
+    gap: 0.38rem;
   }
 
   .plate-card__meta {
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sc-accent);
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
 
   .plate-card__body h3 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: 1.32rem;
-    line-height: 1.2;
+    font-size: 1.3rem;
+    line-height: 1.18;
     color: var(--sc-ink);
   }
 
   .plate-card__body p {
     margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
+    font-size: 0.9rem;
+    line-height: 1.56;
     color: var(--sc-ink-soft);
   }
 
   .rail-outro {
-    width: clamp(260px, 22vw, 320px);
+    width: clamp(270px, 22vw, 330px);
     flex: 0 0 auto;
+    align-self: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 1rem;
-    padding: 1.4rem;
-    border: 1px solid var(--arch-border);
-    background: rgba(36, 30, 24, 0.7);
+    padding: 1.5rem;
+    border-top: 3px double var(--arch-border-hi);
+    border-bottom: 3px double var(--arch-border-hi);
+    background: rgba(33, 27, 21, 0.55);
   }
 
   .rail-outro h3 {
     margin: 0;
     font-family: var(--sc-font-display);
     font-size: 1.45rem;
-    line-height: 1.2;
+    line-height: 1.18;
     color: var(--sc-ink);
   }
 
   .rail-outro p {
     margin: 0;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     line-height: 1.58;
     color: var(--sc-ink-soft);
   }
 
-  /* ── ACT 4: Quiet Valley : Sticky Left Metadata + Margin Gutter (Schemas) */
+  /* ── ACT 4: Tonal Shift : Warm 1930s Vellum Monograph Spread (#ebe1ce) ─── */
   .quiet-guide {
+    --sc-ink:          #1a1510;
+    --sc-ink-soft:     #493d30;
+    --sc-accent:       #7a4a10;
+    --arch-border:     rgba(26, 21, 16, 0.18);
+    --arch-border-hi:  rgba(26, 21, 16, 0.44);
+    --arch-paper:      #e2d6bf;
+
     position: relative;
-    padding: clamp(3rem, 5.5vw, 5rem) var(--sc-gutter) clamp(4.5rem, 8vw, 6.5rem);
-    background: #19140f;
-    border-top: 1px solid var(--arch-border);
+    padding: clamp(3.5rem, 6.5vw, 5.5rem) var(--sc-gutter) clamp(4.5rem, 8vw, 6.5rem);
+    background-color: #ebe1ce;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 250, 240, 0.55), transparent 65%),
+      radial-gradient(ellipse at 85% 100%, rgba(168, 140, 98, 0.18), transparent 60%);
+    color: var(--sc-ink);
+    border-top: 6px double rgba(26, 21, 16, 0.42);
+    border-bottom: 6px double rgba(26, 21, 16, 0.42);
+  }
+
+  .quiet-guide h2 em,
+  .quiet-guide h3 em {
+    color: #7a4a10;
   }
 
   .quiet-inner {
     max-width: 1240px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(280px, 0.84fr) minmax(0, 1.16fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: start;
   }
@@ -940,68 +1085,108 @@
     top: 5.2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.85rem;
   }
 
   .quiet-rail-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.55rem 0.8rem;
-    background: var(--arch-paper);
-    border: 1px solid var(--arch-border);
-    font-size: 0.76rem;
-    letter-spacing: 0.1em;
+    padding: 0.5rem 0.75rem;
+    border-top: 2px solid var(--arch-border-hi);
+    border-bottom: 1px solid var(--arch-border-hi);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--sc-accent);
     font-weight: 700;
   }
 
+  .plan-figure {
+    margin: 0;
+    border: 1px solid var(--arch-border-hi);
+    outline: 1px solid var(--arch-border);
+    outline-offset: -5px;
+    background: #f2ead9;
+    padding: 0.9rem;
+    box-shadow: 0 14px 32px rgba(26, 21, 16, 0.12);
+  }
+
+  .plan-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: contrast(1.06) saturate(0.92);
+  }
+
+  .plan-figure figcaption {
+    padding-top: 0.75rem;
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--arch-border);
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--sc-ink-soft);
+  }
+
   .quiet-copy {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
-    border-left: 1px solid var(--arch-border);
-    padding-left: clamp(1.25rem, 3vw, 2.5rem);
+    gap: 1.2rem;
+    border-left: 1px solid var(--arch-border-hi);
+    padding-left: clamp(1.25rem, 3vw, 2.6rem);
   }
 
   .quiet-copy h2 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: clamp(2rem, 3.6vw, 3.1rem);
-    line-height: 1.08;
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
     color: var(--sc-ink);
     text-wrap: balance;
   }
 
-  .quiet-copy p {
+  /* Engraved Monograph Drop-Cap */
+  .quiet-lede {
     margin: 0;
-    font-size: 1.04rem;
-    line-height: 1.66;
+    font-size: 1.05rem;
+    line-height: 1.68;
     color: var(--sc-ink-soft);
     max-width: 56ch;
     text-wrap: pretty;
   }
 
+  .quiet-lede::first-letter {
+    float: left;
+    font-family: var(--sc-font-display);
+    font-weight: 700;
+    font-size: 3.55rem;
+    line-height: 0.84;
+    padding-right: 0.55rem;
+    padding-top: 0.18rem;
+    color: var(--sc-accent);
+  }
+
   .stops-ledger {
-    margin: 0.6rem 0 0;
+    margin: 0.4rem 0 0;
     padding: 1rem 0 0;
     list-style: none;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.65rem;
-    border-top: 1px solid var(--arch-border);
+    gap: 0.62rem;
+    border-top: 2px solid var(--arch-border-hi);
   }
 
   .stops-ledger li {
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     color: var(--sc-ink);
     display: grid;
-    grid-template-columns: 3.4rem minmax(0, 1fr);
+    grid-template-columns: 3.6rem minmax(0, 1fr);
     gap: 0.75rem;
     align-items: baseline;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px dashed rgba(217, 164, 65, 0.15);
+    padding-bottom: 0.52rem;
+    border-bottom: 1px dotted rgba(26, 21, 16, 0.28);
   }
 
   .stops-ledger li:last-child {
@@ -1019,11 +1204,11 @@
   }
 
   .facts-strip {
-    margin-top: 1.2rem;
+    margin-top: 1rem;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
-    border-top: 1px solid var(--arch-border);
+    border-top: 3px double var(--arch-border-hi);
     padding-top: 1.15rem;
   }
 
@@ -1035,46 +1220,25 @@
 
   .fact-cell__num {
     font-family: var(--sc-font-display);
-    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+    font-size: clamp(1.75rem, 2.6vw, 2.3rem);
     font-weight: 700;
-    line-height: 1.05;
-    color: var(--sc-accent);
+    line-height: 1;
+    color: var(--sc-ink);
     font-variant-numeric: tabular-nums;
   }
 
   .fact-cell__lbl {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.35;
     color: var(--sc-ink-soft);
   }
 
-  .plan-figure {
-    margin: 0;
-    border: 1px solid var(--arch-border-hi);
-    background: var(--arch-paper);
-    padding: 0.75rem;
-  }
-
-  .plan-figure img {
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: sepia(0.18) contrast(1.04);
-  }
-
-  .plan-figure figcaption {
-    padding-top: 0.7rem;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: var(--sc-ink-soft);
-  }
-
-  /* Dense 1930s Practical Visitor Info Ledger inside Act 4 */
+  /* Baedeker 1930s Guidebook Directory on Vellum */
   .visitor-ledger {
     max-width: 1240px;
-    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    margin: clamp(2.6rem, 5vw, 4.2rem) auto 0;
     padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
-    border-top: 1px solid var(--arch-border-hi);
+    border-top: 3px double var(--arch-border-hi);
   }
 
   .visitor-ledger__head {
@@ -1083,19 +1247,19 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.6rem 1.5rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
   }
 
   .visitor-ledger__head h3 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
     color: var(--sc-ink);
   }
 
   .visitor-ledger__head span {
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sc-accent);
     font-weight: 700;
@@ -1104,24 +1268,24 @@
   .visitor-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2.25rem;
+    gap: 1.35rem 2.5rem;
   }
 
   .visitor-block {
-    border-top: 1px solid var(--arch-border);
-    padding-top: 0.9rem;
+    border-top: 1px solid var(--arch-border-hi);
+    padding-top: 0.95rem;
     display: grid;
-    grid-template-columns: 2.6rem minmax(0, 1fr);
+    grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: 0.65rem;
     align-items: baseline;
   }
 
   .visitor-roman {
     font-family: var(--sc-font-display);
+    font-style: italic;
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: var(--sc-accent);
-    letter-spacing: 0.08em;
   }
 
   .visitor-block__body {
@@ -1133,14 +1297,14 @@
   .visitor-block h4 {
     margin: 0;
     font-family: var(--sc-font-display);
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     color: var(--sc-ink);
   }
 
   .visitor-block p {
     margin: 0;
     font-size: 0.92rem;
-    line-height: 1.55;
+    line-height: 1.56;
     color: var(--sc-ink-soft);
   }
 
@@ -1150,6 +1314,7 @@
 
   .visitor-block a {
     color: var(--sc-accent);
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -1160,9 +1325,9 @@
     }
   }
 
-  /* ── ACT 5: THE PEAK : Июль 1812, Ожившая хроника (Autoplay-once bg) ── */
+  /* ── ACT 5: THE PEAK : Июль 1812, Chiaroscuro Storm Chronicle ──────────── */
   .peak-stage {
-    background: #120f0c;
+    background: #100d0a;
   }
 
   .peak-video {
@@ -1186,32 +1351,32 @@
     z-index: 2;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(16, 13, 10, 0.90) 0%, rgba(16, 13, 10, 0.56) 48%, rgba(16, 13, 10, 0.22) 100%),
-      linear-gradient(180deg, rgba(16, 13, 10, 0.45) 0%, rgba(16, 13, 10, 0.12) 45%, rgba(16, 13, 10, 0.88) 100%);
+      linear-gradient(90deg, rgba(15, 12, 9, 0.92) 0%, rgba(15, 12, 9, 0.58) 48%, rgba(15, 12, 9, 0.22) 100%),
+      linear-gradient(180deg, rgba(15, 12, 9, 0.48) 0%, rgba(15, 12, 9, 0.12) 45%, rgba(15, 12, 9, 0.90) 100%);
   }
 
   .peak-copy {
     z-index: 4;
-    max-width: min(640px, calc(100vw - 2 * var(--sc-gutter)));
+    max-width: min(650px, calc(100vw - 2 * var(--sc-gutter)));
   }
 
   .peak-date {
     display: inline-block;
-    margin-bottom: 0.65rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.16em;
+    margin-bottom: 0.7rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--sc-accent);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .peak-headline {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.9rem;
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: clamp(2.1rem, 4.4vw, 3.85rem);
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.2rem, 4.6vw, 4.05rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
     color: var(--sc-ink);
     text-wrap: balance;
   }
@@ -1219,18 +1384,19 @@
   .peak-text {
     margin: 0;
     font-size: clamp(1rem, 1.3vw, 1.18rem);
-    line-height: 1.62;
+    line-height: 1.64;
     color: var(--sc-ink);
     max-width: 48ch;
   }
 
-  /* ── ACT 6: Monumental Close : Фундаментальное чувство истории ─────────── */
+  /* ── ACT 6: Monumental Engraved Colophon Close ─────────────────────────── */
   .close-stage {
-    background: #17130f;
+    background: #15110d;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 5rem var(--sc-gutter) 1.5rem;
+    border-top: 1px solid var(--arch-border);
   }
 
   .close-bg {
@@ -1241,7 +1407,7 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 22%;
-    filter: sepia(0.32) contrast(1.06) brightness(0.62);
+    filter: sepia(0.34) contrast(1.08) brightness(0.60);
   }
 
   .close-scrim {
@@ -1250,17 +1416,17 @@
     z-index: 2;
     pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(23, 19, 15, 0.72) 0%, rgba(23, 19, 15, 0.62) 45%, rgba(23, 19, 15, 0.96) 92%, #17130f 100%);
+      linear-gradient(180deg, rgba(21, 17, 13, 0.74) 0%, rgba(21, 17, 13, 0.62) 45%, rgba(21, 17, 13, 0.96) 92%, #15110d 100%);
   }
 
   .close-content {
     position: relative;
     z-index: 4;
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
     gap: clamp(1.5rem, 4vw, 3.5rem);
     align-items: end;
   }
@@ -1271,39 +1437,54 @@
     gap: 1.1rem;
   }
 
+  .close-seal-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
   .close-seal {
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
     object-fit: contain;
     border: 1px solid var(--arch-border-hi);
-    border-radius: 6px;
     padding: 4px;
-    background: rgba(23, 19, 15, 0.85);
+    background: rgba(21, 17, 13, 0.88);
+  }
+
+  .close-seal-caption {
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sc-accent);
   }
 
   .close-title {
     margin: 0;
     font-family: var(--sc-font-display);
     font-weight: 700;
-    font-size: clamp(2.1rem, 4.3vw, 3.6rem);
-    line-height: 1.08;
+    font-size: clamp(2.15rem, 4.4vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
     color: var(--sc-ink);
     text-wrap: balance;
   }
 
   .close-sub {
     margin: 0;
-    font-size: 1.06rem;
-    line-height: 1.62;
+    font-size: 1.05rem;
+    line-height: 1.64;
     color: var(--sc-ink);
     max-width: 50ch;
   }
 
   .departure-plate {
-    background: rgba(23, 19, 15, 0.90);
+    background: rgba(21, 17, 13, 0.92);
     border: 1px solid var(--arch-border-hi);
-    border-top: 2px solid var(--sc-accent);
-    padding: 1.35rem;
+    border-top: 4px double var(--sc-accent);
+    outline: 1px solid rgba(217, 164, 65, 0.18);
+    outline-offset: -6px;
+    padding: 1.45rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -1314,8 +1495,9 @@
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 0.5rem;
-    font-size: 0.9rem;
+    gap: 0.52rem;
+    font-size: 0.88rem;
+    line-height: 1.48;
     color: var(--sc-ink-soft);
   }
 
@@ -1331,15 +1513,16 @@
     position: relative;
     z-index: 4;
     width: 100%;
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 1.5rem auto 0;
     padding-top: 0.85rem;
-    border-top: 1px solid var(--arch-border);
+    border-top: 3px double var(--arch-border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.6rem 1.5rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
     color: var(--sc-ink-soft);
   }
 
@@ -1374,8 +1557,8 @@
 
     .ghost-stage {
       align-content: start;
-      gap: 1.15rem;
-      padding-top: 4.5rem;
+      gap: 1.1rem;
+      padding-top: 4.4rem;
     }
 
     .ghost-copy {
@@ -1396,12 +1579,13 @@
     .rail-lead {
       width: min(300px, calc(100vw - 2rem));
     }
+
     .ledger-bar {
       padding: 0.55rem 1rem;
     }
 
     .ledger-brand__name {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .era-dial {
@@ -1422,15 +1606,11 @@
     }
 
     .hero-title {
-      font-size: clamp(2rem, 8.8vw, 2.85rem);
+      font-size: clamp(2.2rem, 9.4vw, 3.05rem);
     }
 
     .hero-sub {
       font-size: 0.96rem;
-    }
-
-    .hero-dossier {
-      padding: 0.9rem 1rem;
     }
 
     .ghost-frame {
@@ -1438,7 +1618,7 @@
     }
 
     .ghost-controls {
-      padding: 0.65rem 0.75rem;
+      padding: 0.6rem 0.75rem;
     }
 
     .ghost-copy__beat h2 {
@@ -1446,19 +1626,19 @@
     }
 
     .plate-card {
-      width: 280px;
+      width: 278px;
     }
 
-    .stops-ledger {
-      grid-template-columns: 1fr;
+    .plate-card:nth-child(odd) {
+      margin-top: 0;
     }
 
     .peak-headline {
-      font-size: clamp(1.75rem, 7.6vw, 2.4rem);
+      font-size: clamp(1.8rem, 7.8vw, 2.45rem);
     }
 
     .close-title {
-      font-size: clamp(1.75rem, 7.2vw, 2.3rem);
+      font-size: clamp(1.8rem, 7.4vw, 2.35rem);
     }
 
     .close-stage {
@@ -1469,9 +1649,10 @@
   /* ── Reduced Motion Floor ──────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     .hero-plane,
-    .hero-dossier {
+    .hero-colophon {
       transform: none !important;
     }
+
     .hero-monument-mark {
       transform: translate3d(-50%, 0, 0) !important;
     }
@@ -1500,25 +1681,25 @@
 
 <header class="ledger-bar" aria-label="Навигация архива">
   <a class="ledger-brand" href="#top">
-    <img src="assets/fort-192.png" width="30" height="30" alt="Герб Динабургской крепости">
+    <img src="assets/fort-192.png" width="28" height="28" alt="Герб Динабургской крепости">
     <span class="ledger-brand__name">Dinaburga 1810</span>
-    <span class="ledger-coords">55°53′N 26°29′E</span>
+    <span class="ledger-coords">55°53′N · 26°29′E</span>
   </a>
 
   <nav class="ledger-nav" aria-label="Разделы">
     <a href="#ghost">Просвечивание</a>
     <a href="#archive">Архив 1930-х</a>
-    <a href="#guide">Аудиогид</a>
+    <a href="#guide">Путеводитель</a>
     <a href="#chronicle">Хроника 1812</a>
   </nav>
 
   <div class="ledger-right">
     <div class="era-dial" aria-live="polite">
       <span>[ ЭПОХА ·</span>
-      <strong id="eraYear">1810</strong>
+      <strong id="eraYear">1930</strong>
       <span>]</span>
     </div>
-    <a class="btn-primary" href="/app.html">Встать на точку</a>
+    <a class="btn-primary" href="/app.html">Встать на точку →</a>
   </div>
 </header>
 
@@ -1536,7 +1717,7 @@
     <span class="roman-rail__num">III</span>
   </a>
   <a href="#guide">
-    <span class="roman-rail__flyout"><span>Аудиогид</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__flyout"><span>Путеводитель</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
     <span class="roman-rail__num">IV</span>
   </a>
   <a href="#chronicle">
@@ -1544,97 +1725,98 @@
     <span class="roman-rail__num">V</span>
   </a>
   <a href="#close">
-    <span class="roman-rail__flyout"><span>Крепость</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
+    <span class="roman-rail__flyout"><span>Колофон</span><span class="roman-rail__dots" aria-hidden="true"></span></span>
     <span class="roman-rail__num">VI</span>
   </a>
 </nav>
 
 <main id="top">
 
-  <!-- ACT 1: Dimensional 4-Plane Archival Hero -->
-  <section class="hero-expedition" id="hero" data-sc-act="flow" data-sc-drift="#17130f" data-era="1930">
-    <!-- Plane 1: Far star-fortress map -->
+  <!-- ACT 1: Exhibition Poster Hero (4-Plane Depth + Calligraphic Lockup) -->
+  <section class="hero-expedition" id="hero" data-sc-act="flow" data-sc-drift="#15110d" data-era="1930">
     <div class="hero-plane hero-plane--map" aria-hidden="true">
       <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="">
     </div>
 
-    <!-- Plane 2: Midground 1920s-30s Cathedral & winter ramparts -->
     <div class="hero-plane hero-plane--cathedral" aria-hidden="true">
       <img src="assets/hero.webp" width="900" height="554" alt="">
     </div>
 
-    <!-- Monumental background title occluded by rising dossier & Act 2 -->
     <div class="hero-monument-mark" aria-hidden="true">DINABURGA 1810</div>
 
-    <!-- Fortification drafting axes & star-bastion geometry -->
     <svg class="drafting-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <g fill="none" stroke="rgba(217, 164, 65, 0.16)" stroke-width="1">
-        <circle cx="1040" cy="390" r="260" stroke-dasharray="4 6"/>
-        <circle cx="1040" cy="390" r="175"/>
-        <polygon points="1040,115 1145,285 1315,390 1145,495 1040,665 935,495 765,390 935,285" stroke="rgba(217, 164, 65, 0.13)"/>
-        <line x1="0" y1="390" x2="1440" y2="390" stroke-dasharray="2 8"/>
-        <line x1="1040" y1="0" x2="1040" y2="900" stroke-dasharray="2 8"/>
+        <circle cx="1020" cy="370" r="250" stroke-dasharray="4 6"/>
+        <circle cx="1020" cy="370" r="165"/>
+        <polygon points="1020,105 1120,270 1285,370 1120,470 1020,635 920,470 755,370 920,270" stroke="rgba(217, 164, 65, 0.13)"/>
+        <line x1="0" y1="370" x2="1440" y2="370" stroke-dasharray="2 8"/>
+        <line x1="1020" y1="0" x2="1020" y2="900" stroke-dasharray="2 8"/>
       </g>
     </svg>
 
-    <!-- Plane 3: Sibling scrim & floor fade -->
     <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- Plane 4: Near foreground 1930s brass survey frame -->
     <div class="hero-plane hero-plane--reticle" aria-hidden="true">
       <span class="hero-plate-stamp">[ ДИНАБУРГ · ПЛАСТИНА I · 1810-2026 ]</span>
     </div>
 
     <div class="hero-grid">
       <div class="hero-editorial">
-        <span class="hero-kicker">Архив Даугавпилсской крепости · 1810-2026</span>
-        <h1 class="hero-title">Крепость сквозь время</h1>
+        <span class="hero-kicker">[ АРХИВ ДАУГАВПИЛССКОЙ КРЕПОСТИ · 1810-2026 ]</span>
+        <h1 class="hero-title">Крепость<br><em>сквозь время</em></h1>
+        <div class="scotch-rule" aria-hidden="true"></div>
         <p class="hero-sub">
           Найди в Даугавпилсской крепости место со старой фотографии 1920-30-х годов и встань точно туда, откуда снимал фотограф.
         </p>
         <div class="hero-actions">
-          <a class="btn-primary btn-primary--lg" href="/app.html">Встать на точку</a>
+          <a class="btn-primary btn-primary--lg" href="/app.html">Встать на точку →</a>
           <a class="btn-ghost" href="#ghost">Просветить ворота</a>
         </div>
       </div>
 
-      <aside class="hero-dossier" aria-label="Сводка архива">
-        <div class="hero-dossier__head">[ КАТАЛОГ · DINABURGA1810.LV ]</div>
-        <dl style="margin:0; display:grid; gap:0.7rem;">
-          <div class="dossier-row">
-            <dt>Архив фото и точек на карте</dt>
-            <dd>386 фото · 336 точек</dd>
+      <aside class="hero-colophon" aria-label="Сводка архива">
+        <div class="hero-colophon__head">
+          <span>[ ПОЛЕВОЙ КАТАЛОГ ]</span>
+          <span>БЕСПЛАТНО · 24/7</span>
+        </div>
+        <dl class="hero-colophon__grid">
+          <div class="colophon-cell">
+            <dd>386 <small>фото</small></dd>
+            <dt>Архивная галерея и 336 точек съёмки</dt>
           </div>
-          <div class="dossier-row">
-            <dt>Аудиогид и видео-хроника</dt>
-            <dd>13 остановок · 12 глав</dd>
+          <div class="colophon-cell">
+            <dd>13 <small>точек</small></dd>
+            <dt>Кольцевой аудиогид в наушниках</dt>
           </div>
-          <div class="dossier-row">
-            <dt>Языки интерфейса и книга</dt>
-            <dd>13 языков · PDF-гид</dd>
+          <div class="colophon-cell">
+            <dd>12 <small>глав</small></dd>
+            <dt>Ожившая видео-хроника 1810-1812</dt>
           </div>
-          <div class="dossier-row">
-            <dt>Доступ и режим работы</dt>
-            <dd>Бесплатно · офлайн 24/7</dd>
+          <div class="colophon-cell">
+            <dd>13 <small>языков</small></dd>
+            <dt>Книга PDF и работа без интернета</dt>
           </div>
         </dl>
       </aside>
     </div>
   </section>
 
-  <!-- ACT 2: SIGNATURE MOVE : Просвечивание старых фото (1918 ↔ 2026) -->
-  <section id="ghost" data-sc-act="pin" data-sc-span="2.3" data-sc-drift="#1b1611" data-era="1918">
+  <!-- ACT 2: Optical Darkroom Negatoscope (1921 ↔ 2026) -->
+  <section id="ghost" data-sc-act="pin" data-sc-span="2.3" data-sc-drift="#1a1510" data-era="1921">
     <div data-sc-stage class="ghost-stage">
       <div class="ghost-viewer-wrap">
-        <div class="ghost-frame" id="ghostFrame" data-mode="blend" aria-label="Оптическое просвечивание Николаевских ворот: 1921 год поверх 2026 года">
-          <img class="ghost-img ghost-img--now" src="assets/nikolaja-2026-aligned.webp" width="920" height="590" alt="Николаевские ворота Даугавпилсской крепости в 2026 году">
-          <img class="ghost-img ghost-img--past" src="assets/nikolaja-zima-1to1.webp" width="920" height="590" alt="Солдаты у перил моста Николаевских ворот зимой, точное совпадение ракурса">
-          <div class="ghost-reticle" aria-hidden="true">
-            <div class="ghost-reticle__cross"></div>
-          </div>
-          <div class="ghost-readout" aria-live="polite">
-            <span>[ НИКОЛАЕВСКИЕ ВОРОТА · 1921 / 2026 ]</span>
-            <span>Просвечивание: <strong id="ghostPct">50%</strong></span>
+        <div class="ghost-plate-bezel">
+          <div class="ghost-frame" id="ghostFrame" data-mode="blend" aria-label="Оптическое просвечивание Николаевских ворот: 1921 год поверх 2026 года">
+            <img class="ghost-img ghost-img--now" src="assets/nikolaja-2026-aligned.webp" width="920" height="590" alt="Николаевские ворота Даугавпилсской крепости в 2026 году">
+            <img class="ghost-img ghost-img--past" src="assets/nikolaja-zima-1to1.webp" width="920" height="590" alt="Солдаты у перил моста Николаевских ворот зимой, точное совпадение ракурса">
+            <div class="ghost-reticle" aria-hidden="true">
+              <div class="ghost-vernier"></div>
+              <div class="ghost-reticle__cross"></div>
+            </div>
+            <div class="ghost-readout" aria-live="polite">
+              <span>[ НИКОЛАЕВСКИЕ ВОРОТА · 1921 / 2026 ]</span>
+              <span>Просвечивание: <strong id="ghostPct">50%</strong></span>
+            </div>
           </div>
         </div>
 
@@ -1653,15 +1835,15 @@
       <div class="ghost-copy">
         <div class="ghost-copy__beat" data-sc-cue="0 0.48 0 0.08">
           <span class="ghost-note">[ II · ОПТИЧЕСКОЕ СОВМЕЩЕНИЕ 1 В 1 ]</span>
-          <h2>Наведи старую пластину на сегодняшний кирпич</h2>
+          <h2>Наведи старую пластину <em>на сегодняшний кирпич</em></h2>
           <p>
-            Скролл плавно проявляет снимок 1921 года прямо поверх современных Николаевских ворот: совпадают арка, алебарды, орёл на фронтоне, окна и настил моста.
+            Скролл плавно проявляет зимний снимок прямо поверх современных Николаевских ворот: совпадают арка, алебарды, орёл на фронтоне, окна и перила моста.
           </p>
         </div>
 
         <div class="ghost-copy__beat" data-sc-cue="0.46 0.96 0.08 0.06">
           <span class="ghost-note">[ КАМЕРА · ТОЧНО С ТОЧКИ ФОТОГРАФА ]</span>
-          <h2>Солдаты 1921 года стоят прямо в той же арке</h2>
+          <h2>Солдаты у тех же <em>деревянных перил</em></h2>
           <p>
             В приложении камера телефона работает точно так же: ты видишь полупрозрачный архивный кадр поверх живой улицы, совмещаешь линии свода и сохраняешь свой снимок «тогда и сейчас».
           </p>
@@ -1670,117 +1852,119 @@
     </div>
   </section>
 
-  <!-- ACT 3: Lateral Archival Rail (Две крепости и архив 1920-30-х) -->
-  <section id="archive" data-sc-act="pan" data-sc-span="2.5" data-sc-drift="#15120e" data-era="1928">
+  <!-- ACT 3: Mounted Museum Archival Contact Prints (1920-30s Portfolio) -->
+  <section id="archive" data-sc-act="pan" data-sc-span="2.5" data-sc-drift="#14100c" data-era="1928">
     <div data-sc-stage class="rail-stage">
       <div class="arch-rail" data-sc-pan="0.06">
         <div class="rail-lead">
-          <h2>Две крепости и архив 1920-30-х</h2>
+          <span class="rail-lead__year" aria-hidden="true">1930</span>
+          <h2>Две крепости и <em>архив открыток</em></h2>
+          <div class="scotch-rule" aria-hidden="true"></div>
           <p>
-            Крепость строилась сразу на обоих берегах Даугавы. В архиве собраны редкие открытки межвоенных лет, квест по десяти воротам и отдельная коллекция советского авиационного училища.
+            Крепость строилась сразу на обоих берегах Даугавы. В альбоме собраны редкие открытки межвоенных лет, квест по десяти воротам и коллекция авиационного училища.
           </p>
         </div>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/gx_verh_kopskats.webp" width="1400" height="905" alt="Открытка 1930-х годов D-pils cietoksnis Kopskats">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ 1930-Е · ОТКРЫТКА «KOPSKATS» ]</span>
+            <span class="plate-card__meta">[ ЛИСТ 01 · 1930-Е · «KOPSKATS» ]</span>
             <h3>Кварталы гарнизона сверху</h3>
             <p>Регулярная сетка улиц и казарм 1820-х годов, снятая с высоты башен крепостного собора.</p>
           </div>
         </article>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="Старинный план цитадели и мостового укрепления">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ 1810-1812 · ВТОРАЯ КРЕПОСТЬ ]</span>
-            <h3>Мостовое укрепление на левом берегу</h3>
-            <p>Отдельный предмостный узел за Даугавой, который трое суток держал переправу против корпуса маршала Удино.</p>
+            <span class="plate-card__meta">[ ЛИСТ 02 · 1810 · ВТОРАЯ КРЕПОСТЬ ]</span>
+            <h3>Мостовое укрепление</h3>
+            <p>Отдельный предмостный узел на левом берегу, который трое суток держал переправу в июле 1812 года.</p>
           </div>
         </article>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/guide_mikhail_gate.webp" width="1056" height="1365" alt="Михайловские ворота в архивной съёмке">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ КВЕСТ · 10 ВОРОТ КРЕПОСТИ ]</span>
+            <span class="plate-card__meta">[ ЛИСТ 03 · КВЕСТ · 10 ВОРОТ ]</span>
             <h3>Михайловские ворота</h3>
             <p>Парадный въезд из города и 31 архивная фототочка вокруг моста, рва и караульных помещений.</p>
           </div>
         </article>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/guide_cathedral.webp" width="1080" height="1657" alt="Крепостной собор, 1920-1930 годы">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ 1920-1930 · СНИМОК №47 ]</span>
+            <span class="plate-card__meta">[ ЛИСТ 04 · 1920-1930 · СНИМОК №47 ]</span>
             <h3>Крепостной собор</h3>
             <p>51 архивный ракурс главного силуэта крепости, от которого удобно начинать прогулку с камерой.</p>
           </div>
         </article>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/guide_garden_postcard.webp" width="1080" height="700" alt="Комендантский сад на старой открытке">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ 34 ТОЧКИ · ПАМЯТЬ 1812 ГОДА ]</span>
-            <h3>Комендантский сад и памятник-фонтан</h3>
-            <p>Тихий центр цитадели, заложенный вокруг памятника к столетию Отечественной войны 1812 года.</p>
+            <span class="plate-card__meta">[ ЛИСТ 05 · 34 ТОЧКИ · ПАМЯТЬ 1812 ]</span>
+            <h3>Комендантский сад</h3>
+            <p>Тихий центр цитадели, заложенный вокруг памятника-фонтана к столетию войны 1812 года.</p>
           </div>
         </article>
 
-        <article class="plate-card" data-sc-tilt="5">
+        <article class="plate-card" data-sc-tilt="4">
           <div class="plate-card__media">
             <img src="assets/gx_verh_daugava.webp" width="1400" height="894" alt="Казармы и Даугава с высоты, 1930-е годы">
           </div>
           <div class="plate-card__body">
-            <span class="plate-card__meta">[ 1948-1993 · 52 СНИМКА ]</span>
+            <span class="plate-card__meta">[ ЛИСТ 06 · 1948-1993 · 52 СНИМКА ]</span>
             <h3>Авиационное училище ДВВАИУ</h3>
             <p>Отдельный раздел советской эпохи крепости: курсанты, плац, казармы и редкие кадры из личных альбомов.</p>
           </div>
         </article>
 
         <div class="rail-outro">
-          <h3>Паспорт, книга PDF и офлайн</h3>
-          <p>Отмечай найденные точки (из 336), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон для прогулки без интернета.</p>
-          <a class="btn-primary" href="/app.html">Встать на точку</a>
+          <h3>Паспорт, <em>книга PDF</em> и офлайн</h3>
+          <p>Отмечай найденные точки (из 336), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.</p>
+          <a class="btn-primary" href="/app.html">Встать на точку →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 4: Quiet Valley : Sticky Left Metadata + Indented Gutter (Schemas) -->
-  <section id="guide" class="quiet-guide" data-sc-act="flow" data-sc-drift="#19140f" data-era="1833">
+  <!-- ACT 4: Warm 1930s Vellum Monograph Spread (#ebe1ce) -->
+  <section id="guide" class="quiet-guide" data-sc-act="flow" data-era="1833">
     <div class="quiet-inner">
       <aside class="quiet-sticky-rail" aria-label="Карта маршрута">
         <div class="quiet-rail-meta">
-          <span>[ МАРШРУТ · 13 ТОЧЕК ]</span>
+          <span>[ ПУТЕВОДИТЕЛЬ · 13 ТОЧЕК ]</span>
           <span>RU · LV · EN</span>
         </div>
         <figure class="plan-figure" data-sc-reveal="left" data-sc-reveal-at="0.02 0.28">
           <img src="assets/guide_intro_plan.webp" width="714" height="714" alt="Исторический план Динабургской крепости с цитаделью и мостовым укреплением на Даугаве">
           <figcaption>
-            План инженер-полковника Е. Ф. Гекеля и генерала К. И. Оппермана: цитадель (8 казематированных бастионов) на правом берегу и мостовое укрепление на левом берегу Двины.
+            <strong>Чертёж 1810 г. (Е. Ф. Гекель и К. И. Опперман):</strong> цитадель с восемью бастионами на правом берегу и мостовое укрепление на левом берегу Двины.
           </figcaption>
         </figure>
       </aside>
 
       <div class="quiet-copy" data-sc-in data-sc-stagger="65">
-        <h2>Тишина на валах: спокойный круг аудиогида</h2>
-        <p>
-          Когда не хочется спешить с камерой, надень наушники и пройди кольцевой маршрут (полный круг на 13 остановок или короткий на 5). Два удобных старта: от остановки «Cietoksnis» у Михайловских ворот или от Водоподъёмного здания у Николаевских ворот.
+        <h2>Тишина на валах: <em>пеший круг аудиогида</em></h2>
+        <p class="quiet-lede">
+          Когда не хочется спешить с камерой, надень наушники и пройди кольцевой маршрут по крепости (полный круг на 13 остановок или короткий на 5). Два удобных старта: от остановки «Cietoksnis» у Михайловских ворот или от Водоподъёмного здания у Николаевских ворот.
         </p>
 
         <ol class="stops-ledger">
           <li><span>I · 01</span> <div>Михайловские ворота и въезд из города (31 точка)</div></li>
-          <li><span>II · 02</span> <div>Крепостной собор и коллегиум (51 точка)</div></li>
+          <li><span>II · 02</span> <div>Крепостной собор и иезуитский коллегиум (51 точка)</div></li>
           <li><span>III · 03</span> <div>Артиллерийский арсенал и пороховой погреб (6 точек)</div></li>
           <li><span>IV · 04</span> <div>Водоподъёмное здание · Инфоцентр крепости</div></li>
           <li><span>V · 05</span> <div>Николаевские ворота и деревянный мост через ров (16 точек)</div></li>
@@ -1810,7 +1994,7 @@
 
     <div class="visitor-ledger" data-sc-in data-sc-stagger="50">
       <div class="visitor-ledger__head">
-        <h3>Информация и как добраться</h3>
+        <h3>Справочник посетителя <em>и как добраться</em></h3>
         <span>[ ТЕРРИТОРИЯ ОТКРЫТА 24/7 · ВХОД СВОБОДНЫЙ ]</span>
       </div>
 
@@ -1854,8 +2038,8 @@
     </div>
   </section>
 
-  <!-- ACT 5: THE ENGINEERED PEAK : Июль 1812, Ожившая хроника (Autoplay-once) -->
-  <section id="chronicle" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#120f0c" data-era="1812">
+  <!-- ACT 5: THE ENGINEERED PEAK : Июль 1812, Chiaroscuro Storm Chronicle -->
+  <section id="chronicle" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#100d0a" data-era="1812">
     <div data-sc-stage class="peak-stage">
       <img class="sc-stage__poster" src="assets/cavalry-1812-poster.webp" alt="Туманный понтонный мост через Даугаву в июле 1812 года">
       <video id="chronicleVideo" class="peak-video" data-src-desktop="assets/cavalry-1812.mp4" data-src-mobile="assets/cavalry-1812-m.mp4" muted playsinline preload="auto"></video>
@@ -1870,7 +2054,7 @@
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0 0.34 0 0.08">
         <span class="peak-date">[ V · ИЮЛЬ 1812 · ГЛАВА 08 ]</span>
-        <h2 class="peak-headline" data-sc-kinetic="lines">Трое суток на переправе через Даугаву</h2>
+        <h2 class="peak-headline" data-sc-kinetic="lines">Трое суток на переправе <em>через Даугаву</em></h2>
         <p class="peak-text">
           1-4 (13-16) июля 1812 года недостроенное предмостное укрепление встречает авангард корпуса маршала Удино.
         </p>
@@ -1878,7 +2062,7 @@
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0.32 0.66 0.08 0.08">
         <span class="peak-date">[ 2 500 ЗАЩИТНИКОВ · ДО 80 ОРУДИЙ ]</span>
-        <h2 class="peak-headline">Полк полковника Марбо остановлен у моста</h2>
+        <h2 class="peak-headline">Полк полковника Марбо <em>остановлен у моста</em></h2>
         <p class="peak-text">
           Кавалерийские разъезды выходят к наплавной переправе. Огонь недостроенных бастионов отбивает штурм за штурмом.
         </p>
@@ -1886,24 +2070,28 @@
 
       <div class="sc-copy sc-copy--lead peak-copy" data-sc-cue="0.64 0.96 0.08 0.06">
         <span class="peak-date">[ ОЖИВШАЯ ХРОНИКА · 12 ГЛАВ ]</span>
-        <h2 class="peak-headline">Двенадцать видео-глав от разметки берега до новых бастионов</h2>
+        <h2 class="peak-headline">От первых кольев 1810 года <em>до гранитных эскарпов</em></h2>
         <p class="peak-text">
-          От первых кольев топографа в 1810 году и каменщиков на эскарпах до июльских депеш 1812 года и усиления валов.
+          Двенадцать коротких видео-глав: разведка берега топографом, каменщики на известняке, июльские депеши 1812 года и возведение новых валов.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ACT 6: Monumental Resolved Close : Фундаментальное чувство истории -->
-  <section id="close" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#17130f" data-era="2026">
+  <!-- ACT 6: Monumental Engraved Colophon Close -->
+  <section id="close" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#15110d" data-era="2026">
     <div data-sc-stage class="close-stage">
       <img class="close-bg" src="assets/spot103.webp" width="1400" height="861" alt="Офицеры гарнизона 1920-30-х годов у Водоподъёмного здания Даугавпилсской крепости">
       <div class="close-scrim" aria-hidden="true"></div>
 
       <div class="close-content" data-sc-cue="0.05">
         <div class="close-statement">
-          <img class="close-seal" src="assets/fort-192.png" width="58" height="58" alt="Эмблема Dinaburga 1810">
-          <h2 class="close-title">Два столетия камня, земли и памяти под ногами</h2>
+          <div class="close-seal-row">
+            <img class="close-seal" src="assets/fort-192.png" width="54" height="54" alt="Эмблема Dinaburga 1810">
+            <span class="close-seal-caption">[ ПЕЧАТЬ КРЕПОСТИ · ОСНОВАНА В 1810 ГОДУ ]</span>
+          </div>
+          <h2 class="close-title">Два столетия камня, <em>земли и памяти</em> под ногами</h2>
+          <div class="scotch-rule" aria-hidden="true"></div>
           <p class="close-sub">
             Эта крепость пережила 1812 год, наводнения, смену империй и XX век. Открой карту, подойди к Николаевским воротам и увидь её своими глазами.
           </p>
@@ -1915,7 +2103,7 @@
             <li><strong>Внутри:</strong> 386 фото, 336 точек, 13 остановок гида, 12 видео-глав, книга PDF</li>
             <li><strong>Доступ:</strong> Бесплатно, 13 языков, без регистрации, работает офлайн</li>
           </ul>
-          <a class="btn-primary btn-primary--lg" href="/app.html">Встать на точку</a>
+          <a class="btn-primary btn-primary--lg" href="/app.html">Встать на точку →</a>
         </div>
       </div>
 
@@ -1977,7 +2165,7 @@
       requestAnimationFrame(updateHeroPlanes);
     }
 
-    /* ── 2. Signature Move : Просвечивание старых фото (1918 ↔ 2026) ────── */
+    /* ── 2. Signature Move : Optical Darkroom Negatoscope (1921 ↔ 2026) ─── */
     const ghostAct   = document.getElementById('ghost');
     const ghostFrame = document.getElementById('ghostFrame');
     const ghostRange = document.getElementById('ghostRange');
@@ -2030,7 +2218,6 @@
       moveOpticalReticle(e.clientX, e.clientY);
     });
 
-    /* Sync translucency smoothly to scroll progress --sc-p unless user dragged manually */
     if (ghostAct && !reduced) {
       let lastP = -1;
       const syncGhost = () => {
@@ -2049,7 +2236,7 @@
       requestAnimationFrame(syncGhost);
     }
 
-    /* ── 3. Live Era Dial, Active Ledger Nav & Roman Chapter Rail ──────── */
+    /* ── 3. Live Era Dial, Active Masthead Nav & Roman Chapter Spine ────── */
     const eraYear = document.getElementById('eraYear');
     const sections = [...document.querySelectorAll('section[data-era]')];
     const navLinks = [...document.querySelectorAll('.ledger-nav a, .roman-rail a')];
@@ -2084,6 +2271,7 @@
         window.scrollTo({ top: targetY, behavior: 'instant' });
       }
     });
+
     /* ── 5. Background Video Autoplay Once & Hold Final Frame ───────────── */
     const chronicleVideo = document.getElementById('chronicleVideo');
     const chronicleAct   = document.getElementById('chronicle');
