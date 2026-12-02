@@ -1626,6 +1626,28 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   #v2CinemaDlg video { width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; display:block; margin:10px 0; }
   .v2-dhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
   .v2-dnav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
+  /* ===== QA & Bug Hacker Polish (v182) ===== */
+  #lib > .pCover, #lib > .secTitle, #lib > .badgeTip, #lib > .badges, #lib > .stamps, #lib > .libEmpty { grid-column:1 / -1; }
+  .secTitle.badgeTitle::before, .secTitle.stampTitle::before, .secTitle.shotsTitle::before {
+    width:auto; height:auto; transform:none; background:none; box-shadow:none; font-size:20px; border-radius:0;
+  }
+  #gBar { flex-wrap:wrap; overflow-x:visible; padding:0 14px 8px; }
+  .setHead { position:sticky; top:0; z-index:5; background:#1c1610; margin:-16px -16px 8px; padding:14px 16px 10px; border-bottom:1px solid rgba(217,164,65,.2); }
+  html[data-theme="light"] .setHead { background:#f7f5f5; border-bottom-color:rgba(182,22,44,.2); }
+  html[data-theme="light"] #sComment,
+  html[data-theme="light"] #factsForm :is(input, textarea, select),
+  html[data-theme="light"] #editForm :is(input, textarea) {
+    background:#ffffff; color:#2a1a1a; border:1px solid #d9b8bc;
+  }
+  html[data-theme="light"] .handBtns button:not(.main) {
+    background:#f2ecee; color:#2a1a1a; border:1px solid #d9b8bc;
+  }
+  #yearRail { top:calc(132px + env(safe-area-inset-top)); }
+  .oTags { gap:8px; }
+  html[dir="rtl"] #botNav .tab { font-size:11px; line-height:1.15; white-space:nowrap; }
+  html[dir="rtl"] .edition-hero #heroText { display:flex; flex-direction:column; align-items:flex-start; }
+  html[dir="rtl"] #list .edition-hero #heroText h1,
+  html[dir="rtl"] #list .edition-hero #heroText .sub { width:100%; }
 </style>
 <link rel="stylesheet" href="story/edition.css">
 </head>
@@ -1915,7 +1937,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <dialog id="handDlg">
   <div class="handBox">
     <h3>Какой рукой удобнее снимать?</h3>
-    <p>Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно внизу главного экрана.</p>
+    <p>Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно в Настройках.</p>
     <div class="handBtns">
       <button type="button" data-hand="left">✋ Левой<br><small>кнопка слева</small></button>
       <button type="button" data-hand="right" class="main">Правой 🤚<br><small>кнопка справа</small></button>
@@ -2806,7 +2828,7 @@ function renderQuestRow() {
   row.querySelector('.qrT').textContent = Tf('Квест «{t}»', { t: q.title });
   row.querySelector('.qrN').textContent = `${n}/${all}`;
   row.querySelector('.qrBar i').style.width = (100 * n / all).toFixed(1) + '%';
-  row.onclick = () => { goView('quests'); navPush(); openQuest = q.id; renderQuests(); $('list').scrollTop = 0; };
+  row.onclick = () => { openQuest = q.id; goView('quests'); renderQuests(); $('list').scrollTop = 0; };
 }
 $('shootTab').onclick = () => {
   track('feature', 'shoot_tab');
@@ -4320,7 +4342,13 @@ function tourShow(i) {
 $('tourNext').onclick = () => { if (tourI >= TOUR_STEPS.length - 1) tourEnd(true); else tourShow(tourI + 1); };
 $('tourBack').onclick = () => { if (tourI > 0) tourShow(tourI - 1); };
 $('tourClose').onclick = () => tourEnd(false);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tour').hidden) tourEnd(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('tour').hidden) { e.preventDefault(); tourEnd(false); return; }
+  if (!$('mosDlg').hidden) { e.preventDefault(); navBack(); return; }
+  if ($('handDlg').open) { e.preventDefault(); $('handDlg').querySelector('[data-hand="right"]')?.click(); return; }
+  if ($('safeDlg').open && !$('safeOk').disabled) { e.preventDefault(); $('safeOk').click(); }
+}, true);
 $('tourAgain').onclick = () => { $('setDlg').close(); startTour(); };
 addEventListener('resize', () => { if (tourI >= 0) tourShow(tourI); });
 addEventListener('scroll', () => { if (tourI >= 0 && tourPlace) tourPlace(); }, { capture: true, passive: true });
@@ -5978,6 +6006,7 @@ updateShotStats();
    Номер из адреса убираем, чтобы «Назад» и перезагрузка вели в обычный список. */
 const FROM_SPOT = new URLSearchParams(location.search).has('spot');
 const FROM_PLACE = new URLSearchParams(location.search).has('obj');
+const INITIAL_VIEW = new URLSearchParams(location.search).get('view');
 if (FROM_SPOT || FROM_PLACE) {
   const url = new URL(location.href);
   if (url.searchParams.get('view') === 'story') url.searchParams.delete('view');
@@ -6000,7 +6029,18 @@ if (FROM_SPOT || FROM_PLACE) {
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   if (g && HIST.groups[g] && g !== 'Солдаты и люди') { track('feature', 'seo_obj'); openObj(g); }
 })();
-if (!FROM_SPOT && !FROM_PLACE && new URLSearchParams(location.search).get('view') !== 'story') setTimeout(resumeAfterReload, 300);
+(() => {
+  const q = new URLSearchParams(location.search), v = q.get('view');
+  if (v !== 'map' && v !== 'chronicle') return;
+  q.delete('view');
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  if (v === 'map') goView('map');
+  else if (v === 'chronicle') {
+    const c = document.getElementById('v2CinemaSec');
+    if (c) requestAnimationFrame(() => c.scrollIntoView({ block: 'start' }));
+  }
+})();
+if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
 </script>
 <script>
 /* Арабский (справа налево): стрелки «назад» смотрят вправо */
@@ -6065,9 +6105,12 @@ if (document.documentElement.dir === 'rtl') {
   const mEl = document.getElementById('v2DlgMeta'), tEl = document.getElementById('v2DlgTitle'), cEl = document.getElementById('v2DlgCap'), nEl = document.getElementById('v2DlgCnt');
   let cur = 0;
   function openCh(i) {
-    cur = (i + CH.length) % CH.length; const ch = CH[cur];
+    cur = Math.max(0, Math.min(CH.length - 1, i)); const ch = CH[cur];
     mEl.textContent = Tf('Глава {n} / {total}', { n: ch.no, total: CH.length }) + ' · ' + T(ch.y);
     tEl.textContent = T(ch.t); cEl.textContent = T(ch.d); nEl.textContent = (cur + 1) + ' / ' + CH.length;
+    const prevB = document.getElementById('v2DlgPrev'), nextB = document.getElementById('v2DlgNext');
+    if (prevB) { prevB.disabled = cur === 0; prevB.style.opacity = cur === 0 ? '.45' : ''; }
+    if (nextB) { nextB.disabled = cur === CH.length - 1; nextB.style.opacity = cur === CH.length - 1 ? '.45' : ''; }
     vid.src = 'videos/' + ch.f;
     if (!dlg.open) dlg.showModal();
     vid.play().catch(() => {});
@@ -6117,8 +6160,8 @@ if (document.documentElement.dir === 'rtl') {
       <strong id="eraYear">1930</strong>
       <span>]</span>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-            <a class="btn-primary" href="./" data-exhibit-exit="map">Встать на точку →</a>
+    <div style="display:flex;flex-wrap:nowrap;gap:0.5rem;">
+            <a class="btn-primary" href="./?view=map" data-exhibit-exit="map">Встать на точку →</a>
             <a class="btn-ghost" href="#book-editions">Скачать книгу (13 языков)</a>
           </div>
   </div>

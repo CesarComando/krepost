@@ -137,3 +137,5 @@ Object.assign(window.I18N_UI.et, {
   "Перенести прогресс с другого устройства? Мест: {f}, заданий квестов: {q}. То, что уже есть здесь, останется.": "Kas teisaldada edenemine teisest seadmest? Kohti: {f}, ülesandeid: {q}. Siinsed andmed jäävad alles.",
   "✓ Прогресс перенесён.": "✓ Edenemine on teisaldatud."
 });
+// Дополнение 03.12.2026: выставка, инфоцентр/13 языков, подсказка руки в Настройках
+Object.assign(window.I18N_UI.et, {"Историческая выставка": "Ajaloonäitus", "Информационный центр крепости: адрес, телефон и как дойти. Ниже — книга о крепости на 13 языках.": "Kindluse infokeskus: aadress, telefon ja kuidas kohale jõuda. Allpool on kindluse raamat 13 keeles.", "Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно в Настройках.": "Kui telefon on horisontaalne, on suur nupp „Sobib — pildista“ selle pöidla all ja liugur „Siis / Nüüd“ teisel pool. Küsime üks kord; muuta saab Seadetes."});

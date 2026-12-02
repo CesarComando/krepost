@@ -318,9 +318,22 @@ function scrollToChapter(animate = false) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
+  const hiddenParent = target.closest('[data-sc-in]');
+  if (hiddenParent) {
+    hiddenParent.classList.add('sc-in', 'is-in');
+    hiddenParent.querySelectorAll(':scope > *').forEach(ch => ch.classList.add('sc-in'));
+  }
+  const staggerParent = target.closest('[data-sc-stagger]');
+  if (staggerParent) {
+    staggerParent.classList.add('sc-in');
+    staggerParent.querySelectorAll(':scope > *').forEach(ch => ch.classList.add('sc-in'));
+  }
+  target.classList.add('sc-in');
   const masthead = root.querySelector('.ledger-bar').getBoundingClientRect().height;
-  const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - masthead);
-  window.scrollTo({ top, behavior: animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+  const rectTop = target.getBoundingClientRect().top;
+  const top = Math.max(0, window.scrollY + rectTop - masthead - 12);
+  const smooth = animate && Math.abs(rectTop) <= window.innerHeight * 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
 }
 
 function closeExhibit() {
@@ -343,13 +356,19 @@ function exitTo(destination) {
     return;
   }
   history.replaceState(null, '', appUrl());
-  syncExhibit();
-  if (destination === 'map') goView('map');
+  closeExhibit();
+  if (destination === 'map') {
+    requestAnimationFrame(() => goView('map'));
+  }
   if (destination === 'chronicle') {
-    const chronicle = document.getElementById('v2CinemaSec');
-    chronicle.tabIndex = -1;
-    chronicle.focus({ preventScroll: true });
-    chronicle.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => {
+      const chronicle = document.getElementById('v2CinemaSec');
+      if (chronicle) {
+        chronicle.tabIndex = -1;
+        chronicle.focus({ preventScroll: true });
+        chronicle.scrollIntoView({ block: 'start' });
+      }
+    });
   }
 }
 

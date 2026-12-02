@@ -137,3 +137,5 @@ Object.assign(window.I18N_UI.it, {
   "Перенести прогресс с другого устройства? Мест: {f}, заданий квестов: {q}. То, что уже есть здесь, останется.": "Trasferire i progressi da un altro dispositivo? Luoghi: {f}, obiettivi delle missioni: {q}. I progressi già salvati qui saranno conservati.",
   "✓ Прогресс перенесён.": "✓ Progressi trasferiti."
 });
+// Дополнение 03.12.2026: выставка, инфоцентр/13 языков, подсказка руки в Настройках
+Object.assign(window.I18N_UI.it, {"Историческая выставка": "Mostra storica", "Информационный центр крепости: адрес, телефон и как дойти. Ниже — книга о крепости на 13 языках.": "Centro informazioni della fortezza: indirizzo, telefono e come arrivare. Sotto, il libro sulla fortezza in 13 lingue.", "Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно в Настройках.": "Con il telefono orizzontale, il grande pulsante «Coincide — scatta» sarà sotto questo pollice e il cursore «Allora / Oggi» dall’altro lato. Lo chiediamo una volta; puoi cambiarlo nelle Impostazioni."});
