@@ -27,6 +27,13 @@ class PreviewServer(ThreadingHTTPServer):
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         super().server_bind()
 
+    def handle_error(self, request, client_address):
+        error = sys.exc_info()[1]
+        if isinstance(error, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
+            # Navigation and seeking may close an idle HTTP connection.
+            return
+        super().handle_error(request, client_address)
+
 
 def byte_range(value, size):
     match = re.fullmatch(r"bytes=(\d*)-(\d*)", value, re.IGNORECASE)
