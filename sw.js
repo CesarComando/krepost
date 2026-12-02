@@ -4,7 +4,7 @@
 //   Хранятся в отдельном складе, который не стирается при обновлении приложения.
 // • Шрифты (лежат на самом сайте) — тоже сохраняются.
 // • Плитки карты OpenStreetMap: сохраняются те, что уже открывались (не больше ~1500 штук).
-const CACHE = 'krepost-v178';
+const CACHE = 'krepost-v179';
 const PHOTO_CACHE = 'krepost-photos';
 const TILE_CACHE = 'krepost-tiles';
 const TILE_MAX = 1500;
@@ -53,11 +53,25 @@ async function cached(req) {
 async function fallback(req) {
   if (req.mode === 'navigate') {
     const u = new URL(req.url);
-    if (u.pathname.endsWith('/app.html') || u.pathname.startsWith('/app/')) {
+    const relativePath = u.pathname.slice(new URL(self.registration.scope).pathname.length);
+    if (relativePath === 'app.html' || /^(?:app|story)\/(?:index\.html)?$/.test(relativePath)) {
+      const root = new URL(self.registration.scope);
+      const shell = await caches.open(CACHE);
+      if (await shell.match(root.href, { ignoreSearch: true }) ||
+          await shell.match(new URL('index.html', root).href, { ignoreSearch: true })) {
+        root.search = u.search;
+        if (relativePath.startsWith('story/') && !root.searchParams.has('spot') && !root.searchParams.has('obj')) {
+          root.searchParams.set('view', 'story');
+        }
+        return Response.redirect(root.href);
+      }
+    }
+    if (relativePath === 'app.html' || relativePath.startsWith('app/')) {
       const appPage = await caches.match('./app.html', { ignoreSearch: true });
       if (appPage) return appPage;
     }
-    const page = await caches.match('./index.html', { ignoreSearch: true });
+    const page = await caches.match('./index.html', { ignoreSearch: true }) ||
+      await caches.match('./', { ignoreSearch: true });
     if (page) return page;
   }
   return new Response('Нет сети, а этот файл ещё не сохранён. Откройте «Скачать для прогулки», когда появится интернет.',
