@@ -1614,7 +1614,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   .v2-ccard { flex:0 0 212px; scroll-snap-align:start; padding:0; border-radius:14px; overflow:hidden; border:1px solid rgba(217,164,65,.24); background:#1c1610; color:var(--text); text-align:left; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; }
   html[data-theme="light"] .v2-ccard { background:#fffdf8; border-color:rgba(179,122,28,.26); }
   .v2-cthumb { position:relative; aspect-ratio:16/10; background:#0d0a08; overflow:hidden; }
-  .v2-cthumb video { width:100%; height:100%; object-fit:cover; display:block; }
+  .v2-cthumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .v2-cplay { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:rgba(18,14,10,.78); border:2px solid var(--accent); color:var(--accent); display:grid; place-items:center; }
   .v2-cep { position:absolute; top:7px; left:7px; padding:2px 7px; border-radius:999px; background:rgba(16,12,9,.82); color:#f3eadb; font:700 10.5px ui-monospace,monospace; border:1px solid rgba(217,164,65,.32); }
   .v2-cmeta { padding:9px 10px 11px; }
@@ -1666,7 +1666,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
         <input class="v2-range" id="v2Range" type="range" min="5" max="95" value="52" aria-label="Сравнение 1918 и 2026">
       </div>
       <div class="v2-vstage" id="v2VidStage">
-        <video id="v2HeroVid" muted loop playsinline preload="none" poster="photos/nikolaja-1918.jpg"><source src="videos/12-procession-rampart.mp4" type="video/mp4"></video>
+        <video id="v2HeroVid" muted loop playsinline preload="none" poster="photos/nikolaja-1918.jpg" data-src="videos/12-procession-rampart.mp4"></video>
         <span class="v2-tag l">1810–1812 · Ожившая история</span>
       </div>
     </div>
@@ -6039,8 +6039,10 @@ if (document.documentElement.dir === 'rtl') {
       bVid.setAttribute('aria-selected', String(showVideo));
       sCmp.style.display = showVideo ? 'none' : '';
       sVid.classList.toggle('on', showVideo);
-      if (showVideo) hVid.play().catch(() => {});
-      else hVid.pause();
+      if (showVideo) {
+        if (!hVid.hasAttribute('src')) hVid.src = hVid.dataset.src;
+        hVid.play().catch(() => {});
+      } else hVid.pause();
     }
     bCmp.onclick = () => selectShowcase(false);
     bVid.onclick = () => selectShowcase(true);
@@ -6074,7 +6076,7 @@ if (document.documentElement.dir === 'rtl') {
   if (rail) {
     CH.forEach((ch, idx) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'v2-ccard';
-      b.innerHTML = '<div class="v2-cthumb"><video muted playsinline preload="metadata" src="videos/' + ch.f + '#t=0.5"></video><span class="v2-cep">' + ch.no + ' · ' + T(ch.y) + '</span><span class="v2-cplay">▶</span></div><div class="v2-cmeta"><b>' + T(ch.t) + '</b><small>' + T('Смотреть эпизод') + '</small></div>';
+      b.innerHTML = '<div class="v2-cthumb"><img src="story/assets/chronicle-thumbs/' + ch.f.replace(/\.mp4$/, '.webp') + '" width="320" height="180" alt="" loading="lazy" decoding="async"><span class="v2-cep">' + ch.no + ' · ' + T(ch.y) + '</span><span class="v2-cplay">▶</span></div><div class="v2-cmeta"><b>' + T(ch.t) + '</b><small>' + T('Смотреть эпизод') + '</small></div>';
       b.onclick = () => openCh(idx); rail.appendChild(b);
     });
   }
