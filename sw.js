@@ -4,7 +4,7 @@
 //   Хранятся в отдельном складе, который не стирается при обновлении приложения.
 // • Шрифты (лежат на самом сайте) — тоже сохраняются.
 // • Плитки карты OpenStreetMap: сохраняются те, что уже открывались (не больше ~1500 штук).
-const CACHE = 'krepost-v179';
+const CACHE = 'krepost-v180';
 const PHOTO_CACHE = 'krepost-photos';
 const TILE_CACHE = 'krepost-tiles';
 const TILE_MAX = 1500;
@@ -48,31 +48,46 @@ async function cached(req) {
   return (await caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }))) ||
     (await caches.match(req, { ignoreSearch: true }));
 }
-// Нечего показать: для перехода по странице — сама страница, для остального — понятный ответ,
-// а не index.html вместо скрипта или картинки
+// Не отдаём оболочку по вложенному URL: её относительные URL ресурсов должны
+// разрешаться от корня приложения. У навигационных запросов нет фрагмента,
+// поэтому офлайн-ссылка на выставку проверяет #move уже в самом документе.
+const STORY_ALIASES = new Set(['story.html', 'story', 'story/', 'story/index.html']);
+
+function storyRedirect(root) {
+  const target = JSON.stringify(root.href).replace(/</g, '\\u003c');
+  const html = [
+    '<!doctype html><meta charset="utf-8"><title>Dinaburga 1810</title>',
+    '<script>',
+    'const target = new URL(' + target + ');',
+    'const params = new URLSearchParams(location.search);',
+    'if (params.has("spot") || params.has("obj") || location.hash.startsWith("#move=")) {',
+    '  if (params.get("view") === "story") params.delete("view");',
+    '} else {',
+    '  params.set("view", "story");',
+    '}',
+    'target.search = params.toString();',
+    'target.hash = location.hash;',
+    'location.replace(target);',
+    '</script>',
+  ].join('\n');
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 async function fallback(req) {
   if (req.mode === 'navigate') {
-    const u = new URL(req.url);
-    const relativePath = u.pathname.slice(new URL(self.registration.scope).pathname.length);
-    if (relativePath === 'app.html' || /^(?:app|story)\/(?:index\.html)?$/.test(relativePath)) {
-      const root = new URL(self.registration.scope);
-      const shell = await caches.open(CACHE);
-      if (await shell.match(root.href, { ignoreSearch: true }) ||
-          await shell.match(new URL('index.html', root).href, { ignoreSearch: true })) {
-        root.search = u.search;
-        if (relativePath.startsWith('story/') && !root.searchParams.has('spot') && !root.searchParams.has('obj')) {
-          root.searchParams.set('view', 'story');
-        }
+    const requested = new URL(req.url);
+    const root = new URL(self.registration.scope);
+    if (requested.pathname.startsWith(root.pathname)) {
+      const index = new URL('index.html', root);
+      const shell = (await cached(root.href)) || (await cached(index.href));
+      if (shell) {
+        if (requested.pathname === root.pathname || requested.pathname === index.pathname) return shell;
+        const relativePath = requested.pathname.slice(root.pathname.length);
+        if (STORY_ALIASES.has(relativePath)) return storyRedirect(root);
+        root.search = requested.search;
         return Response.redirect(root.href);
       }
     }
-    if (relativePath === 'app.html' || relativePath.startsWith('app/')) {
-      const appPage = await caches.match('./app.html', { ignoreSearch: true });
-      if (appPage) return appPage;
-    }
-    const page = await caches.match('./index.html', { ignoreSearch: true }) ||
-      await caches.match('./', { ignoreSearch: true });
-    if (page) return page;
   }
   return new Response('Нет сети, а этот файл ещё не сохранён. Откройте «Скачать для прогулки», когда появится интернет.',
     { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

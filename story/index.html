@@ -9,7 +9,9 @@
   <script>
     const target = new URL("../", location.href);
     const params = new URLSearchParams(location.search);
-    if (!params.has("spot") && !params.has("obj") && !location.hash.startsWith("#move=")) {
+    if (params.has("spot") || params.has("obj") || location.hash.startsWith("#move=")) {
+      if (params.get("view") === "story") params.delete("view");
+    } else {
       params.set("view", "story");
     }
     target.search = params.toString();

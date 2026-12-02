@@ -195,6 +195,77 @@ document.getElementById('exhibitEntryTitle').textContent = entryTitle;
 document.getElementById('exhibitEntryDetail').textContent = entryDetail + (lang === 'ru' ? '' : ' · RU');
 entry.hidden = false;
 
+// Archive prose keeps its Russian metadata. The controls follow the app language.
+const interfaceLabels = {
+  ru: ['Архив 1930-х', 'Путеводитель', 'Хроника', 'Книги (PDF)', 'Наложение', 'Лупа', 'О выставке', 'Текст выставки на русском'],
+  lv: ['30. gadu arhīvs', 'Ceļvedis', 'Hronika', 'Grāmatas (PDF)', 'Pārklājums', 'Lupa', 'Par izstādi', 'Izstādes teksts ir krieviski'],
+  en: ['1930s archive', 'Visitor guide', 'Chronicle', 'Books (PDF)', 'Overlay', 'Magnifier', 'About the exhibition', 'Exhibition text in Russian'],
+  lt: ['XX a. 4-ojo dešimtmečio archyvas', 'Lankytojo vadovas', 'Kronika', 'Knygos (PDF)', 'Perdanga', 'Lupa', 'Apie parodą', 'Parodos tekstas rusų kalba'],
+  pl: ['Archiwum lat 30.', 'Przewodnik', 'Kronika', 'Książki (PDF)', 'Nakładka', 'Lupa', 'O wystawie', 'Tekst wystawy po rosyjsku'],
+  de: ['Archiv der 1930er', 'Besucherführer', 'Chronik', 'Bücher (PDF)', 'Überlagerung', 'Lupe', 'Über die Ausstellung', 'Ausstellungstext auf Russisch'],
+  cs: ['Archiv 30. let', 'Průvodce', 'Kronika', 'Knihy (PDF)', 'Překrytí', 'Lupa', 'O výstavě', 'Text výstavy je v ruštině'],
+  et: ['1930. aastate arhiiv', 'Külastusjuht', 'Kroonika', 'Raamatud (PDF)', 'Ülekate', 'Luup', 'Näitusest', 'Näituse tekst on vene keeles'],
+  fr: ['Archives des années 1930', 'Guide de visite', 'Chronique', 'Livres (PDF)', 'Superposition', 'Loupe', 'À propos de l’exposition', 'Texte de l’exposition en russe'],
+  it: ['Archivio degli anni Trenta', 'Guida alla visita', 'Cronaca', 'Libri (PDF)', 'Sovrapposizione', 'Lente', 'Informazioni sulla mostra', 'Testo della mostra in russo'],
+  es: ['Archivo de los años treinta', 'Guía de visita', 'Crónica', 'Libros (PDF)', 'Superposición', 'Lupa', 'Acerca de la exposición', 'Texto de la exposición en ruso'],
+  zh: ['20世纪30年代档案', '参观指南', '历史影像', '图书（PDF）', '叠加', '放大镜', '关于展览', '展览文本为俄语'],
+  ar: ['أرشيف الثلاثينيات', 'دليل الزائر', 'السجل التاريخي', 'كتب (PDF)', 'تراكب', 'عدسة مكبّرة', 'عن المعرض', 'نص المعرض باللغة الروسية']
+};
+
+function labelExhibit(root) {
+  const [archive, guide, chronicle, books, overlay, magnifier, about, archiveNote] =
+    interfaceLabels[lang] || interfaceLabels.en;
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const t = window.T;
+  const setLanguage = node => {
+    node.lang = lang;
+    node.dir = dir;
+  };
+  const set = (selector, text) => {
+    for (const node of root.querySelectorAll(selector)) {
+      node.textContent = text;
+      setLanguage(node);
+    }
+  };
+  const chapterNames = {
+    '#exhibit-hero': entryTitle, '#ghost': overlay, '#archive': archive,
+    '#guide': guide, '#chronicle': chronicle, '#close': about
+  };
+  for (const link of root.querySelectorAll('.ledger-nav a, .roman-rail a')) {
+    const label = chapterNames[link.getAttribute('href')];
+    if (!label) continue;
+    const flyout = link.querySelector('.roman-rail__flyout span');
+    if (flyout) flyout.textContent = label;
+    else link.textContent = label;
+    link.setAttribute('aria-label', label);
+    setLanguage(link);
+  }
+
+  set('[data-exhibit-exit="home"]', (dir === 'rtl' ? '→ ' : '← ') + t('Главная'));
+  set('[data-exhibit-exit="map"]', t('Карта'));
+  set('[data-exhibit-exit="chronicle"]', chronicle + ' · 12');
+  set('a[href="#book-editions"], .book-editions__head h4', books);
+  set('.hero-actions a[href="#ghost"], [data-ghost-mode="blend"]', overlay);
+  set('[data-ghost-mode="loupe"]', magnifier);
+  set('label[for="ghostRange"]', overlay);
+  const range = root.querySelector('#ghostRange');
+  range.setAttribute('aria-label', t('Прозрачность старого фото'));
+  range.lang = lang;
+
+  const readout = root.querySelector('#ghostPct').parentElement;
+  readout.firstChild.textContent = overlay + ': ';
+  setLanguage(readout);
+  const modes = root.querySelector('.ghost-modes');
+  modes.setAttribute('aria-label', overlay);
+  setLanguage(modes);
+
+  if (lang !== 'ru') set('.hero-kicker', archiveNote);
+  for (const name of root.querySelectorAll('[data-book-edition] > span')) {
+    name.lang = name.parentElement.dataset.bookEdition;
+    name.dir = name.lang === 'ar' ? 'rtl' : 'ltr';
+  }
+}
+
 let assets;
 let links = [];
 let mounted;
@@ -306,6 +377,7 @@ async function syncExhibit() {
 
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
+  labelExhibit(root);
   for (const download of root.querySelectorAll('[data-book-edition]')) {
     const file = BOOK_PDF[download.dataset.bookEdition];
     if (file) download.href = file;

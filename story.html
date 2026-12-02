@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://dinaburga1810.lv/">
+  <title>Историческая выставка · Dinaburga 1810</title>
+  <script>
+    const target = new URL("./", location.href);
+    const params = new URLSearchParams(location.search);
+    if (params.has("spot") || params.has("obj") || location.hash.startsWith("#move=")) {
+      if (params.get("view") === "story") params.delete("view");
+    } else {
+      params.set("view", "story");
+    }
+    target.search = params.toString();
+    target.hash = location.hash;
+    location.replace(target);
+  </script>
+</head>
+<body><a href="./?view=story">Историческая выставка</a></body>
+</html>

@@ -1627,19 +1627,26 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   .v2-dhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
   .v2-dnav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
 </style>
+<link rel="stylesheet" href="story/edition.css">
 </head>
 <body>
 
 <section id="list" class="screen">
-  <header id="hero">
-    <img id="heroImg" src="photos/hero.jpg" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
+  <header id="hero" class="edition-hero">
+    <img class="edition-plan" src="story/assets/guide_intro_plan.webp" alt="" aria-hidden="true" width="714" height="714">
+    <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
     <div id="heroTop">
+      <span class="edition-brand" lang="lv">Dinaburga 1810</span>
       <div id="langBox"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Valoda / Язык / Language">🌐 <b id="langCur">RU</b> ▾</button><div id="langList" role="listbox" hidden></div></div>
       <button type="button" id="setOpen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div id="heroText">
       <h1>Крепость сквозь время</h1>
       <p class="sub">Найди в Даугавпилсской крепости место со старой фотографии и встань точно туда, откуда снимал фотограф.</p>
+      <div class="edition-actions">
+        <button type="button" class="main" id="editionOpenMap">Карта</button>
+        <button type="button" id="editionCompare">Сравнить</button>
+      </div>
     </div>
   </header>
   <div id="subBar" hidden><button type="button" id="subBack" aria-label="Назад">‹</button><h2 id="subTitle"></h2></div>
@@ -2656,6 +2663,12 @@ function goView(v, group) {
   setView(v);
   toListTop();
 }
+$('editionOpenMap').onclick = () => goView('map');
+$('editionCompare').onclick = () => {
+  $('v2ModeCmp').click();
+  $('v2Range').focus({ preventScroll: true });
+  $('v2Showcase').scrollIntoView({ block: 'start', behavior: 'instant' });
+};
 for (const b of document.querySelectorAll('#botNav .tab[data-view]')) b.onclick = () => {
   if (b.dataset.view === view && !(view === 'quests' && openQuest)) { toListTop(); return; }
   goView(b.dataset.view);
@@ -3726,7 +3739,9 @@ function renderObj() {
 const PHOTO_CACHE = 'krepost-photos', OFF_CACHE = 'krepost-offline';
 const SHELL = ['./', 'index.html', 'spots.js', 'quests.js', 'mosaics.js', 'history.js', 'guide.js', 'i18n.js', ...(window.I18N_FILES || []),
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/qrcode/qrcode.js', 'manifest.webmanifest', 'photos/hero.jpg', 'story/exhibit.js',
-  'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/assets/fonts/fonts.css'];
+  'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/edition.css', 'story/assets/fonts/fonts.css',
+  'story/assets/hero.webp', 'story/assets/guide_intro_plan.webp',
+  'story/assets/fonts/playfair-display-cyrillic-500-italic.woff2', 'story/assets/fonts/playfair-display-latin-500-italic.woff2'];
 const pathOf = u => new URL(u, location.href).pathname;
 function photoUrls(list, full) {
   const out = [];
@@ -4910,7 +4925,10 @@ $('moveShare').onclick = async () => {
 async function moveCheck() {
   const m = /^#move=([A-Za-z0-9_-]+)$/.exec(location.hash);
   if (!m) return;
-  try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* */ }
+  const url = new URL(location.href);
+  url.hash = '';
+  if (url.searchParams.get('view') === 'story') url.searchParams.delete('view');
+  try { history.replaceState(history.state, '', url); } catch { /* */ }
   let d;
   try { d = await moveDecode(m[1]); } catch { alert(T('Ссылка переноса повреждена. Сделайте новую на старом устройстве.')); return; }
   const known = new Set(SPOTS.map(s => s.id));
@@ -5951,6 +5969,13 @@ updateShotStats();
 /* Прямая ссылка на снимок (QR-табличка «точка для фото»): …/krepost/?spot=s153 — сразу камера с этим снимком.
    Номер из адреса убираем, чтобы «Назад» и перезагрузка вели в обычный список. */
 const FROM_SPOT = new URLSearchParams(location.search).has('spot');
+const FROM_PLACE = new URLSearchParams(location.search).has('obj');
+if (FROM_SPOT || FROM_PLACE) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('view') === 'story') url.searchParams.delete('view');
+  if (/^#(?:top|hero|exhibit-hero|ghost|archive|guide|book-editions|chronicle|close)$/.test(url.hash)) url.hash = '';
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+}
 (() => {
   const q = new URLSearchParams(location.search), id = q.get('spot');
   if (!id) return;
@@ -5960,7 +5985,6 @@ const FROM_SPOT = new URLSearchParams(location.search).has('spot');
   if (sp) openSpot(sp);
 })();
 /* Переход со страницы места: …/?lang=ru&obj=Собор — сразу открыть это место (30.11.2026). Параметры из адреса убираем. */
-const FROM_PLACE = /[?&]obj=/.test(location.search);
 (() => {
   const q = new URLSearchParams(location.search), g = q.get('obj');
   if (!q.has('obj') && !q.has('lang')) return;
@@ -6000,8 +6024,18 @@ if (document.documentElement.dir === 'rtl') {
   const bCmp = document.getElementById('v2ModeCmp'), bVid = document.getElementById('v2ModeVid');
   const sCmp = document.getElementById('v2CmpStage'), sVid = document.getElementById('v2VidStage'), hVid = document.getElementById('v2HeroVid');
   if (bCmp && bVid && sCmp && sVid && hVid) {
-    bCmp.onclick = () => { bCmp.classList.add('on'); bVid.classList.remove('on'); sCmp.style.display = ''; sVid.classList.remove('on'); hVid.pause(); };
-    bVid.onclick = () => { bVid.classList.add('on'); bCmp.classList.remove('on'); sCmp.style.display = 'none'; sVid.classList.add('on'); hVid.play().catch(() => {}); };
+    function selectShowcase(showVideo) {
+      bCmp.classList.toggle('on', !showVideo);
+      bVid.classList.toggle('on', showVideo);
+      bCmp.setAttribute('aria-selected', String(!showVideo));
+      bVid.setAttribute('aria-selected', String(showVideo));
+      sCmp.style.display = showVideo ? 'none' : '';
+      sVid.classList.toggle('on', showVideo);
+      if (showVideo) hVid.play().catch(() => {});
+      else hVid.pause();
+    }
+    bCmp.onclick = () => selectShowcase(false);
+    bVid.onclick = () => selectShowcase(true);
   }
   const CH = [
     { no:'01', y:'1810', f:'01-surveyor-river.mp4', t:'Разведка берега Даугавы', d:'Военный топограф осматривает излучину реки для будущей крепости.' },
