@@ -4136,8 +4136,16 @@ $('locBtn').onclick = () => {
     if (!lmap) return;
     if (meDot) meDot.remove();
     meDot = L.circleMarker([mePos.lat, mePos.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#3b82f6', fillOpacity: 1 }).addTo(lmap);
-    lmap.setView([mePos.lat, mePos.lng], Math.max(lmap.getZoom(), 17));
-    renderMap();
+    mapFocus = null;
+    lmap._fitFirst = false;
+    const centerMap = () => {
+      if (view !== 'map') return;
+      lmap.setView([mePos.lat, mePos.lng], Math.max(lmap.getZoom(), 17), { animate: false });
+      drawPins();
+    };
+    // Leaflet ignores setView while a zoom transition is already running.
+    if (lmap._animatingZoom) lmap.once('zoomend', centerMap);
+    else centerMap();
   }, () => { $('mapInfo').textContent = T('Не удалось определить место. Разрешите доступ к местоположению.'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
 };
 
