@@ -83,7 +83,6 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   .map[hidden] { display:none; }
   .card.off { opacity:.35; }
   .card .toggle { position:absolute; top:6px; right:6px; padding:8px 12px; font-size:14px; background:rgba(0,0,0,.75); }
-  #addInput { position:absolute; opacity:0; width:1px; height:1px; }
   /* Моя библиотека — свои снимки «тогда и сейчас» */
   #tabs { display:flex; gap:8px; margin:0 0 16px; }
   .tab { flex:1; padding:12px 10px; font-weight:600; border:1px solid var(--line); }
@@ -241,7 +240,6 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   .map { background:var(--paper); color:var(--ink); border:0; border-radius:3px; }
   .shot .pair { background:#f1e6cc; padding:8px; box-shadow:0 6px 16px rgba(0,0,0,.55); }
   .shot .pair img.old { left:16px; bottom:16px; }
-  label.btn[for=addInput] { font:600 15px var(--cond); text-transform:uppercase; letter-spacing:.04em; }
   /* шапка камеры/результата — бумажная бирка на скотче */
   #cam .bar, #result .bar { background:transparent; justify-content:center; position:relative; padding-top:18px; }
   #cam .bar .title, #result .bar .title { flex:0 1 auto; max-width:calc(100% - 80px); white-space:normal; text-align:center;
@@ -846,16 +844,6 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
 
   /* ===== Исторический слой карты ===== */
   .planLayer { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; max-width:none !important; }
-  .oldLayer { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; max-width:none !important; filter:sepia(.25) contrast(1.05); /* обрезаны подпись сайта внизу и белый уголок с надписью сверху справа */ clip-path:polygon(0 0, 88% 0, 100% 13%, 100% 97.3%, 0 97.3%); }
-  .oldLayer[hidden] { display:none; }
-  #oldBtn { flex:none; min-height:0; padding:9px 12px; border-radius:12px; background:#1c1610; color:#f3d27a; border:1px solid rgba(217,164,65,.45); font:700 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
-  #oldBtn[hidden] { display:none; } /* 21.11.2026: слой 1944 года пока убран, остаётся «Старый план» */
-  #oldBtn.on { background:#f6ecd8; color:#1c1610; border-color:#f6ecd8; }
-  #oldBar { margin:6px 16px 0; display:flex; flex-direction:column; gap:4px; }
-  #oldBar[hidden] { display:none; }
-  #oldBar label { color:#e6d8bd; font-size:13px; }
-  #oldBar input { width:100%; accent-color:#e8b84a; }
-  #oldNote { margin:0; color:var(--muted); font-size:13px; }
 
   /* ===== Плашка года при прокрутке ===== */
   #yearRail { position:fixed; z-index:25; right:0; top:calc(78px + env(safe-area-inset-top)); bottom:calc(96px + env(safe-area-inset-bottom)); width:10px; pointer-events:none; }
@@ -1400,10 +1388,6 @@ html[data-theme="light"] .offProg i { background:#b6162c; }
 html[data-theme="light"] #offHome { background:#f7f5f5; color:#d51a33; border:1px dashed rgba(182,22,44,.5); }
 html[data-theme="light"] .oActs button.oOff { background:#f7f5f5; color:#e6334b; border:1px dashed rgba(182,22,44,.45); }
 html[data-theme="light"] .oActs button.oOff.done { color:#4c8734; border-color:rgba(95,158,69,.6); }
-html[data-theme="light"] #oldBtn { background:#f7f5f5; color:#d51a33; border:1px solid rgba(182,22,44,.45); }
-html[data-theme="light"] #oldBtn.on { background:#1b1516; color:#f7f5f5; border-color:#1b1516; }
-html[data-theme="light"] #oldBar label { color:#e6334b; }
-html[data-theme="light"] #oldBar input { accent-color:#b6162c; }
 html[data-theme="light"] #yearBubble { background:rgba(27,21,22,.96); color:#f7f5f5; }
 html[data-theme="light"] #yearBubble.drag { background:#d51a33; }
 html[data-theme="light"] #yearBubble small { color:#6b5434; }
@@ -1688,7 +1672,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
         <input class="v2-range" id="v2Range" type="range" min="5" max="95" value="52" aria-label="Сравнение ~1920 и 2026">
       </div>
       <div class="v2-vstage" id="v2VidStage">
-        <video id="v2HeroVid" muted loop playsinline preload="none" poster="story/assets/chronicle-thumbs/12-procession-rampart.webp" data-src="videos/12-procession-rampart.mp4"></video>
+        <video id="v2HeroVid" muted loop playsinline preload="none" poster="story/assets/chronicle-thumbs/01-surveyor-river.webp" data-src="videos/01-surveyor-river.mp4"></video>
         <span class="v2-tag l">1810–1812 · Ожившая история</span>
       </div>
     </div>
@@ -1748,15 +1732,14 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   <div id="mapView" hidden>
     <div id="map"></div>
     <div id="tipBar" hidden></div>
-    <div id="mapBar"><button type="button" id="locBtn">📍 Где я</button><button type="button" id="oldBtn" aria-pressed="false" hidden>🕰 1944</button><span id="mapInfo"></span></div>
-    <div id="oldBar" hidden><label for="oldOp">Прозрачность старого слоя</label><input id="oldOp" type="range" min="15" max="100" value="65"><p id="oldNote">Немецкая аэросъёмка 1944 года наложена на карту примерно — погрешность до нескольких десятков метров.</p></div>
+    <div id="mapBar"><button type="button" id="locBtn">📍 Где я</button><span id="mapInfo"></span></div>
     <p id="mapLegend"><i class="lg todo"></i> не посещено <i class="lg done"></i> посещено <i class="lg near"></i> рядом с вами <i class="lg stop">1</i> точка аудиогида</p>
   </div>
   <div id="lib" hidden></div>
   <div id="gal" hidden></div>
   <div id="quests" hidden></div>
   <div id="mosDlg" hidden></div>
-  <div id="empty" hidden>Пока нет ни одного фото. Добавьте старый снимок, чтобы попробовать.</div>
+  <div id="empty" hidden>Пока нет ни одного фото.</div>
   <div id="yearRail" hidden><div id="yearBubble" role="slider" aria-label="Год"><b></b><small></small></div></div>
   <nav id="botNav">
     <button type="button" class="tab on" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Главная</span></button>
@@ -1832,8 +1815,6 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <p>Исторические справки собраны по открытым источникам и могут содержать неточности. Поправки и воспоминания очень ценны — пишите через 📜.</p>
     <p>Ваши снимки из «Библиотеки» хранятся только на вашем телефоне. Рассказы, отправленные через 📜, после проверки видят все; контакт видит только модератор. Чтобы понимать, что людям интересно, приложение отправляет анонимную статистику: язык, какие разделы и фото открывались и какие места сняты — без имени и номера телефона; вместо них — случайный номер, по которому видно только, сколько людей заходило и как долго. Если вы присылаете более точное место снимка, отправляется только место метки на карте. Имена, сами снимки и координаты телефона не отправляются. Карта, статистика и сам сайт загружаются с серверов OpenStreetMap, Supabase и GitHub; как любые сайты, они видят сетевой адрес вашего устройства.</p>
   </details>
-    <label class="btn" for="addInput">+ Добавить старое фото</label>
-    <input id="addInput" type="file" accept="image/*">
   </div>
 </dialog>
 
@@ -2188,18 +2169,16 @@ const coordsOf = s => geo[s.id] || (s.lat != null ? { lat: s.lat, lng: s.lng } :
 
 const ALL = 'Все';
 // Порядок вкладок — как идёт аудиогид (20.11.2026)
-const GROUPS = ['Райнис, 1920 (демо)', 'Михайловские ворота', 'Собор', 'Артиллерийский арсенал', 'Водоподъёмное здание', 'Николаевские ворота', 'Провиантский магазин', 'Комендантский дом', 'Комендантский сад и парк', 'Военный госпиталь', 'Инженерный арсенал', 'Александровские ворота', 'Константиновские ворота', 'Ворота (уточнить)', 'Редюиты и валы', 'Мосты и дороги', 'Улицы и здания', 'Солдаты и люди', 'Виды сверху', 'Другое'];
+const GROUPS = ['Михайловские ворота', 'Собор', 'Артиллерийский арсенал', 'Водоподъёмное здание', 'Николаевские ворота', 'Комендантский дом', 'Комендантский сад и парк', 'Военный госпиталь', 'Инженерный арсенал', 'Александровские ворота', 'Константиновские ворота', 'Редюиты и валы', 'Мосты и дороги', 'Улицы и здания', 'Солдаты и люди', 'Виды сверху', 'Другое'];
 const groupOf = s => s.group || 'Другое';
 let activeGroup = ALL;
 
 // Рисунки, открытки и интерьеры, которые нельзя переснять (illus), — не в ленте и не в камере, а в описании места
-// hidden: убраны модератором для всех (файлы остаются, модератор их видит и может вернуть)
-// Демо-снимки (demo:true) — только для Дайниса: включаются один раз ссылкой ?demo=1 (запоминается в телефоне), выключаются ?demo=0
+// hidden: убраны модератором для всех
 const DEMO = (() => { try { const q = new URLSearchParams(location.search).get('demo'); if (q === '1') localStorage.setItem('krepost.demo', '1'); if (q === '0') localStorage.removeItem('krepost.demo'); return localStorage.getItem('krepost.demo') === '1'; } catch { return false; } })();
-// Правило Дайниса: снимки «Солдаты и люди» не публикуем — посетители их не видят, модератор видит
+// Снимки «Солдаты и люди» показываем только для утверждённых городских ракурсов
 const NOT_PUBLIC_GROUPS = ['Солдаты и люди'];
-// 23.11.2026: Дайнис вернул 70 снимков группы, где главное — место (ворота, казармы, улицы, вал, памятник), без советской и нацистской формы
-const PUBLIC_OK = new Set(["s101", "s583", "s024", "s087", "s091", "s106", "s108", "s121", "s136", "s141", "s144", "s146", "s156", "s160", "s162", "s163", "s166", "s169", "s176", "s187", "s196", "s198", "s211", "s448", "s462", "s463", "s478", "s490", "s481", "s494", "s499", "s505", "s480", "s236", "s479", "s077", "s074", "s094", "s122", "s137", "s142", "s149", "s174", "s186", "s188", "s191", "s193", "s194", "s216", "s240", "s452", "s482", "s483", "s484", "s487", "s488", "s489", "s500", "s501", "s503", "s504", "s509", "s510", "s119", "s063", "s126", "s445", "s459", "s449", "s502", "s104"]);
+const PUBLIC_OK = new Set(["s101", "s583", "s024", "s087", "s091", "s106", "s108", "s121", "s133", "s136", "s141", "s144", "s146", "s156", "s160", "s162", "s163", "s166", "s169", "s176", "s187", "s196", "s198", "s211", "s448", "s462", "s463", "s478", "s490", "s481", "s494", "s499", "s505", "s480", "s236", "s479", "s077", "s074", "s094", "s122", "s137", "s142", "s149", "s174", "s186", "s188", "s191", "s193", "s194", "s216", "s240", "s452", "s482", "s483", "s484", "s487", "s488", "s489", "s500", "s501", "s503", "s504", "s509", "s510", "s119", "s063", "s126", "s445", "s459", "s449", "s502", "s104"]);
 /* Период «Военное авиационное училище (ДВВАИУ), 1948–1993» (23.11.2026, по просьбе Дайниса). Снимки с пометкой era
    не входят в общую ленту, карту, игру и счёт — их видно только внутри периода и только после дисклеймера (eraDlg). */
 const ERA = 'Военное авиационное училище (ДВВАИУ), 1948–1993';
@@ -2509,7 +2488,7 @@ async function updateLibCount() {
 }
 /* ===== Паспорт исследователя: печати за посещённые места и значки. Всё считается в телефоне, без регистрации. ===== */
 const BADGE_ICON = { 'Михайловские ворота': '🏰', 'Николаевские ворота': '🦅', 'Константиновские ворота': '🏛', 'Александровские ворота': '👑',
-  'Инженерный арсенал': '⚙️', 'Артиллерийский арсенал': '💣', 'Водоподъёмное здание': '💧', 'Провиантский магазин': '🌾', 'Комендантский дом': '🏠', 'Военный госпиталь': '⚕️', 'Собор': '⛪', 'Редюиты и валы': '🛡', 'Комендантский сад и парк': '🌳', 'Мосты и дороги': '🌉',
+  'Инженерный арсенал': '⚙️', 'Артиллерийский арсенал': '💣', 'Водоподъёмное здание': '💧', 'Комендантский дом': '🏠', 'Военный госпиталь': '⚕️', 'Собор': '⛪', 'Редюиты и валы': '🛡', 'Комендантский сад и парк': '🌳', 'Мосты и дороги': '🌉',
   'Улицы и здания': '🏘', 'Солдаты и люди': '🎖', 'Виды сверху': '🛩' };
 const GATES = ['Михайловские ворота', 'Николаевские ворота', 'Константиновские ворота', 'Александровские ворота'];
 function passportBadges(shots) {
@@ -3033,21 +3012,6 @@ const GAL_PERIODS = [
   { to: 1993, h: '1946–1993 · Советское время', d: 'Крепость занимают воинские части и военное авиационное училище.' },
   { to: 9999, h: 'Год не известен', d: '' },
 ];
-/* «2026 · Сегодня» (26.11.2026): снимки Дайниса — разборка постамента самолёта МиГ-19 на площади бывшего собора.
-   Не в игре, не на карте, не в счёте — только в галерее. Новые снимки «как меняется крепость сейчас» добавлять сюда. */
-const GAL_TODAY = {
-  h: '2026 · Сегодня',
-  d: '26 ноября 2026 года на площади, где до 1944 года стоял крепостной собор, разобрали постамент. В советское время на нём стоял самолёт МиГ-19 — символ авиационного училища.',
-  credit: 'Фото: Дайнис Миглан, 26.11.2026',
-  items: [
-    ['photos/today/mig_2026_6', 'Площадь бывшего собора: разборка постамента самолёта МиГ'],
-    ['photos/today/mig_2026_1', 'Лестница к площади собора, наверху работает экскаватор'],
-    ['photos/today/mig_2026_2', 'Груда камня и земли на месте постамента'],
-    ['photos/today/mig_2026_3', 'Камни и кирпич из основания постамента'],
-    ['photos/today/mig_2026_4', 'Экскаватор грузит обломки в самосвал'],
-    ['photos/today/mig_2026_5', 'Обломки постамента увозят на самосвале'],
-  ],
-};
 function gallerySpots() {
   // Только старые: снимки после 1993 года (новые, «как сейчас») в галерею не идут
   return byYear(allSpots().filter(s => s.src && !s.era && !s.hidden && !hiddenIds.includes(s.id) && (yearOfSpot(s) <= 1993 || yearOfSpot(s) === 9999)
@@ -3093,30 +3057,6 @@ function renderGallery() {
     }
     sec.append(grid); box.append(sec);
   });
-  // «2026 · Сегодня»: что происходит в крепости сейчас (снимки Дайниса)
-  {
-    const items = GAL_TODAY.items.map(([f, ti], k) => ({ id: 'today' + (k + 1), src: f + '.jpg', thumb: f + '_t.jpg', title: T(ti), year: '26.11.2026', hint: T(GAL_TODAY.d), group: 'Собор', credit: T(GAL_TODAY.credit) }));
-    const i = used.length;
-    const sec = document.createElement('section'); sec.className = 'galSec'; sec.id = 'galSec' + i;
-    const h = document.createElement('h3'); h.textContent = T(GAL_TODAY.h) + ' · ' + items.length; sec.append(h);
-    const d = document.createElement('p'); d.textContent = T(GAL_TODAY.d); sec.append(d);
-    const ch = document.createElement('button'); ch.type = 'button'; ch.className = 'chip'; ch.textContent = T(GAL_TODAY.h).split(' · ')[0];
-    ch.onclick = () => sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    jump.append(ch);
-    const grid = document.createElement('div'); grid.className = 'galGrid';
-    for (const s of items) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'galItem';
-      const img = document.createElement('img'); img.src = s.thumb; img.alt = s.title; img.loading = 'lazy'; img.decoding = 'async';
-      const gi = document.createElement('span'); gi.className = 'gi';
-      const ti = document.createElement('b'); ti.textContent = s.title;
-      const yr = document.createElement('small'); yr.className = 'gy'; yr.textContent = s.year;
-      const pl = document.createElement('small'); pl.textContent = '📍 ' + T('Собор');
-      gi.append(ti, yr, pl); b.append(img, gi);
-      b.onclick = () => { track('feature', 'gallery_today'); openIllus(s, items); };
-      grid.append(b);
-    }
-    sec.append(grid); box.append(sec);
-  }
   // Период училища — отдельно, через то же предупреждение, что и на главной
   if (!$('eraRow').hidden) {
     const er = document.createElement('button'); er.type = 'button'; er.className = 'galEra'; er.id = 'galEraBtn';
@@ -3764,7 +3704,7 @@ const SHELL = ['./', 'index.html', 'spots.js', 'quests.js', 'mosaics.js', 'histo
   'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js',
   'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/edition.css', 'story/assets/fonts/fonts.css',
   'story/assets/hero.webp', 'story/assets/guide_intro_plan.webp', 'story/assets/nikolaja-zima-1to1.webp', 'story/assets/nikolaja-2026-aligned.webp',
-  'story/assets/chronicle-thumbs/12-procession-rampart.webp',
+  'story/assets/chronicle-thumbs/01-surveyor-river.webp',
   'story/assets/fonts/playfair-display-cyrillic-500-italic.woff2', 'story/assets/fonts/playfair-display-latin-500-italic.woff2'];
 const pathOf = u => new URL(u, location.href).pathname;
 function photoUrls(list, full) {
@@ -4116,41 +4056,6 @@ function tipStart(s) {
   lmap.panBy([0, -Math.round(bar.offsetHeight / 2 + 4)], { animate: false }); // метка — в середине свободной части карты, а не под подсказкой
   drawPins();
 }
-/* Исторический слой: немецкая аэросъёмка 1944 года (снимок s562, источник PastVu) поверх карты.
-   Совмещён вручную по звезде цитадели, бастионам и берегу Даугавы: точка снимка (ax, ay) стоит в (lat, lng),
-   снимок повёрнут на rot градусов, один его пиксель — mpp метров. */
-const OLD_LAYER = { src: 'photos/spot562.jpg', ax: 490, ay: 325, lat: 55.886215, lng: 26.494528, mpp: 1.94, rot: -20.5 };
-let ovImg = null, ovOn = false;
-function ovDraw() {
-  if (!ovImg || !lmap) return;
-  const o = OLD_LAYER;
-  const mppMap = 156543.03392 * Math.cos(o.lat * Math.PI / 180) / Math.pow(2, lmap.getZoom());
-  const p = lmap.latLngToLayerPoint([o.lat, o.lng]);
-  ovImg.style.transform = `translate(${p.x}px,${p.y}px) rotate(${o.rot}deg) scale(${o.mpp / mppMap}) translate(${-o.ax}px,${-o.ay}px)`;
-  ovImg.style.visibility = 'visible';
-}
-function setOldLayer(on) {
-  if (!lmap) return;
-  if (on) track('feature', 'map1944');
-  ovOn = on;
-  if (on && !ovImg) {
-    ovImg = document.createElement('img');
-    ovImg.src = OLD_LAYER.src; ovImg.alt = ''; ovImg.className = 'oldLayer';
-    lmap.getPane('overlayPane').append(ovImg);
-    lmap.on('zoomstart', () => { if (ovImg) ovImg.style.visibility = 'hidden'; });
-    lmap.on('zoomend viewreset', ovDraw);
-    ovImg.onload = ovDraw;
-  }
-  if (ovImg) { ovImg.hidden = !on; ovImg.style.opacity = $('oldOp').value / 100; ovDraw(); }
-  $('oldBtn').classList.toggle('on', on);
-  $('oldBtn').setAttribute('aria-pressed', on);
-  $('oldBar').hidden = !on;
-  const attr = T('Аэрофото 1944: PastVu');
-  if (on) lmap.attributionControl.addAttribution(attr); else lmap.attributionControl.removeAttribution(attr);
-}
-$('oldBtn').onclick = () => setOldLayer(!ovOn);
-$('oldOp').oninput = () => { if (ovImg) ovImg.style.opacity = $('oldOp').value / 100; };
-
 $('locBtn').onclick = () => {
   if (!navigator.geolocation) { $('mapInfo').textContent = T('Телефон не может определить место.'); return; }
   $('mapInfo').textContent = T('Определяю, где вы…');
@@ -4528,8 +4433,7 @@ $('modLogin').onsubmit = async e => {
   let email = raw;
   if (!raw.includes('@')) {
     const d = raw.replace(/[\s+()-]/g, '');
-    if (/^\d+$/.test(d)) email = (d.length === 8 ? '371' + d : d) + '@dtt.local'; // одни цифры — телефон администратора клуба, как раньше
-    else email = d.toLowerCase() + '@krepost.local'; // логин модератора крепости: отдельный вход, к клубу отношения не имеет
+    email = d.toLowerCase() + '@krepost.local';
   }
   $('modGo').disabled = true; $('modMsg').textContent = 'Проверяем…';
   try {
@@ -4764,20 +4668,6 @@ function showThanks(n) {
   navPush();
 }
 $('thanksLater').onclick = () => navBack();
-/* Первый сохранённый снимок: «готово!» и просьба поддержать — один раз; ждём, пока закроют опрос */
-let firstTries = 0;
-function showFirstThanks() {
-  if (!DONATE_URL && !SPONSOR) return;
-  if (document.querySelector('dialog[open]') || !$('cam').hidden) { if (++firstTries < 40) setTimeout(showFirstThanks, 3000); return; }
-  $('thanksTitle').textContent = T('Первый снимок «тогда / сейчас» готов!');
-  $('thanksLater').textContent = T('▶ Продолжить');
-  $('donateBtn').hidden = !DONATE_URL;
-  if (DONATE_URL) $('donateBtn').href = DONATE_URL;
-  const sp = SPONSOR && (!SPONSOR.until || new Date() <= new Date(SPONSOR.until)) ? SPONSOR : null;
-  $('sponsorBox').hidden = !sp; if (sp) $('sponsorBox').textContent = sp.text;
-  track('feature', 'don_ask_first');
-  $('thanksDlg').showModal(); navPush();
-}
 /* Просьба поддержать — когда пройдены ВСЕ снимки одного места (Михайловские ворота, собор…), в любом порядке.
    Каждое место — один раз: отказался или задонатил — до следующего полностью пройденного места не спрашиваем. */
 const DON_ASKED_KEY = 'krepost.donAsked';
@@ -5225,23 +5115,6 @@ async function shrink(file, maxSide) {
     URL.revokeObjectURL(url);
   }
 }
-
-$('addInput').onchange = async e => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  let src;
-  try { src = await shrink(file, 1200); }
-  catch { alert(T('Не получилось открыть этот файл как фотографию.')); return; }
-  const title = (prompt(T('Как называется это место?'), '') || '').trim() || T('Без названия');
-  const spot = { id: 'a' + Date.now(), src, title };
-  if (!write(ADDED_KEY, [...added, spot])) {
-    alert(T('Закончилось место для фотографий в браузере. Удалите одно из старых фото.'));
-    return;
-  }
-  added.push(spot);
-  renderList();
-};
 
 function fit(stage, area, ratio) {
   const r = area.getBoundingClientRect();
@@ -5907,10 +5780,9 @@ $('shoot').onclick = async () => {
   enterInset();
   showResHint();
   countShot(current.id);
-  // Опрос — не после каждого снимка: после первого и потом на каждом десятом (5-й, 15-й, 25-й…). На 10-м, 20-м… показывается «спасибо».
+  // Мягкий опрос без наложения окон на первом снимке
   const nShot = read(SHOTS_KEY, 0);
-  if (nShot === 1 || nShot % 10 === 5) setTimeout(() => openSurvey(shotSpot.id), 1400); // когда старое фото уже ушло в уголок
-  if (nShot === 1 && !read('krepost.firstThanks', false)) { write('krepost.firstThanks', true); firstTries = 0; setTimeout(showFirstThanks, 4000); }
+  if (nShot === 5 || (nShot > 5 && nShot % 15 === 0)) setTimeout(() => openSurvey(shotSpot.id), 1400);
 };
 
 function label(ctx, text, x, y) {
@@ -5989,8 +5861,12 @@ if ('serviceWorker' in navigator) {
   }).catch(() => {});
 }
 
-/* Кнопка добавления нужна только пока своих точек нет */
-if (SPOTS.length) document.querySelector('label[for=addInput]').hidden = true;
+window.getExhibitStats = () => ({
+  gallery: gallerySpots().length,
+  game: visibleSpots().length,
+  categories: GROUPS.filter(g => visibleSpots().some(s => groupOf(s) === g)).length,
+  stops: GD.stops ? GD.stops.length : 13
+});
 renderList();
 /* Пока телефон простаивает, заранее подгрузить файл карты — тогда «Карта» откроется сразу.
    Не делаем этого в режиме экономии трафика. */
@@ -6327,7 +6203,7 @@ if (document.documentElement.dir === 'rtl') {
           <h2>Две крепости и <em>архив открыток</em></h2>
           <div class="scotch-rule" aria-hidden="true"></div>
           <p>
-            Крепость строилась сразу на обоих берегах Даугавы. В альбоме собраны редкие открытки межвоенных лет, квест по десяти воротам и коллекция авиационного училища.
+            Крепость строилась сразу на обоих берегах Даугавы. В альбоме собраны редкие открытки межвоенных лет, квест по воротам крепости и коллекция авиационного училища.
           </p>
         </div>
 
@@ -6399,7 +6275,7 @@ if (document.documentElement.dir === 'rtl') {
 
         <div class="rail-outro">
           <h3>Паспорт, <em>книга PDF</em> и офлайн</h3>
-          <p>Отмечай найденные точки (из 336), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.</p>
+          <p id="exhibitOutroTxt">Отмечай найденные точки (из 336), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.</p>
           <a class="btn-primary" href="./" data-exhibit-exit="map">Встать на точку →</a>
         </div>
       </div>
@@ -6496,7 +6372,7 @@ if (document.documentElement.dir === 'rtl') {
           <span class="visitor-roman">IV.</span>
           <div class="visitor-block__body">
             <h4>Книга, офлайн-режим и поддержка</h4>
-            <p><strong>Внутри приложения:</strong> полная книга о крепости (~230 стр., 89 иллюстраций) на 13 языках в PDF, 18 категорий мест, квест «Ворота крепости» (0/10) и работа без интернета.</p>
+            <p><strong>Внутри приложения:</strong> полная книга о крепости (~230 стр., 89 иллюстраций) на 13 языках в PDF, квест «Ворота крепости» и работа без интернета.</p>
             <p><strong>Проект бесплатный:</strong> без рекламы и регистрации. <a href="https://revolut.me/dainis9d0x" target="_blank" rel="noopener">Поддержать разработчика (Revolut)</a></p>
           </div>
         </div>
@@ -6591,7 +6467,7 @@ if (document.documentElement.dir === 'rtl') {
         <div class="departure-plate">
           <ul class="departure-plate__list">
             <li><strong>Старт:</strong> Николаевские ворота, ул. Николая 5 (Инфоцентр 10:00-18:00)</li>
-            <li><strong>Внутри:</strong> 386 фото, 336 точек, 13 остановок гида, 12 видео-глав, книга PDF</li>
+            <li id="exhibitInsideSummary"><strong>Внутри:</strong> 386 фото, 336 точек, 13 остановок гида, 12 видео-глав, книга PDF</li>
             <li><strong>Доступ:</strong> Бесплатно, 13 языков, без регистрации, работает офлайн</li>
           </ul>
           <a class="btn-primary btn-primary--lg" href="./" data-exhibit-exit="map">Встать на точку →</a>

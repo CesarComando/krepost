@@ -260,6 +260,24 @@ function labelExhibit(root) {
   setLanguage(modes);
 
   if (lang !== 'ru') set('.hero-kicker', archiveNote);
+  if (typeof window.getExhibitStats === 'function') {
+    const st = window.getExhibitStats();
+    const cells = root.querySelectorAll('.hero-colophon__grid .colophon-cell');
+    if (cells[0]) {
+      const dd = cells[0].querySelector('dd');
+      const dt = cells[0].querySelector('dt');
+      if (dd && dd.firstChild) dd.firstChild.textContent = st.gallery + ' ';
+      if (dt) dt.textContent = `Архивная галерея и ${st.game} точек съёмки`;
+    }
+    const factNums = root.querySelectorAll('.facts-strip .fact-cell__num');
+    if (factNums[0]) { factNums[0].dataset.scCount = `0 ${st.gallery}`; factNums[0].textContent = String(st.gallery); }
+    if (factNums[1]) { factNums[1].dataset.scCount = `0 ${st.game}`; factNums[1].textContent = String(st.game); }
+    if (factNums[2]) { factNums[2].dataset.scCount = `0 ${st.stops}`; factNums[2].textContent = String(st.stops); }
+    const outro = root.querySelector('#exhibitOutroTxt');
+    if (outro) outro.textContent = `Отмечай найденные точки (из ${st.game}), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.`;
+    const inside = root.querySelector('#exhibitInsideSummary');
+    if (inside) inside.innerHTML = `<strong>Внутри:</strong> ${st.gallery} фото, ${st.game} точек, ${st.stops} остановок гида, 12 видео-глав, книга PDF`;
+  }
   for (const name of root.querySelectorAll('[data-book-edition] > span')) {
     name.lang = name.parentElement.dataset.bookEdition;
     name.dir = name.lang === 'ar' ? 'rtl' : 'ltr';

@@ -525,19 +525,6 @@ window.SPOTS_DATA = [
   "group": "Мосты и дороги"
  },
  {
-  "id": "s055",
-  "src": "photos/spot055.jpg",
-  "thumb": "photos/thumbs/spot055.jpg",
-  "title": "Солдаты у пушек и пирамиды ядер",
-  "year": "1941-1944",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "470184446_592187423464176_3244501568797605742_n.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
   "id": "s056",
   "src": "photos/spot056.jpg",
   "thumb": "photos/thumbs/spot056.jpg",
@@ -1018,18 +1005,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s105",
-  "src": "photos/spot105.jpg",
-  "thumb": "photos/thumbs/spot105.jpg",
-  "title": "Daugavpils Cietoksnis. Latvijas armijas karavīri. Zemgales divīzija. 11…",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid0xBqHFhK1aUdiq7ZB9nH6TMwxU1SUSdijfkjJ2ZzZepgZQ4pWtppVijHrqW1CLyBol",
-  "original": "489913360_738358628860681_3492844122284669656_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s106",
   "src": "photos/spot106.jpg",
   "thumb": "photos/thumbs/spot106.jpg",
@@ -1065,18 +1040,6 @@ window.SPOTS_DATA = [
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
   "source": "https://www.facebook.com/photo/?fbid=419564397406774",
   "original": "489924000_738189395544271_1830081876286391238_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s109",
-  "src": "photos/spot109.jpg",
-  "thumb": "photos/thumbs/spot109.jpg",
-  "title": "Daugavpils cietoksnis. Mihaila iela 11.",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid0H5DFguqnPtHaRbryKb3znx6iqrAD8zucEfiSXRX676nU4skR4nzrkWgHEy2S3EgTl",
-  "original": "489943883_738193515543859_4809971715363214622_n.jpg",
   "group": "Солдаты и люди"
  },
  {
@@ -1158,18 +1121,6 @@ window.SPOTS_DATA = [
   "lng": 26.499345
  },
  {
-  "id": "s118",
-  "src": "photos/spot118.jpg",
-  "thumb": "photos/thumbs/spot118.jpg",
-  "title": "Групповой снимок солдат с пулемётами",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=427248133305067",
-  "original": "490020010_738354492194428_1701501542556570457_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s119",
   "src": "photos/spot119.jpg",
   "thumb": "photos/thumbs/spot119.jpg",
@@ -1218,18 +1169,6 @@ window.SPOTS_DATA = [
   "group": "Николаевские ворота"
  },
  {
-  "id": "s124",
-  "src": "photos/spot124.jpg",
-  "thumb": "photos/thumbs/spot124.jpg",
-  "title": "Daugavpils Cietoksnis. Latvijas armijas karavīri. Zemgales divīzija. 11…",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid0xBqHFhK1aUdiq7ZB9nH6TMwxU1SUSdijfkjJ2ZzZepgZQ4pWtppVijHrqW1CLyBol",
-  "original": "490089030_738358665527344_7890148817621918785_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s125",
   "src": "photos/spot125.jpg",
   "thumb": "photos/thumbs/spot125.jpg",
@@ -1251,18 +1190,6 @@ window.SPOTS_DATA = [
   "credit": "Источник и автор не установлены",
   "source": "",
   "original": "490116869_738204832209394_943030705327841471_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s127",
-  "src": "photos/spot127.jpg",
-  "thumb": "photos/thumbs/spot127.jpg",
-  "title": "Daugavpils Cietoksnis. Latvijas armijas karavīri. Zemgales divīzija. 11…",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid0xBqHFhK1aUdiq7ZB9nH6TMwxU1SUSdijfkjJ2ZzZepgZQ4pWtppVijHrqW1CLyBol",
-  "original": "490135473_738358415527369_468219210751847938_n.jpg",
   "group": "Солдаты и люди"
  },
  {
@@ -1577,30 +1504,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s158",
-  "src": "photos/spot158.jpg",
-  "thumb": "photos/thumbs/spot158.jpg",
-  "title": "Офицер верхом у здания",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "490499156_738663802163497_238538642854862881_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s159",
-  "src": "photos/spot159.jpg",
-  "thumb": "photos/thumbs/spot159.jpg",
-  "title": "Солдаты в касках под деревом",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "490539575_737637025599508_5821000816668366332_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s160",
   "src": "photos/spot160.jpg",
   "thumb": "photos/thumbs/spot160.jpg",
@@ -1749,18 +1652,6 @@ window.SPOTS_DATA = [
   "group": "Константиновские ворота"
  },
  {
-  "id": "s178",
-  "src": "photos/spot178.jpg",
-  "thumb": "photos/thumbs/spot178.jpg",
-  "title": "Daugavpils cietoksnis.",
-  "year": "1900-1930",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=478202074876339",
-  "original": "490858120_739916165371594_7397443730820098547_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s179",
   "src": "photos/spot179.jpg",
   "thumb": "photos/thumbs/spot179.jpg",
@@ -1907,18 +1798,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s192",
-  "src": "photos/spot192.jpg",
-  "thumb": "photos/thumbs/spot192.jpg",
-  "title": "Групповой снимок солдат у укрепления",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "492223367_750274431002434_6638638554280023564_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s193",
   "src": "photos/spot193.jpg",
   "thumb": "photos/thumbs/spot193.jpg",
@@ -2013,21 +1892,6 @@ window.SPOTS_DATA = [
   "source": "",
   "original": "662913608_1034253719271169_1480653823077775809_n.jpg",
   "group": "Михайловские ворота"
- },
- {
-  "id": "s206",
-  "src": "photos/spot206.jpg",
-  "thumb": "photos/thumbs/spot206.jpg",
-  "title": "Komandanta dārzs, Daugavpils cietoksnis. Kādreiz šeit bija vienkāršs…",
-  "year": "1900-1915",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo.php?fbid=1055286957167845",
-  "original": "681812534_1055286967167844_18899659323937853_n.jpg",
-  "group": "Комендантский сад и парк",
-  "lat": 55.885935,
-  "lng": 26.49432,
-  "hidden": true
  },
  {
   "id": "s207",
@@ -2172,21 +2036,6 @@ window.SPOTS_DATA = [
   "group": "Комендантский сад и парк"
  },
  {
-  "id": "s219",
-  "src": "photos/spot219.jpg",
-  "thumb": "photos/thumbs/spot219.jpg",
-  "title": "Беседка, за ней госпиталь",
-  "year": "1900-1915",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "687428115_1055290617167479_5847630197421297207_n.jpg",
-  "group": "Комендантский сад и парк",
-  "lat": 55.8859,
-  "lng": 26.4943,
-  "hidden": true
- },
- {
   "id": "s220",
   "src": "photos/spot220.jpg",
   "thumb": "photos/thumbs/spot220.jpg",
@@ -2247,18 +2096,6 @@ window.SPOTS_DATA = [
   "group": "Улицы и здания"
  },
  {
-  "id": "s229",
-  "src": "photos/spot229.jpg",
-  "thumb": "photos/thumbs/spot229.jpg",
-  "title": "Солдат у беседки",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "874966937_1219410170755522_2210702103177715788_n.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s230",
   "src": "photos/spot230.jpg",
   "thumb": "photos/thumbs/spot230.jpg",
@@ -2283,18 +2120,6 @@ window.SPOTS_DATA = [
   "source": "",
   "original": "877739446_1219409997422206_3854620631091076033_n.jpg",
   "group": "Комендантский сад и парк"
- },
- {
-  "id": "s232",
-  "src": "photos/spot232.jpg",
-  "thumb": "photos/thumbs/spot232.jpg",
-  "title": "Cietokšņa parka lapene. Komandanta dārza lapene Daugavpils cietoksnī.…",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid02NRFvZpzgmNcKUgLQEHcyVGsUzm1SZs291uGqjLGHPzdMMSAXWV6fveDexxvgb5iil",
-  "original": "880238704_1219410050755534_6996188069888421803_n.avif",
-  "group": "Солдаты и люди"
  },
  {
   "id": "s236",
@@ -2710,7 +2535,7 @@ window.SPOTS_DATA = [
   "lat": 55.882931,
   "lng": 26.495246
  },
-  {
+ {
   "id": "s276",
   "src": "photos/spot276.jpg",
   "title": "Кордегардия Николаевских ворот",
@@ -2790,7 +2615,7 @@ window.SPOTS_DATA = [
   "lat": 55.882924,
   "lng": 26.496636
  },
-  {
+ {
   "id": "s284",
   "src": "photos/spot284.jpg",
   "title": "Крепостной собор, рисунок 1898 года",
@@ -2892,7 +2717,7 @@ window.SPOTS_DATA = [
   "thumb": "photos/thumbs/spot291.jpg",
   "group": "Собор"
  },
-   {
+ {
   "id": "s293",
   "src": "photos/spot293.jpg",
   "title": "Колокольня собора при луне",
@@ -3575,7 +3400,7 @@ window.SPOTS_DATA = [
   "source": "https://www.facebook.com/photo/?fbid=255003397196209",
   "original": "1920-1940__fb_255003397196209.jpg",
   "thumb": "photos/thumbs/spot347.jpg",
-  "group": "Инженерный арсенал",
+  "group": "Инженерный арсенал"
  },
  {
   "id": "s348",
@@ -3652,19 +3477,6 @@ window.SPOTS_DATA = [
   "group": "Улицы и здания"
  },
  {
-  "id": "s355",
-  "src": "photos/spot355.jpg",
-  "title": "Аптека военного госпиталя",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=446880131341867",
-  "original": "1920-1940__fb_446880131341867.jpg",
-  "thumb": "photos/thumbs/spot355.jpg",
-  "group": "Военный госпиталь",
-  "hidden": true
- },
- {
   "id": "s356",
   "src": "photos/spot356.jpg",
   "title": "Двор Александровской казармы",
@@ -3739,21 +3551,6 @@ window.SPOTS_DATA = [
   "group": "Улицы и здания",
   "lat": 55.886146,
   "lng": 26.490777
- },
- {
-  "id": "s368",
-  "src": "photos/spot368.jpg",
-  "title": "Курсанты на скамье у казармы",
-  "year": "1975-1980",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1245000",
-  "original": "1975-1980__pastvu_1245000.jpg",
-  "thumb": "photos/thumbs/spot368.jpg",
-  "group": "Улицы и здания",
-  "lat": 55.887316,
-  "lng": 26.490515,
-  "hidden": true
  },
  {
   "id": "s371",
@@ -3894,21 +3691,6 @@ window.SPOTS_DATA = [
   "group": "Улицы и здания",
   "lat": 55.887009,
   "lng": 26.49177
- },
- {
-  "id": "s395",
-  "src": "photos/spot395.jpg",
-  "title": "Выпуск лейтенантов у казарм, 1978",
-  "year": "1978",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1245040",
-  "original": "1978__pastvu_1245040.jpg",
-  "thumb": "photos/thumbs/spot395.jpg",
-  "group": "Улицы и здания",
-  "lat": 55.885574,
-  "lng": 26.494549,
-  "hidden": true
  },
  {
   "id": "s398",
@@ -4078,36 +3860,6 @@ window.SPOTS_DATA = [
   "lng": 26.499579
  },
  {
-  "id": "s416",
-  "src": "photos/spot416.jpg",
-  "title": "Штаб училища, обелиск",
-  "year": "1970-1979",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1242254",
-  "original": "1970-1979__pastvu_1242254.jpg",
-  "thumb": "photos/thumbs/spot416.jpg",
-  "group": "Комендантский дом",
-  "lat": 55.885697,
-  "lng": 26.493498,
-  "hidden": true
- },
- {
-  "id": "s417",
-  "src": "photos/spot417.jpg",
-  "title": "Плац и штаб училища",
-  "year": "1971-1974",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1242257",
-  "original": "1971-1974__pastvu_1242257.jpg",
-  "thumb": "photos/thumbs/spot417.jpg",
-  "group": "Комендантский дом",
-  "lat": 55.885403,
-  "lng": 26.494195,
-  "hidden": true
- },
- {
   "id": "s418",
   "src": "photos/spot418.jpg",
   "title": "Плац, учебный корпус и штаб",
@@ -4193,19 +3945,6 @@ window.SPOTS_DATA = [
   "lng": 26.493145
  },
  {
-  "id": "s424",
-  "src": "photos/spot424.jpg",
-  "title": "Девочки на улице у жилых домов, 1982",
-  "year": "1982",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/51582/",
-  "original": "1982__zudusilatvija_51582.jpg",
-  "thumb": "photos/thumbs/spot424.jpg",
-  "group": "Улицы и здания",
-  "hidden": true
- },
- {
   "id": "s425",
   "src": "photos/spot425.jpg",
   "title": "Сад сверху, клумба и беседка",
@@ -4218,18 +3957,6 @@ window.SPOTS_DATA = [
   "group": "Комендантский сад и парк"
  },
  {
-  "id": "s426",
-  "src": "photos/spot426.jpg",
-  "title": "Памятник в Комендантском саду, вид вблизи",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1920-1930__6aa8edee0527e.jpg",
-  "thumb": "photos/thumbs/spot426.jpg",
-  "group": "Комендантский сад и парк"
- },
-  {
   "id": "s427",
   "src": "photos/spot427.jpg",
   "title": "Дорожка в парке, беседка, фонари",
@@ -4412,21 +4139,6 @@ window.SPOTS_DATA = [
   "lng": 26.495096
  },
  {
-  "id": "s443",
-  "src": "photos/spot443.jpg",
-  "title": "Ребёнок на пирамиде ядер",
-  "year": "1975-1985",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1239493",
-  "original": "1975-1985__pastvu_1239493.jpg",
-  "thumb": "photos/thumbs/spot443.jpg",
-  "group": "Комендантский сад и парк",
-  "lat": 55.886243,
-  "lng": 26.495836,
-  "hidden": true
- },
- {
   "id": "s444",
   "src": "photos/spot444.jpg",
   "title": "Памятник-фонтан, 1980-е",
@@ -4455,30 +4167,6 @@ window.SPOTS_DATA = [
   "lng": 26.498417
  },
  {
-  "id": "s446",
-  "src": "photos/spot446.jpg",
-  "title": "Немецкие офицеры на ступенях собора, 1918",
-  "year": "1918",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110268094989447",
-  "original": "1918__fb_110268094989447.jpg",
-  "thumb": "photos/thumbs/spot446.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s447",
-  "src": "photos/spot447.jpg",
-  "title": "Делегаты латышских стрелков",
-  "year": "ок. 1917",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110174768332113",
-  "original": "ок-1917__fb_110174768332113.jpg",
-  "thumb": "photos/thumbs/spot447.jpg",
-  "group": "Солдаты и люди"
- },
- {
   "id": "s448",
   "src": "photos/spot448.jpg",
   "title": "Построение артполка, командиры салютуют",
@@ -4503,44 +4191,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s572",
-  "src": "photos/spot572.jpg",
-  "title": "Всадник у входа в казарму",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1920-1930__6aafab54457dc.jpg",
-  "thumb": "photos/thumbs/spot572.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s450",
-  "src": "photos/spot450.jpg",
-  "title": "Конная артиллерия на учениях, самолёт",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984558251134",
-  "original": "1920-1940__fb_110984558251134.jpg",
-  "thumb": "photos/thumbs/spot450.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s451",
-  "src": "photos/spot451.jpg",
-  "title": "Артиллеристы у орудия",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984614917795",
-  "original": "1920-1940__fb_110984614917795.jpg",
-  "thumb": "photos/thumbs/spot451.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
   "id": "s452",
   "src": "photos/spot452.jpg",
   "title": "Орудия Земгальского полка под деревьями",
@@ -4553,84 +4203,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s453",
-  "src": "photos/spot453.jpg",
-  "title": "Артиллеристы в строю на площади",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984778251112",
-  "original": "1920-1940__fb_110984778251112.jpg",
-  "thumb": "photos/thumbs/spot453.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s454",
-  "src": "photos/spot454.jpg",
-  "title": "Артиллерист с пулемётом",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984781584445",
-  "original": "1920-1940__fb_110984781584445.jpg",
-  "thumb": "photos/thumbs/spot454.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s455",
-  "src": "photos/spot455.jpg",
-  "title": "Ночные учения артиллеристов",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984818251108",
-  "original": "1920-1940__fb_110984818251108.jpg",
-  "thumb": "photos/thumbs/spot455.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s456",
-  "src": "photos/spot456.jpg",
-  "title": "Конная артиллерия на лесной дороге",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984861584437",
-  "original": "1920-1940__fb_110984861584437.jpg",
-  "thumb": "photos/thumbs/spot456.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s457",
-  "src": "photos/spot457.jpg",
-  "title": "Расчёт орудия в соснах",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984878251102",
-  "original": "1920-1940__fb_110984878251102.jpg",
-  "thumb": "photos/thumbs/spot457.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s458",
-  "src": "photos/spot458.jpg",
-  "title": "Артиллеристы в касках у орудия",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984888251101",
-  "original": "1920-1940__fb_110984888251101.jpg",
-  "thumb": "photos/thumbs/spot458.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
   "id": "s459",
   "src": "photos/spot459.jpg",
   "title": "Военные музыканты у готической постройки",
@@ -4640,30 +4212,6 @@ window.SPOTS_DATA = [
   "source": "https://www.facebook.com/photo/?fbid=142960665053523",
   "original": "1920-1940__fb_142960665053523.jpg",
   "thumb": "photos/thumbs/spot459.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s460",
-  "src": "photos/spot460.jpg",
-  "title": "Офицеры и штатские у палаток",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=165332606149662",
-  "original": "1920-1940__fb_165332606149662.jpg",
-  "thumb": "photos/thumbs/spot460.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s461",
-  "src": "photos/spot461.jpg",
-  "title": "Два офицера на старом орудийном стволе",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=165332636149659",
-  "original": "1920-1940__fb_165332636149659.jpg",
-  "thumb": "photos/thumbs/spot461.jpg",
   "group": "Солдаты и люди"
  },
  {
@@ -4689,188 +4237,6 @@ window.SPOTS_DATA = [
   "original": "1920-1940__fb_259290760100806.jpg",
   "thumb": "photos/thumbs/spot463.jpg",
   "group": "Солдаты и люди"
- },
- {
-  "id": "s464",
-  "src": "photos/spot464.jpg",
-  "title": "Военные у входа «ZAP 2 baterija»",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=376257441737470",
-  "original": "1920-1940__fb_376257441737470.jpg",
-  "thumb": "photos/thumbs/spot464.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s465",
-  "src": "photos/spot465.jpg",
-  "title": "Солдаты на орудийном стволе",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=421249057238308",
-  "original": "1920-1940__fb_421249057238308.jpg",
-  "thumb": "photos/thumbs/spot465.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s466",
-  "src": "photos/spot466.jpg",
-  "title": "Солдаты-музыканты у здания",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=421249167238297",
-  "original": "1920-1940__fb_421249167238297.jpg",
-  "thumb": "photos/thumbs/spot466.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s467",
-  "src": "photos/spot467.jpg",
-  "title": "Музыканты со скрипкой и гармонью",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=421250493904831",
-  "original": "1920-1940__fb_421250493904831.jpg",
-  "thumb": "photos/thumbs/spot467.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s468",
-  "src": "photos/spot468.jpg",
-  "title": "Портрет латвийского солдата",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224779874069",
-  "original": "1920-1940__fb_428224779874069.jpg",
-  "thumb": "photos/thumbs/spot468.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s469",
-  "src": "photos/spot469.jpg",
-  "title": "Два латвийских солдата, студийное фото",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224783207402",
-  "original": "1920-1940__fb_428224783207402.jpg",
-  "thumb": "photos/thumbs/spot469.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s470",
-  "src": "photos/spot470.jpg",
-  "title": "Солдаты в шинелях на снегу",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224786540735",
-  "original": "1920-1940__fb_428224786540735.jpg",
-  "thumb": "photos/thumbs/spot470.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s471",
-  "src": "photos/spot471.jpg",
-  "title": "Два солдата читают газету",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224789874068",
-  "original": "1920-1940__fb_428224789874068.jpg",
-  "thumb": "photos/thumbs/spot471.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s472",
-  "src": "photos/spot472.jpg",
-  "title": "Портрет солдата в фуражке",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224939874053",
-  "original": "1920-1940__fb_428224939874053.jpg",
-  "thumb": "photos/thumbs/spot472.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s473",
-  "src": "photos/spot473.jpg",
-  "title": "Портрет молодого солдата с аксельбантом",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224943207386",
-  "original": "1920-1940__fb_428224943207386.jpg",
-  "thumb": "photos/thumbs/spot473.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s474",
-  "src": "photos/spot474.jpg",
-  "title": "Военный верхом у деревянного дома",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224949874052",
-  "original": "1920-1940__fb_428224949874052.jpg",
-  "thumb": "photos/thumbs/spot474.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s475",
-  "src": "photos/spot475.jpg",
-  "title": "Групповой портрет военных в студии",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224956540718",
-  "original": "1920-1940__fb_428224956540718.jpg",
-  "thumb": "photos/thumbs/spot475.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s476",
-  "src": "photos/spot476.jpg",
-  "title": "Трое солдат на фоне зелени",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428224966540717",
-  "original": "1920-1940__fb_428224966540717.jpg",
-  "thumb": "photos/thumbs/spot476.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s477",
-  "src": "photos/spot477.jpg",
-  "title": "Десять латвийских солдат",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=428225073207373",
-  "original": "1920-1940__fb_428225073207373.jpg",
-  "thumb": "photos/thumbs/spot477.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
  },
  {
   "id": "s478",
@@ -4963,32 +4329,6 @@ window.SPOTS_DATA = [
   "lng": 26.495872
  },
  {
-  "id": "s485",
-  "src": "photos/spot485.jpg",
-  "title": "Портрет солдата Блумса",
-  "year": "1924",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/53993/",
-  "original": "1924__zudusilatvija_53993_1.jpg",
-  "thumb": "photos/thumbs/spot485.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s486",
-  "src": "photos/spot486.jpg",
-  "title": "Портрет солдата латвийской армии",
-  "year": "1924",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/53994/",
-  "original": "1924__zudusilatvija_53994_1.jpg",
-  "thumb": "photos/thumbs/spot486.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
   "id": "s487",
   "src": "photos/spot487.jpg",
   "title": "Праздник 11-го Добельского полка",
@@ -5045,47 +4385,6 @@ window.SPOTS_DATA = [
   "lng": 26.495371
  },
  {
-  "id": "s491",
-  "src": "photos/spot491.jpg",
-  "title": "Солдаты с винтовками зимой у здания",
-  "year": "1925-1940",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1252139",
-  "original": "1925-1940__pastvu_1252139.jpg",
-  "thumb": "photos/thumbs/spot491.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.883437,
-  "lng": 26.498447
- },
- {
-  "id": "s492",
-  "src": "photos/spot492.jpg",
-  "title": "Солдаты у кирпичной стены, 1925",
-  "year": "1925",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/35232/",
-  "original": "1925__zudusilatvija_35232_1.jpg",
-  "thumb": "photos/thumbs/spot492.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s493",
-  "src": "photos/spot493.jpg",
-  "title": "Кузница Земгальского артполка",
-  "year": "1927",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1251812",
-  "original": "1927__pastvu_1251812.jpg",
-  "thumb": "photos/thumbs/spot493.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.883845,
-  "lng": 26.494861,
-  "hidden": true
- },
- {
   "id": "s494",
   "src": "photos/spot494.jpg",
   "title": "Солдаты у кузницы артполка",
@@ -5098,96 +4397,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди",
   "lat": 55.88376,
   "lng": 26.494655
- },
- {
-  "id": "s495",
-  "src": "photos/spot495.jpg",
-  "title": "Офицеры со знаменем полка, 1928",
-  "year": "1928",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/45463/",
-  "original": "1928__zudusilatvija_45463.jpg",
-  "thumb": "photos/thumbs/spot495.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s496",
-  "src": "photos/spot496.jpg",
-  "title": "Строй солдат на площади, 1929",
-  "year": "1929",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/38647/",
-  "original": "1929__zudusilatvija_38647_1.jpg",
-  "thumb": "photos/thumbs/spot496.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s497",
-  "src": "photos/spot497.jpg",
-  "title": "Присяга солдат, 1929",
-  "year": "1929",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/39736/",
-  "original": "1929__zudusilatvija_39736_1.jpg",
-  "thumb": "photos/thumbs/spot497.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s498",
-  "src": "photos/spot498.jpg",
-  "title": "Солдаты с повозкой на заснеженной дороге у вала",
-  "year": "1930-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1930-1940__6aafabc5b9e6a.jpg",
-  "thumb": "photos/thumbs/spot498.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s573",
-  "src": "photos/spot573.jpg",
-  "title": "Солдаты с повозкой в сосновом лесу",
-  "year": "1930-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1930-1940__6aafabc5b9e6a.jpg",
-  "thumb": "photos/thumbs/spot573.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s574",
-  "src": "photos/spot574.jpg",
-  "title": "Повозка и солдаты у вала зимой",
-  "year": "1930-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1930-1940__6aafabc5b9e6a.jpg",
-  "thumb": "photos/thumbs/spot574.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s575",
-  "src": "photos/spot575.jpg",
-  "title": "Всадники на дороге зимой",
-  "year": "1930-1940",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1930-1940__6aafabc5b9e6a.jpg",
-  "thumb": "photos/thumbs/spot575.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
  },
  {
   "id": "s499",
@@ -5284,43 +4493,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди"
  },
  {
-  "id": "s506",
-  "src": "photos/spot506.jpg",
-  "title": "10-й Айзпутский полк на склоне вала",
-  "year": "1930",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/49939/",
-  "original": "1930__zudusilatvija_49939.jpg",
-  "thumb": "photos/thumbs/spot506.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s507",
-  "src": "photos/spot507.jpg",
-  "title": "Новобранцы 10-го полка",
-  "year": "1930",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/49940/",
-  "original": "1930__zudusilatvija_49940.jpg",
-  "thumb": "photos/thumbs/spot507.jpg",
-  "group": "Солдаты и люди"
- },
- {
-  "id": "s508",
-  "src": "photos/spot508.jpg",
-  "title": "Рождество 1930: дети в костюмах гномов",
-  "year": "1930",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/6923/",
-  "original": "1930__zudusilatvija_6923.jpg",
-  "thumb": "photos/thumbs/spot508.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
   "id": "s509",
   "src": "photos/spot509.jpg",
   "title": "Праздничный обед 10-го полка, 1932",
@@ -5347,342 +4519,6 @@ window.SPOTS_DATA = [
   "group": "Солдаты и люди",
   "lat": 55.887394,
   "lng": 26.497145
- },
- {
-  "id": "s511",
-  "src": "photos/spot511.jpg",
-  "title": "Студенты-педагоги у крепости, 1932",
-  "year": "1932",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/49910/",
-  "original": "1932__zudusilatvija_49910.jpg",
-  "thumb": "photos/thumbs/spot511.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s512",
-  "src": "photos/spot512.jpg",
-  "title": "Учения Земгальского артполка, гаубица",
-  "year": "1935",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984921584431",
-  "original": "1935__fb_110984921584431.jpg",
-  "thumb": "photos/thumbs/spot512.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s513",
-  "src": "photos/spot513.jpg",
-  "title": "Артиллеристы в касках на учениях, 1936",
-  "year": "1936",
-  "hint": "",
-  "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
-  "source": "https://www.facebook.com/photo/?fbid=110984658251124",
-  "original": "1936__fb_110984658251124.jpg",
-  "thumb": "photos/thumbs/spot513.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s514",
-  "src": "photos/spot514.jpg",
-  "title": "Торжества Земгальской дивизии в Офицерском клубе",
-  "year": "1936",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1251574",
-  "original": "1936__pastvu_1251574.jpg",
-  "thumb": "photos/thumbs/spot514.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.887139,
-  "lng": 26.494018,
-  "hidden": true
- },
- {
-  "id": "s515",
-  "src": "photos/spot515.jpg",
-  "title": "Конный полк: уход за лошадьми",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/45459/",
-  "original": "193X__zudusilatvija_45459.jpg",
-  "thumb": "photos/thumbs/spot515.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s516",
-  "src": "photos/spot516.jpg",
-  "title": "Шестеро солдат в шинелях",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/51443/",
-  "original": "193X__zudusilatvija_51443_1.jpg",
-  "thumb": "photos/thumbs/spot516.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s517",
-  "src": "photos/spot517.jpg",
-  "title": "Гости на балу в крепости",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/56763/",
-  "original": "193X__zudusilatvija_56763.jpg",
-  "thumb": "photos/thumbs/spot517.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s518",
-  "src": "photos/spot518.jpg",
-  "title": "Дети солдат у ёлки",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/6884/",
-  "original": "193X__zudusilatvija_6884.jpg",
-  "thumb": "photos/thumbs/spot518.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s519",
-  "src": "photos/spot519.jpg",
-  "title": "Офицеры с дамами в клубе",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/6887/",
-  "original": "193X__zudusilatvija_6887.jpg",
-  "thumb": "photos/thumbs/spot519.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s520",
-  "src": "photos/spot520.jpg",
-  "title": "Групповой портрет солдат",
-  "year": "1920-1940",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/38648/",
-  "original": "19XX__zudusilatvija_38648_1.jpg",
-  "thumb": "photos/thumbs/spot520.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s521",
-  "src": "photos/spot521.jpg",
-  "title": "Участники карнавала в костюмах",
-  "year": "1930-е",
-  "hint": "",
-  "credit": "Источник: Zudusī Latvija",
-  "source": "https://zudusilatvija.lv/objects/object/46641/",
-  "original": "19XX__zudusilatvija_46641_1.jpg",
-  "thumb": "photos/thumbs/spot521.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s522",
-  "src": "photos/spot522.jpg",
-  "title": "Два офицера у здания с лозунгами, 1954",
-  "year": "1954",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/413378",
-  "original": "1954__pastvu_413378.jpg",
-  "thumb": "photos/thumbs/spot522.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.886371,
-  "lng": 26.490107,
-  "hidden": true
- },
- {
-  "id": "s525",
-  "src": "photos/spot525.jpg",
-  "title": "Конная повозка у здания",
-  "year": "1910-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1910-1930__6aafab898a36d.jpg",
-  "thumb": "photos/thumbs/spot525.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s576",
-  "src": "photos/spot576.jpg",
-  "title": "Солдаты с конными повозками",
-  "year": "1910-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1910-1930__6aafab898a36d.jpg",
-  "thumb": "photos/thumbs/spot576.jpg",
-  "group": "Солдаты и люди",
-  "hidden": true
- },
- {
-  "id": "s526",
-  "src": "photos/spot526.jpg",
-  "title": "Курсанты выпускной роты, 1969",
-  "year": "1969",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1224988",
-  "original": "1969__pastvu_1224988.jpg",
-  "thumb": "photos/thumbs/spot526.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.884296,
-  "lng": 26.495367,
-  "hidden": true
- },
- {
-  "id": "s527",
-  "src": "photos/spot527.jpg",
-  "title": "Курсанты выпускной роты в училище",
-  "year": "1969",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1224993",
-  "original": "1969__pastvu_1224993.jpg",
-  "thumb": "photos/thumbs/spot527.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.884197,
-  "lng": 26.495651,
-  "hidden": true
- },
- {
-  "id": "s528",
-  "src": "photos/spot528.jpg",
-  "title": "Офицеры у входа в клуб училища",
-  "year": "1975-1985",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1242418",
-  "original": "1975-1985__pastvu_1242418.jpg",
-  "thumb": "photos/thumbs/spot528.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.887056,
-  "lng": 26.49427,
-  "hidden": true
- },
- {
-  "id": "s529",
-  "src": "photos/spot529.jpg",
-  "title": "Построение роты перед корпусом",
-  "year": "1975-1980",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1244999",
-  "original": "1975-1985__pastvu_1244999.jpg",
-  "thumb": "photos/thumbs/spot529.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.885228,
-  "lng": 26.494774,
-  "hidden": true
- },
- {
-  "id": "s531",
-  "src": "photos/spot531.jpg",
-  "title": "Курсант у «Москвича» у штаба",
-  "year": "1975",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1244806",
-  "original": "1975__pastvu_1244806.jpg",
-  "thumb": "photos/thumbs/spot531.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.88559,
-  "lng": 26.495276,
-  "hidden": true
- },
- {
-  "id": "s532",
-  "src": "photos/spot532.jpg",
-  "title": "Курсанты у казармы 1-го факультета",
-  "year": "1975",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1244836",
-  "original": "1975__pastvu_1244836.jpg",
-  "thumb": "photos/thumbs/spot532.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.88751,
-  "lng": 26.491766,
-  "hidden": true
- },
- {
-  "id": "s534",
-  "src": "photos/spot534.jpg",
-  "title": "Портрет курсанта у казармы",
-  "year": "1977-1978",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1245025",
-  "original": "1977-1978__pastvu_1245025.jpg",
-  "thumb": "photos/thumbs/spot534.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.887298,
-  "lng": 26.491104,
-  "hidden": true
- },
- {
-  "id": "s535",
-  "src": "photos/spot535.jpg",
-  "title": "Три офицера у казармы",
-  "year": "1977-1980",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1245044",
-  "original": "1977-1980__pastvu_1245044.jpg",
-  "thumb": "photos/thumbs/spot535.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.887274,
-  "lng": 26.490446,
-  "hidden": true
- },
- {
-  "id": "s536",
-  "src": "photos/spot536.jpg",
-  "title": "Парадный марш курсантов",
-  "year": "1980-1989",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1242419",
-  "original": "1980-1989__pastvu_1242419.jpg",
-  "thumb": "photos/thumbs/spot536.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.885637,
-  "lng": 26.49368,
-  "hidden": true
- },
- {
-  "id": "s537",
-  "src": "photos/spot537.jpg",
-  "title": "Курсанты 42-й роты на склоне",
-  "year": "1982-1987",
-  "hint": "",
-  "credit": "Источник: PastVu",
-  "source": "https://pastvu.com/p/1244345",
-  "original": "1982-1987__pastvu_1244345.jpg",
-  "thumb": "photos/thumbs/spot537.jpg",
-  "group": "Солдаты и люди",
-  "lat": 55.88352,
-  "lng": 26.496522,
-  "hidden": true
  },
  {
   "id": "s538",
@@ -5854,19 +4690,6 @@ window.SPOTS_DATA = [
   "arch": true
  },
  {
-  "id": "s551",
-  "src": "photos/spot551.jpg",
-  "title": "Панорама крепости с башни собора",
-  "year": "1920-1930",
-  "hint": "",
-  "credit": "Источник и автор не установлены",
-  "source": "",
-  "original": "1920-1930__панорама_с_башни_собора_1.jpg",
-  "thumb": "photos/thumbs/spot551.jpg",
-  "group": "Виды сверху",
-  "hidden": true
- },
- {
   "id": "s552",
   "src": "photos/spot552.jpg",
   "title": "Крыши казарм и улицы сверху",
@@ -5948,7 +4771,7 @@ window.SPOTS_DATA = [
   "group": "Виды сверху",
   "arch": true
  },
-  {
+ {
   "id": "s559",
   "src": "photos/spot559.jpg",
   "title": "Крепость с самолёта, 1940",
@@ -6074,7 +4897,7 @@ window.SPOTS_DATA = [
   "thumb": "photos/thumbs/spot578.jpg",
   "group": "Собор"
  },
-  {
+ {
   "id": "s580",
   "src": "photos/spot580.jpg",
   "title": "Вид с башни собора на валы и редюит",
