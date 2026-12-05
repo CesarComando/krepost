@@ -4,7 +4,7 @@
 //   Хранятся в отдельном складе, который не стирается при обновлении приложения.
 // • Шрифты (лежат на самом сайте) — тоже сохраняются.
 // • Плитки карты OpenStreetMap: сохраняются те, что уже открывались (не больше ~1500 штук).
-const CACHE = 'krepost-v185';
+const CACHE = 'krepost-v186';
 const PHOTO_CACHE = 'krepost-photos';
 const TILE_CACHE = 'krepost-tiles';
 const TILE_MAX = 1500;
@@ -109,6 +109,10 @@ self.addEventListener('fetch', e => {
     try {
       // no-cache: всегда спрашиваем сервер, не изменился ли файл (иначе новая версия ждёт до 10 минут)
       res = await fetch(req, { cache: 'no-cache' });
+      // Сайт переехал (например, cesarcomando.github.io/krepost → dinaburga1810.lv): сервер отвечает «иди туда».
+      // Такой ответ отдаём браузеру как есть, чтобы он перешёл на новый адрес. Раньше этот ответ считался ошибкой,
+      // и телефон навсегда открывал старую сохранённую копию (так после 27.11 «застряли» установленные приложения).
+      if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) return res;
       if (res.ok) {
         const copy = res.clone();
         e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}));
