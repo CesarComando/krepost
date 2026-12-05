@@ -1183,6 +1183,35 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #gal .galJump { position:sticky; top:0; z-index:3; display:flex; gap:6px; overflow-x:auto; padding:8px 0; margin:0 0 4px; background:var(--bg); scrollbar-width:none; }
   #gal .galJump::-webkit-scrollbar { display:none; }
   #gal .galJump .chip { flex:none; white-space:nowrap; }
+  /* «Тогда и сейчас» (05.12.2026): пары старый ↔ современный снимок с той же точки */
+  #tnRow { display:grid; grid-template-columns:28px 1fr; align-items:center; gap:2px 12px; width:100%; min-height:0; padding:12px 14px; border-radius:16px; background:#1c1610; border:1px solid rgba(217,164,65,.25); box-shadow:none; color:var(--text); text-align:left; text-transform:none; letter-spacing:0; margin-top:10px; }
+  #tnRow b { grid-row:1 / 3; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; color:var(--accent); }
+  #tnRow b svg { width:22px; height:22px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  #tnRow .gT { font-weight:600; } #tnRow .gN { color:var(--muted, #b8a98f); }
+  html[data-theme="light"] #tnRow { background:#f7f5f5; border:1px solid rgba(182,22,44,.25); }
+  #list > #tn { width:min(760px, calc(100% - 32px)); margin-left:auto; margin-right:auto; padding-bottom:24px; }
+  #tn .galIntro { color:var(--muted); font-size:14px; line-height:1.45; }
+  #tn .tnCard { margin:0 0 18px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+  #tn .tnStage { position:relative; width:100%; aspect-ratio:4/3; max-height:72vh; overflow:hidden; background:#0d0a08; user-select:none; touch-action:pan-y; }
+  #tn .tnStage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  #tn .tnStage .tnOld { filter:sepia(.12) contrast(1.03); }
+  #tn .tnAfter { position:absolute; inset:0; overflow:hidden; clip-path:inset(0 0 0 50%); }
+  #tn .tnDiv { position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--accent); pointer-events:none; z-index:4; }
+  #tn .tnKnob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:50%; background:var(--accent); color:#1d1608; border:2px solid #fffdf8; display:grid; place-items:center; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  #tn .tnTag { position:absolute; top:8px; z-index:3; padding:3px 8px; border-radius:999px; font:700 11px ui-monospace,monospace; background:rgba(16,12,9,.78); color:#f3eadb; border:1px solid rgba(243,234,219,.2); }
+  #tn .tnTag.l { left:8px; } #tn .tnTag.r { right:8px; }
+  #tn .tnRange { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:5; }
+  #tn .tnInfo { padding:10px 12px 12px; }
+  #tn .tnInfo b { display:block; }
+  #tn .tnInfo small { display:block; color:var(--muted); font-size:12.5px; line-height:1.4; margin-top:3px; }
+  #tn .tnInfo a { color:var(--accent); }
+  #tn h3 { margin:22px 0 4px; font:700 20px/1.2 var(--serif, Georgia, serif); color:var(--accent); }
+  #tn h4 { margin:14px 0 6px; font-size:15px; }
+  #tn .galGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
+  #tn .galItem { display:flex; flex-direction:column; padding:0; min-height:0; border-radius:12px; overflow:hidden; background:var(--panel); border:1px solid var(--line); color:var(--text); text-align:left; text-transform:none; letter-spacing:0; box-shadow:none; font:inherit; }
+  #tn .galItem img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+  #tn .galItem .gi { padding:6px 8px; font-size:12.5px; }
+  #tn .galItem .gi small { display:block; color:var(--muted); }
   #gal .galSec { margin:18px 0 8px; scroll-margin-top:56px; }
   #gal .galSec h3 { margin:0; font:700 20px/1.2 var(--serif, Georgia, serif); color:var(--accent); }
   #gal .galSec p { margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.4; }
@@ -1579,7 +1608,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   .v2-bento { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 14px; }
   .v2-bento > button { margin:0 !important; width:100%; height:100%; align-content:center; border-radius:16px; transition:transform .14s ease, border-color .18s ease, background .18s ease; }
   .v2-bento > button:hover { border-color:rgba(217,164,65,.55); transform:translateY(-1px); }
-  .v2-bento > #questRow, .v2-bento > #galRow { grid-column:1 / -1; }
+  .v2-bento > #questRow, .v2-bento > #galRow, .v2-bento > #tnRow { grid-column:1 / -1; }
   @media (max-width:480px) { .v2-bento { grid-template-columns:1fr; } }
 
   .v2-compare-card { margin:0 0 14px; border-radius:18px; overflow:hidden; border:1px solid rgba(217,164,65,.28); background:#1c1610; box-shadow:0 8px 24px rgba(0,0,0,.35); }
@@ -1705,6 +1734,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <div class="v2-bento">
       <button type="button" id="questRow" hidden></button>
       <button type="button" id="galRow"><b><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></b><span class="gT"></span><small class="gN"></small></button>
+      <button type="button" id="tnRow"><b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg></b><span class="gT"></span><small class="gN"></small></button>
       <button type="button" id="guideRow"><b><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
       <button type="button" id="guidesRow"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></b><span class="gT"></span><small class="gN"></small></button>
       <button type="button" id="bookRow"><b><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
@@ -1757,6 +1787,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   </div>
   <div id="lib" hidden></div>
   <div id="gal" hidden></div>
+  <div id="tn" hidden></div>
   <div id="quests" hidden></div>
   <div id="mosDlg" hidden></div>
   <div id="empty" hidden>Пока нет ни одного фото.</div>
@@ -2051,6 +2082,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <script src="spots.js"></script>
 <script src="quests.js"></script>
 <script src="mosaics.js"></script>
+<script src="tn.js"></script>
 <script src="history.js"></script>
 <script src="guide.js"></script>
 <script>
@@ -2650,7 +2682,7 @@ async function renderLib() {
 function setView(v) {
   if (v !== view) track('view', v);
   view = v;
-  const navOf = { home: 'home', all: 'home', obj: 'home', gal: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
+  const navOf = { home: 'home', all: 'home', obj: 'home', gal: 'home', tn: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
   for (const b of document.querySelectorAll('#botNav .tab')) b.classList.toggle('on', b.dataset.view === navOf);
   const home = v === 'home', all = v === 'all';
   $('hero').hidden = !home; $('home').hidden = !home;
@@ -2660,6 +2692,7 @@ function setView(v) {
   $('objView').hidden = v !== 'obj';
   $('lib').hidden = v !== 'lib';
   $('gal').hidden = v !== 'gal';
+  $('tn').hidden = v !== 'tn';
   $('quests').hidden = v !== 'quests';
   $('list').classList.toggle('mapMode', v === 'map');
   $('yearRail').hidden = true;
@@ -2834,7 +2867,7 @@ $('shootTab').onclick = () => {
 
 function renderHome() {
   updateLibCount();
-  renderNear(); renderQuestRow(); renderGuideRow(); renderGuidesRow(); renderBookRow(); renderEraRow(); renderGalRow(); refreshPos();
+  renderNear(); renderQuestRow(); renderGuideRow(); renderGuidesRow(); renderBookRow(); renderEraRow(); renderGalRow(); renderTnRow(); refreshPos();
   const box = $('places');
   box.replaceChildren();
   const spots = visibleSpots();
@@ -3039,6 +3072,85 @@ function renderGalRow() {
   $('galRow').querySelector('.gN').textContent = Tf('Все снимки по годам · смотреть без камеры · {n}', { n: gallerySpots().length });
 }
 $('galRow').onclick = () => { track('feature', 'gallery'); goView('gal'); };
+
+/* ===== «Тогда и сейчас» (05.12.2026, просьба Дайниса) — отдельная галерея, не игра и не обычная галерея.
+   Сверху — пары: старый снимок и современный с той же точки (шторка), данные в tn.js. Современные снимки — Wikimedia Commons
+   под свободными лицензиями: автор, лицензия и ссылка на файл обязательно видны под парой.
+   Ниже — старые снимки мест, для которых современной пары пока нет (только старое фото), по местам. */
+const TN_SKIP_GROUPS = ['Солдаты и люди', 'Другое', 'Собор', 'Виды сверху'];
+function tnPairs() {
+  const byId = new Map(allSpots().map(s => [s.id, s]));
+  return (window.TN_PAIRS || []).map(p => ({ ...p, old: byId.get(p.id) })).filter(p => p.old && p.old.src);
+}
+function tnOldOnly() {
+  const paired = new Set((window.TN_PAIRS || []).map(p => p.id));
+  return gallerySpots().filter(s => !paired.has(s.id) && !s.illus && !TN_SKIP_GROUPS.includes(groupOf(s)) && GROUPS.includes(groupOf(s)));
+}
+function renderTnRow() {
+  $('tnRow').querySelector('.gT').textContent = T('Тогда и сейчас');
+  $('tnRow').querySelector('.gN').textContent = Tf('Старый снимок и та же точка сегодня · пар: {n}', { n: tnPairs().length });
+}
+$('tnRow').onclick = () => { track('feature', 'then_now'); goView('tn'); };
+function tnSlider(p) {
+  const st = document.createElement('div'); st.className = 'tnStage';
+  const o = document.createElement('img'); o.className = 'tnOld'; o.src = p.old.src; o.alt = p.old.title || ''; o.loading = 'lazy'; o.decoding = 'async';
+  // Кадр — по пропорциям старого снимка: старый виден целиком, современный подгоняется под него
+  o.onload = () => { if (o.naturalWidth) st.style.aspectRatio = o.naturalWidth + '/' + o.naturalHeight; };
+  const af = document.createElement('div'); af.className = 'tnAfter';
+  const n = document.createElement('img'); n.src = p.now; n.alt = (p.old.title || '') + ', ' + p.year; n.loading = 'lazy'; n.decoding = 'async';
+  if (p.fit) { const x = p.fit.x ?? 50, y = p.fit.y ?? 50; n.style.objectPosition = x + '% ' + y + '%'; if (p.fit.s && p.fit.s !== 1) { n.style.transformOrigin = x + '% ' + y + '%'; n.style.transform = 'scale(' + p.fit.s + ')'; } }
+  af.append(n);
+  const tl = document.createElement('span'); tl.className = 'tnTag l'; tl.textContent = p.old.year || T('Тогда');
+  const tr = document.createElement('span'); tr.className = 'tnTag r'; tr.textContent = p.year;
+  const dv = document.createElement('div'); dv.className = 'tnDiv'; dv.innerHTML = '<div class="tnKnob" aria-hidden="true">↔</div>';
+  const r = document.createElement('input'); r.type = 'range'; r.className = 'tnRange'; r.min = 3; r.max = 97; r.value = 50;
+  r.setAttribute('aria-label', T('Сравнить тогда и сейчас'));
+  let used = false;
+  r.oninput = () => { af.style.clipPath = `inset(0 0 0 ${r.value}%)`; dv.style.left = r.value + '%'; if (!used) { used = true; track('feature', 'then_now_drag'); } };
+  st.append(o, af, tl, tr, dv, r);
+  return st;
+}
+function renderTn() {
+  const box = $('tn'); box.replaceChildren();
+  const pairs = tnPairs(), rest = tnOldOnly();
+  const intro = document.createElement('p'); intro.className = 'galIntro';
+  intro.textContent = Tf('Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.', { n: pairs.length });
+  box.append(intro);
+  for (const p of pairs) {
+    const c = document.createElement('div'); c.className = 'tnCard';
+    const inf = document.createElement('div'); inf.className = 'tnInfo';
+    const b = document.createElement('b'); b.textContent = p.old.title || '';
+    const g = groupOf(p.old);
+    const where = document.createElement('small'); where.textContent = (g ? '📍 ' + T(g) + ' · ' : '') + (p.old.year || '') + ' → ' + p.year;
+    const cr1 = document.createElement('small'); cr1.textContent = T('Тогда') + ': ' + (p.old.credit || '');
+    const cr2 = document.createElement('small');
+    const a1 = document.createElement('a'); a1.href = p.page; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = p.author + ' · Wikimedia Commons';
+    const a2 = document.createElement('a'); a2.href = p.licUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = p.lic;
+    cr2.append(T('Сейчас') + ': ', a1, ', ', a2);
+    inf.append(b, where, cr1, cr2);
+    c.append(tnSlider(p), inf); box.append(c);
+  }
+  if (rest.length) {
+    const h = document.createElement('h3'); h.textContent = T('Пока только старое фото') + ' · ' + rest.length; box.append(h);
+    const d = document.createElement('p'); d.className = 'galIntro'; d.textContent = T('Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.'); box.append(d);
+    for (const g of GROUPS) {
+      const items = rest.filter(s => groupOf(s) === g); if (!items.length) continue;
+      const h4 = document.createElement('h4'); h4.textContent = '📍 ' + T(g) + ' · ' + items.length; box.append(h4);
+      const grid = document.createElement('div'); grid.className = 'galGrid';
+      for (const s of items) {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'galItem';
+        const img = document.createElement('img'); img.src = s.thumb || s.src; img.alt = s.title || ''; img.loading = 'lazy'; img.decoding = 'async';
+        const gi = document.createElement('span'); gi.className = 'gi';
+        const ti = document.createElement('b'); ti.textContent = s.title || '';
+        const yr = document.createElement('small'); yr.textContent = s.year || '';
+        gi.append(ti, yr); bt.append(img, gi);
+        bt.onclick = () => { track('feature', 'then_now_old'); openIllus(s, items); };
+        grid.append(bt);
+      }
+      box.append(grid);
+    }
+  }
+}
 function renderGallery() {
   const box = $('gal'); box.replaceChildren();
   const list = gallerySpots();
@@ -4962,6 +5074,7 @@ function softRefresh() {
 function renderList() {
   if (view === 'lib') { updateProgress(); $('subTitle').textContent = T('Паспорт исследователя'); renderLib(); return; }
   if (view === 'gal') { $('subTitle').textContent = T('Галерея старых фото'); renderGallery(); return; }
+  if (view === 'tn') { $('subTitle').textContent = T('Тогда и сейчас'); renderTn(); return; }
   if (view === 'quests') { updateProgress(); $('subTitle').textContent = T('Квесты'); renderQuests(); return; }
   if (view === 'home') { updateProgress(); renderHome(); return; }
   if (view === 'map') { updateProgress(); renderMap(); return; }
