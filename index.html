@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* 05.12.2026, просьба Дайниса: QR в инфоцентре (cesarcomando.github.io/krepost/ → dinaburga1810.lv/) должен открывать новую «Историческую выставку».
+   Голый адрес сайта в браузере → выставка (?view=story). Остальное как было: установленное приложение, ссылки ?spot= ?obj= ?lang= #move=,
+   а после «← Главная» в этой же вкладке (и при обновлении страницы) — обычное приложение. */
+(() => {
+  try {
+    if (location.search || location.hash) return;
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    if (sessionStorage.getItem('krepost.inApp') === '1') return;
+    history.replaceState(null, '', location.pathname + '?view=story');
+  } catch { /* */ }
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dinaburga 1810</title>
 <link rel="icon" href="icons/fort-48.png" sizes="48x48">
