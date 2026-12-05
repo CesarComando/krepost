@@ -139,3 +139,5 @@ Object.assign(window.I18N_UI.es, {
 });
 // Дополнение 03.12.2026: выставка, инфоцентр/13 языков, подсказка руки в Настройках
 Object.assign(window.I18N_UI.es, {"Историческая выставка": "Exposición histórica", "Информационный центр крепости: адрес, телефон и как дойти. Ниже — книга о крепости на 13 языках.": "Centro de información de la fortaleza: dirección, teléfono y cómo llegar. Debajo tienes el libro sobre la fortaleza en 13 idiomas.", "Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно в Настройках.": "Con el teléfono en horizontal, el botón grande «Coincide — hacer foto» quedará bajo este pulgar y el control «Antes / Ahora» al otro lado. Lo preguntamos una vez; puedes cambiarlo en Ajustes.","~1920 · Даугавпилс":"~1920 · Daugavpils","Николаевские ворота, ~1920 год":"Puerta de Nicolás, ~1920","Сравнение ~1920 и 2026":"Comparación ~1920 y 2026"});
+// 05.12.2026: короткая надпись кнопки «Скачать на телефон» рядом с выбором языка
+Object.assign(window.I18N_UI.es, {"Скачать":"Instalar"});

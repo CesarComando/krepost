@@ -900,6 +900,12 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #heroTop { position:absolute; z-index:5; top:calc(12px + env(safe-area-inset-top)); left:16px; right:16px; display:flex; justify-content:flex-end; align-items:center; gap:8px; }
   #heroTop #langBar { margin:0; }
   #langBar button { background:rgba(18,14,10,.65); backdrop-filter:blur(4px); }
+  /* Кнопка «Скачать на телефон» рядом с выбором языка (05.12.2026, просьба Дайниса) */
+  #installTop { min-height:0; height:38px; padding:0 12px 0 9px; border-radius:19px; display:inline-flex; align-items:center; gap:6px; background:rgba(243,198,80,.92); border:1px solid rgba(243,210,122,.6); color:#17130f; font:600 13px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; white-space:nowrap; }
+  #installTop[hidden] { display:none; }
+  #heroTop #langBtn, #heroTop #setOpen { white-space:nowrap; flex:none; }
+  #installTop svg { width:18px; height:18px; flex:none; }
+  @media (max-width:340px) { #installTop span { display:none; } #installTop { padding:0 9px; } }
   #setOpen { width:38px; height:38px; min-height:0; padding:8px; border-radius:50%; background:rgba(18,14,10,.65); border:1px solid rgba(243,210,122,.35); color:#f2e8d8; box-shadow:none; }
   #setOpen svg { width:100%; height:100%; display:block; }
   #heroText { position:absolute; z-index:2; left:18px; right:18px; bottom:14px; }
@@ -1656,6 +1662,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
     <div id="heroTop">
       <span class="edition-brand" lang="lv">Dinaburga 1810</span>
+      <button type="button" id="installTop" hidden aria-label="Скачать на телефон" title="Скачать на телефон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Скачать</span></button>
       <div id="langBox"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Valoda / Язык / Language">🌐 <b id="langCur">RU</b> ▾</button><div id="langList" role="listbox" hidden></div></div>
       <button type="button" id="setOpen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -5847,15 +5854,15 @@ $('toList').onclick = () => $('resBack').click();
 /* «Скачать на телефон»: установка как приложение */
 let installEvt = null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-if (!isStandalone()) $('installBox').hidden = false;
+if (!isStandalone()) { $('installBox').hidden = false; $('installTop').hidden = false; }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
-addEventListener('appinstalled', () => { $('installBox').hidden = true; });
+addEventListener('appinstalled', () => { $('installBox').hidden = true; $('installTop').hidden = true; });
 $('installBtn').onclick = async () => {
   if (installEvt) {
     const ev = installEvt;
     installEvt = null;
     ev.prompt();
-    try { if ((await ev.userChoice).outcome === 'accepted') $('installBox').hidden = true; } catch {}
+    try { if ((await ev.userChoice).outcome === 'accepted') { $('installBox').hidden = true; $('installTop').hidden = true; } } catch {}
     return;
   }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -5863,6 +5870,11 @@ $('installBtn').onclick = async () => {
     ? T('На iPhone: откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой вверх) и выберите «На экран „Домой“».')
     : T('Откройте меню браузера (три точки ⋮) и выберите «Установить приложение» или «Добавить на главный экран».');
   $('installHelp').hidden = false;
+};
+// Та же установка с кнопки вверху; если браузер сам не предлагает установку — показать подсказку внизу главной
+$('installTop').onclick = () => {
+  $('installBtn').click();
+  if (!$('installHelp').hidden) $('installBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 if ('serviceWorker' in navigator) {
   // Первый заход или новая версия: как только сохранение в телефоне заработало, запросить файлы приложения ещё раз —

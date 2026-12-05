@@ -139,3 +139,5 @@ Object.assign(window.I18N_UI.et, {
 });
 // Дополнение 03.12.2026: выставка, инфоцентр/13 языков, подсказка руки в Настройках
 Object.assign(window.I18N_UI.et, {"Историческая выставка": "Ajaloonäitus", "Информационный центр крепости: адрес, телефон и как дойти. Ниже — книга о крепости на 13 языках.": "Kindluse infokeskus: aadress, telefon ja kuidas kohale jõuda. Allpool on kindluse raamat 13 keeles.", "Когда телефон лежит горизонтально, большая кнопка «Совпало — снять» будет под этим пальцем, а ползунок «Тогда / Сейчас» — с другой стороны. Спросим один раз; поменять можно в Настройках.": "Kui telefon on horisontaalne, on suur nupp „Sobib — pildista“ selle pöidla all ja liugur „Siis / Nüüd“ teisel pool. Küsime üks kord; muuta saab Seadetes.","~1920 · Даугавпилс":"~1920 · Daugavpils","Николаевские ворота, ~1920 год":"Nikolai värav, ~1920","Сравнение ~1920 и 2026":"Võrdlus: ~1920 ja 2026"});
+// 05.12.2026: короткая надпись кнопки «Скачать на телефон» рядом с выбором языка
+Object.assign(window.I18N_UI.et, {"Скачать":"Paigalda"});
