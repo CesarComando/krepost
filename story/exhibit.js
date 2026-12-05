@@ -369,6 +369,7 @@ function closeExhibit() {
 }
 
 function exitTo(destination) {
+  try { sessionStorage.setItem('krepost.inApp', '1'); } catch { /* */ }
   if (destination === 'home' && history.state?.exhibitFromHome) {
     history.back();
     return;
