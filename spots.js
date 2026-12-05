@@ -3957,6 +3957,18 @@ window.SPOTS_DATA = [
   "group": "Комендантский сад и парк"
  },
  {
+  "id": "s426",
+  "src": "photos/spot426.jpg",
+  "title": "Памятник в Комендантском саду, вид вблизи",
+  "year": "1920-1930",
+  "hint": "",
+  "credit": "Источник и автор не установлены",
+  "source": "",
+  "original": "1920-1930__6aa8edee0527e.jpg",
+  "thumb": "photos/thumbs/spot426.jpg",
+  "group": "Комендантский сад и парк"
+ },
+ {
   "id": "s427",
   "src": "photos/spot427.jpg",
   "title": "Дорожка в парке, беседка, фонари",
