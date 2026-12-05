@@ -1,19 +1,13 @@
 /* Языки приложения: ru (исходный), lv, en — полностью; lt, et, pl, de, fr, it, es, zh — интерфейс, подписи снимков и квесты
    (i18n-lt.js, i18n-de.js …), а история крепости для них пока берётся из английского. Ключ перевода — русский текст.
-   Язык: выбранный вручную (список языков) → иначе язык телефона → иначе английский.
+   Язык: выбранный вручную (список языков) → иначе латышский (с 05.12.2026, язык телефона больше не берём).
    Смена языка перезагружает страницу: всё рисуется заново уже на новом языке. */
 (function () {
   const LANGS = ['ru', 'lv', 'en', 'lt', 'pl', 'de', 'cs', 'et', 'fr', 'it', 'es', 'zh', 'ar']; // все языки включены 20.11.2026; переводы проверяют носители (кнопка «Помогите проверить перевод»)
   const KEY = 'krepost.lang';
   let lang = null;
   try { lang = JSON.parse(localStorage.getItem(KEY)); } catch { /* нет хранилища */ }
-  if (!LANGS.includes(lang)) {
-    lang = 'en';
-    for (const l of (navigator.languages || [navigator.language || ''])) {
-      const c = String(l).slice(0, 2).toLowerCase();
-      if (LANGS.includes(c)) { lang = c; break; }
-    }
-  }
+  if (!LANGS.includes(lang)) lang = 'lv'; // первое открытие — латышский (05.12.2026); остальные языки — кнопкой 🌐
   const ALL = window.I18N || {};
   let D = null;
   if (lang === 'lv' || lang === 'en') D = ALL[lang] || null;

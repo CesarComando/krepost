@@ -2060,11 +2060,8 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   // ?lang=lv — переход со страницы места (ru/, lv/, en/): приложение открывается на том же языке (30.11.2026)
   try { var ql = new URLSearchParams(location.search).get('lang'); if (L.indexOf(ql) >= 0) localStorage.setItem('krepost.lang', JSON.stringify(ql)); } catch (e) {}
   try { l = JSON.parse(localStorage.getItem('krepost.lang')); } catch (e) { /* нет хранилища */ }
-  if (L.indexOf(l) < 0) {
-    l = 'en';
-    var ls = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < ls.length; i++) { var c = String(ls[i]).slice(0, 2).toLowerCase(); if (L.indexOf(c) >= 0) { l = c; break; } }
-  }
+  // Первое открытие — латышский (государственный язык, 05.12.2026, просьба Дайниса); другой язык человек выбирает кнопкой 🌐, выбор запоминается
+  if (L.indexOf(l) < 0) l = 'lv';
   var f = l === 'ru' ? [] : l === 'lv' ? ['i18n-lv.js'] : l === 'en' ? ['i18n-en.js'] : ['i18n-en.js', 'i18n-' + l + '.js', 'guide-' + l + '.js']; // guide-xx.js — тексты аудиогида для голоса телефона
   window.I18N_FILES = f;
   for (var j = 0; j < f.length; j++) document.write('<script src="' + f[j] + '"><\/script>');
