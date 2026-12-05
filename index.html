@@ -83,7 +83,8 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #adminBar { position:sticky; top:-20px; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; margin-bottom:14px; background:var(--panel); border:1px solid var(--accent); border-radius:10px; font-weight:600; }
   #adminBar[hidden] { display:none; }
   #installBox { margin:4px 0 14px; }
-  #installBox[hidden], #installHelp[hidden] { display:none; }
+  #installBox[hidden], #installHelp[hidden], #installQr[hidden] { display:none; }
+  #installQr { display:block; margin:10px 0 0; background:#fff; border-radius:8px; image-rendering:pixelated; }
   #installHelp { color:var(--muted); font-size:14px; margin:8px 0 0; }
   #chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
   .chip { padding:8px 12px; font-size:14px; border-radius:18px; border:1px solid var(--line); }
@@ -1718,6 +1719,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <div id="installBox" hidden>
       <button id="installBtn" class="main">Скачать на телефон</button>
       <p id="installHelp" hidden></p>
+      <img id="installQr" hidden alt="QR: dinaburga1810.lv" width="180" height="180">
     </div>
     <h2 class="secTitle">Места крепости</h2>
     <div id="places"></div>
@@ -5850,7 +5852,11 @@ $('toList').onclick = () => $('resBack').click();
 
 /* «Скачать на телефон»: установка как приложение */
 let installEvt = null;
-const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+// Открыто как установленное приложение (на телефоне или отдельным окном на компьютере)
+const isStandalone = () => ['standalone', 'minimal-ui', 'fullscreen', 'window-controls-overlay'].some(m => matchMedia('(display-mode: ' + m + ')').matches) ||
+  navigator.standalone === true || document.referrer.startsWith('android-app://');
+// Компьютер: нет сенсорного экрана как основного и это не телефон/планшет
+const isDesktop = () => !/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) && !matchMedia('(pointer: coarse)').matches;
 if (!isStandalone()) { $('installBox').hidden = false; $('installTop').hidden = false; }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { $('installBox').hidden = true; $('installTop').hidden = true; });
@@ -5862,17 +5868,39 @@ $('installBtn').onclick = async () => {
     try { if ((await ev.userChoice).outcome === 'accepted') { $('installBox').hidden = true; $('installTop').hidden = true; } } catch {}
     return;
   }
+  // Браузер сам не предлагает установку: обычно значит «уже установлено» или браузер так не умеет (iPhone).
+  // 06.12.2026: Дайнис нажал кнопку в уже установленном окне на ПК и увидел совет про меню, где пункта нет.
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  $('installHelp').textContent = ios
-    ? T('На iPhone: откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой вверх) и выберите «На экран „Домой“».')
-    : T('Откройте меню браузера (три точки ⋮) и выберите «Установить приложение» или «Добавить на главный экран».');
+  const lines = [];
+  if (isStandalone()) lines.push(T('Приложение уже установлено на этом устройстве.'));
+  else if (ios) lines.push(T('На iPhone: откройте эту страницу в Safari, нажмите «Поделиться» (квадрат со стрелкой вверх) и выберите «На экран „Домой“».'));
+  else if (isDesktop()) lines.push(T('На компьютер: меню браузера (три точки ⋮) → «Установить Dinaburga 1810». Если такого пункта нет, приложение уже установлено.'));
+  else lines.push(T('Откройте меню браузера (три точки ⋮) и выберите «Установить приложение» или «Добавить на главный экран».'),
+    T('Если в меню нет пункта «Установить приложение», значит, оно уже установлено: ищите значок «Dinaburga 1810» на экране телефона.'));
+  const qrImg = $('installQr');
+  qrImg.hidden = true;
+  if (isDesktop()) {
+    lines.push(T('Чтобы поставить приложение на телефон, наведите камеру телефона на этот код.'));
+    try {
+      await loadQr();
+      const qr = qrcode(0, 'M'); qr.addData(APP_URL + '?install=1'); qr.make();
+      qrImg.src = qr.createDataURL(5, 2); qrImg.hidden = false;
+    } catch { lines.push(APP_URL); }
+  }
+  $('installHelp').textContent = lines.join(' ');
   $('installHelp').hidden = false;
+  $('installBox').hidden = false; // в установленном окне блок был скрыт — показать с объяснением
 };
 // Та же установка с кнопки вверху; если браузер сам не предлагает установку — показать подсказку внизу главной
-$('installTop').onclick = () => {
-  $('installBtn').click();
+$('installTop').onclick = async () => {
+  await $('installBtn').onclick();
   if (!$('installHelp').hidden) $('installBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
+// Пришли с QR «поставить на телефон» (?install=1): показать кнопку и подсказку
+if (new URLSearchParams(location.search).get('install') === '1' && !isStandalone()) {
+  history.replaceState(history.state, '', location.pathname);
+  setTimeout(() => $('installBox').scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
+}
 if ('serviceWorker' in navigator) {
   // Первый заход или новая версия: как только сохранение в телефоне заработало, запросить файлы приложения ещё раз —
   // они лягут в память, и приложение откроется без интернета уже после первого захода
