@@ -133,3 +133,5 @@ Object.assign(window.I18N.lv.ui, {"Приложение уже установл�
 
 // 05.12.2026: галерея «Тогда и сейчас» (пары старый ↔ современный снимок)
 Object.assign(window.I18N.lv.ui, {"Тогда и сейчас": "Toreiz un tagad", "Старый снимок и та же точка сегодня · пар: {n}": "Vecs foto un tā pati vieta šodien · pāri: {n}", "Сравнить тогда и сейчас": "Salīdzināt toreiz un tagad", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Velciet aizkaru: pa kreisi — vecais foto, pa labi — tā pati vieta mūsdienās. Pāri: {n}. Zemāk — veci foto, kuriem mūsdienu foto no tās pašas vietas vēl nav atrasts.", "Пока только старое фото": "Pagaidām tikai vecais foto", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Mūsdienu foto no tās pašas vietas vēl nav. Varat atrast šo vietu un nofotografēt to pats — spēlē ar kameru."});
+// 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
+Object.assign(window.I18N.lv.ui, {"Снимок автора проекта, с согласия фотографов": "Projekta autora foto, ar fotogrāfu piekrišanu"});

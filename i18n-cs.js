@@ -20,3 +20,5 @@ Object.assign(window.I18N_UI.cs, {"Приложение уже установл�
 
 // 05.12.2026: галерея «Тогда и сейчас» (пары старый ↔ современный снимок)
 Object.assign(window.I18N.cs.ui, {"Тогда и сейчас": "Tehdy a dnes", "Старый снимок и та же точка сегодня · пар: {n}": "Stará fotografie a totéž místo dnes · párů: {n}", "Сравнить тогда и сейчас": "Porovnat tehdy a dnes", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Posuňte jezdec: vlevo stará fotografie, vpravo totéž místo dnes. Párů: {n}. Níže jsou staré fotografie, k nimž zatím nebyla nalezena současná fotografie ze stejného místa.", "Пока только старое фото": "Zatím jen stará fotografie", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Současná fotografie ze stejného místa zatím není. Můžete toto místo najít a vyfotit sami — ve hře s fotoaparátem."});
+// 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
+Object.assign(window.I18N.cs.ui, {"Снимок автора проекта, с согласия фотографов": "Foto autora projektu, se souhlasem fotografů"});

@@ -3077,7 +3077,8 @@ $('galRow').onclick = () => { track('feature', 'gallery'); goView('gal'); };
 
 /* ===== «Тогда и сейчас» (05.12.2026, просьба Дайниса) — отдельная галерея, не игра и не обычная галерея.
    Сверху — пары: старый снимок и современный с той же точки (шторка), данные в tn.js. Современные снимки — Wikimedia Commons
-   под свободными лицензиями: автор, лицензия и ссылка на файл обязательно видны под парой.
+   под свободными лицензиями (автор, лицензия и ссылка на файл обязательно видны под парой) и снимки автора проекта
+   (own: true — без имени и ссылки, по его просьбе).
    Ниже — старые снимки мест, для которых современной пары пока нет (только старое фото), по местам. */
 const TN_SKIP_GROUPS = ['Солдаты и люди', 'Другое', 'Собор', 'Виды сверху'];
 function tnPairs() {
@@ -3125,9 +3126,12 @@ function renderTn() {
     const where = document.createElement('small'); where.textContent = (g ? '📍 ' + T(g) + ' · ' : '') + (p.old.year || '') + ' → ' + p.year;
     const cr1 = document.createElement('small'); cr1.textContent = T('Тогда') + ': ' + (p.old.credit || '');
     const cr2 = document.createElement('small');
+    if (p.own) cr2.append(T('Сейчас') + ': ' + T('Снимок автора проекта, с согласия фотографов'));
+    else {
     const a1 = document.createElement('a'); a1.href = p.page; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = p.author + ' · Wikimedia Commons';
-    const a2 = document.createElement('a'); a2.href = p.licUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = p.lic;
-    cr2.append(T('Сейчас') + ': ', a1, ', ', a2);
+    cr2.append(T('Сейчас') + ': ', a1);
+    }
+    if (p.lic) { const a2 = document.createElement('a'); a2.href = p.licUrl; a2.target = '_blank'; a2.rel = 'noopener'; a2.textContent = p.lic; cr2.append(', ', a2); }
     inf.append(b, where, cr1, cr2);
     c.append(tnSlider(p), inf); box.append(c);
   }

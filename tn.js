@@ -3,7 +3,9 @@
    показываются под каждой парой — это условие лицензии, не убирать); then — тот же старый снимок, обрезанный до общей со снимком «сейчас» части кадра;
    оба файла уже совмещены по двум точкам (tools/tn/warp.py), шторка просто кладёт их друг на друга.
    Подбор: 302 старых снимка мест сверены вручную с ~400 свободными снимками крепости на Commons; взяты только те,
-   где то же место и почти тот же ракурс. Остальные старые снимки показываются в той же галерее без пары. */
+   где то же место и почти тот же ракурс. Остальные старые снимки показываются в той же галерее без пары.
+   06.12.2026: добавлены 40 пар (own: true) — снимки автора проекта, используются с согласия фотографов; имя и ссылку
+   НЕ показывать (просьба автора), подпись — «Снимок автора проекта». year = год съёмки/публикации. Совмещение — обрезка по центру под пропорции старого снимка. */
 window.TN_PAIRS = [
   { id: "s153", then: "photos/tn/s153_old.jpg", now: "photos/tn/s153.jpg", year: "2018", author: "Zala", lic: "CC BY-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-sa/4.0/", page: "https://commons.wikimedia.org/wiki/File:Twierdza_Dyneburg_27.jpg" },
   { id: "s582", then: "photos/tn/s582_old.jpg", now: "photos/tn/s582.jpg", year: "2018", author: "Scotch Mist", lic: "CC BY-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-sa/4.0/", page: "https://commons.wikimedia.org/wiki/File:Daugavpils_Fortress_05.jpg" },
@@ -16,5 +18,45 @@ window.TN_PAIRS = [
   { id: "s384", then: "photos/tn/s384_old.jpg", now: "photos/tn/s384.jpg", year: "2009", author: "alinco_fan", lic: "CC BY 3.0", licUrl: "https://creativecommons.org/licenses/by/3.0/", page: "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B1%D0%B8%D1%82%D1%83_%D0%BD%D0%B0_%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%B5_%D1%83%D0%B6%D0%B5_%D0%B1%D0%BE%D0%BB%D0%B5%D0%B5_15_%D0%BB%D0%B5%D1%82_-_panoramio.jpg" },
   { id: "s429", then: "photos/tn/s429_old.jpg", now: "photos/tn/s429.jpg", year: "2009", author: "Alma Pater", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Daugavpils_fortress09.JPG" },
   { id: "s444", then: "photos/tn/s444_old.jpg", now: "photos/tn/s444.jpg", year: "2009", author: "Alma Pater", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Daugavpils_fortress08.JPG" },
-  { id: "s332", then: "photos/tn/s332_old.jpg", now: "photos/tn/s332.jpg", year: "2013", author: "Laima Gūtmane", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Daugavpils_cietoksnis_-_fortress_-_panoramio_%288%29.jpg" }
+  { id: "s332", then: "photos/tn/s332_old.jpg", now: "photos/tn/s332.jpg", year: "2013", author: "Laima Gūtmane", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Daugavpils_cietoksnis_-_fortress_-_panoramio_%288%29.jpg" },
+  { id: "s245", then: "photos/tn/s245_old.jpg", now: "photos/tn/s245.jpg", year: "2025", own: true },
+  { id: "s221", then: "photos/tn/s221_old.jpg", now: "photos/tn/s221.jpg", year: "2025", own: true },
+  { id: "s207", then: "photos/tn/s207_old.jpg", now: "photos/tn/s207.jpg", year: "2025", own: true },
+  { id: "s209", then: "photos/tn/s209_old.jpg", now: "photos/tn/s209.jpg", year: "2025", own: true },
+  { id: "s216", then: "photos/tn/s216_old.jpg", now: "photos/tn/s216.jpg", year: "2025", own: true },
+  { id: "s115", then: "photos/tn/s115_old.jpg", now: "photos/tn/s115.jpg", year: "2023", own: true },
+  { id: "s148", then: "photos/tn/s148_old.jpg", now: "photos/tn/s148.jpg", year: "2024", own: true },
+  { id: "s126", then: "photos/tn/s126_old.jpg", now: "photos/tn/s126.jpg", year: "2024", own: true },
+  { id: "s098", then: "photos/tn/s098_old.jpg", now: "photos/tn/s098.jpg", year: "2024", own: true },
+  { id: "s111", then: "photos/tn/s111_old.jpg", now: "photos/tn/s111.jpg", year: "2022", own: true },
+  { id: "s280", then: "photos/tn/s280_old.jpg", now: "photos/tn/s280.jpg", year: "2023", own: true },
+  { id: "s01", then: "photos/tn/s01_old.jpg", now: "photos/tn/s01.jpg", year: "2023", own: true },
+  { id: "s288", then: "photos/tn/s288_old.jpg", now: "photos/tn/s288.jpg", year: "2023", own: true },
+  { id: "s086", then: "photos/tn/s086_old.jpg", now: "photos/tn/s086.jpg", year: "2023", own: true },
+  { id: "s079", then: "photos/tn/s079_old.jpg", now: "photos/tn/s079.jpg", year: "2023", own: true },
+  { id: "s165", then: "photos/tn/s165_old.jpg", now: "photos/tn/s165.jpg", year: "2023", own: true },
+  { id: "s179", then: "photos/tn/s179_old.jpg", now: "photos/tn/s179.jpg", year: "2023", own: true },
+  { id: "s247", then: "photos/tn/s247_old.jpg", now: "photos/tn/s247.jpg", year: "2023", own: true },
+  { id: "s583", then: "photos/tn/s583_old.jpg", now: "photos/tn/s583.jpg", year: "2022", own: true },
+  { id: "s066", then: "photos/tn/s066_old.jpg", now: "photos/tn/s066.jpg", year: "2022", own: true },
+  { id: "s274", then: "photos/tn/s274_old.jpg", now: "photos/tn/s274.jpg", year: "2022", own: true },
+  { id: "s253", then: "photos/tn/s253_old.jpg", now: "photos/tn/s253.jpg", year: "2022", own: true },
+  { id: "s338", then: "photos/tn/s338_old.jpg", now: "photos/tn/s338.jpg", year: "2022", own: true },
+  { id: "s208", then: "photos/tn/s208_old.jpg", now: "photos/tn/s208.jpg", year: "2022", own: true },
+  { id: "s354", then: "photos/tn/s354_old.jpg", now: "photos/tn/s354.jpg", year: "2022", own: true },
+  { id: "s407", then: "photos/tn/s407_old.jpg", now: "photos/tn/s407.jpg", year: "2022", own: true },
+  { id: "s065", then: "photos/tn/s065_old.jpg", now: "photos/tn/s065.jpg", year: "2022", own: true },
+  { id: "s584", then: "photos/tn/s584_old.jpg", now: "photos/tn/s584.jpg", year: "2022", own: true },
+  { id: "s344", then: "photos/tn/s344_old.jpg", now: "photos/tn/s344.jpg", year: "2022", own: true },
+  { id: "s063", then: "photos/tn/s063_old.jpg", now: "photos/tn/s063.jpg", year: "2022", own: true },
+  { id: "s060", then: "photos/tn/s060_old.jpg", now: "photos/tn/s060.jpg", year: "2022", own: true },
+  { id: "s054", then: "photos/tn/s054_old.jpg", now: "photos/tn/s054.jpg", year: "2022", own: true },
+  { id: "s360", then: "photos/tn/s360_old.jpg", now: "photos/tn/s360.jpg", year: "2022", own: true },
+  { id: "s138", then: "photos/tn/s138_old.jpg", now: "photos/tn/s138.jpg", year: "2022", own: true },
+  { id: "s489", then: "photos/tn/s489_old.jpg", now: "photos/tn/s489.jpg", year: "2022", own: true },
+  { id: "s504", then: "photos/tn/s504_old.jpg", now: "photos/tn/s504.jpg", year: "2022", own: true },
+  { id: "s502", then: "photos/tn/s502_old.jpg", now: "photos/tn/s502.jpg", year: "2022", own: true },
+  { id: "s459", then: "photos/tn/s459_old.jpg", now: "photos/tn/s459.jpg", year: "2022", own: true },
+  { id: "s501", then: "photos/tn/s501_old.jpg", now: "photos/tn/s501.jpg", year: "2022", own: true },
+  { id: "s500", then: "photos/tn/s500_old.jpg", now: "photos/tn/s500.jpg", year: "2022", own: true }
 ];
