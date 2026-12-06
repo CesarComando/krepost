@@ -3093,12 +3093,11 @@ function renderTnRow() {
 $('tnRow').onclick = () => { track('feature', 'then_now'); goView('tn'); };
 function tnSlider(p) {
   const st = document.createElement('div'); st.className = 'tnStage';
-  const o = document.createElement('img'); o.className = 'tnOld'; o.src = p.old.src; o.alt = p.old.title || ''; o.loading = 'lazy'; o.decoding = 'async';
+  const o = document.createElement('img'); o.className = 'tnOld'; o.src = p.then || p.old.src; o.alt = p.old.title || ''; o.loading = 'lazy'; o.decoding = 'async';
   // Кадр — по пропорциям старого снимка: старый виден целиком, современный подгоняется под него
   o.onload = () => { if (o.naturalWidth) st.style.aspectRatio = o.naturalWidth + '/' + o.naturalHeight; };
   const af = document.createElement('div'); af.className = 'tnAfter';
   const n = document.createElement('img'); n.src = p.now; n.alt = (p.old.title || '') + ', ' + p.year; n.loading = 'lazy'; n.decoding = 'async';
-  if (p.fit) { const x = p.fit.x ?? 50, y = p.fit.y ?? 50; n.style.objectPosition = x + '% ' + y + '%'; if (p.fit.s && p.fit.s !== 1) { n.style.transformOrigin = x + '% ' + y + '%'; n.style.transform = 'scale(' + p.fit.s + ')'; } }
   af.append(n);
   const tl = document.createElement('span'); tl.className = 'tnTag l'; tl.textContent = p.old.year || T('Тогда');
   const tr = document.createElement('span'); tr.className = 'tnTag r'; tr.textContent = p.year;
