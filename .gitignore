@@ -1,0 +1,5 @@
+# Секреты и личные настройки — никогда не отправлять на GitHub
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
