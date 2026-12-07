@@ -135,3 +135,23 @@ Object.assign(window.I18N.en.ui, {"Приложение уже установл�
 Object.assign(window.I18N.en.ui, {"Тогда и сейчас": "Then and now", "Старый снимок и та же точка сегодня · пар: {n}": "Old photo and the same spot today · pairs: {n}", "Сравнить тогда и сейчас": "Compare then and now", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Drag the slider: on the left the old photo, on the right the same place today. Pairs: {n}. Below are old photos for which no modern photo from the same spot has been found yet.", "Пока только старое фото": "Old photo only for now", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "There is no modern photo from the same spot yet. You can find this place and take it yourself — in the camera game."});
 // 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
 Object.assign(window.I18N.en.ui, {"Снимок автора проекта, с согласия фотографов": "Photo by the project author, with the photographers’ consent"});
+
+// 07.12.2026: книга — RU и LV бесплатно, остальные языки: превью 7 страниц, вся книга после 70% игры
+window.I18N.en.ui["Превью бесплатно · вся книга — за {n}% прохождения (у вас {p}%)"] = "Free preview · full book at {n}% progress (you: {p}%)";
+window.I18N.en.ui["Вся книга открыта. Спасибо, что прошли крепость!"] = "The whole book is unlocked. Thank you for exploring the fortress!";
+window.I18N.en.ui["Первые 7 страниц — бесплатно. Всю книгу можно получить бесплатно, когда пройдёте {n}% приложения: снимки, квесты и мозаики вместе."] = "The first 7 pages are free. You get the whole book free once you complete {n}% of the app: photos, quests and mosaics together.";
+window.I18N.en.ui["Или купите её на Amazon."] = "Or buy it on Amazon.";
+window.I18N.en.ui["📄 Читать первые 7 страниц"] = "📄 Read the first 7 pages";
+window.I18N.en.ui["Пройдено {p}% из нужных {n}%"] = "Done {p}% of the {n}% needed";
+window.I18N.en.ui["осталось шагов: {k}"] = "steps left: {k}";
+window.I18N.en.ui["📷 Снимки"] = "📷 Photos";
+window.I18N.en.ui["🎯 Кадры квестов"] = "🎯 Quest shots";
+window.I18N.en.ui["🧩 Мозаики"] = "🧩 Mosaics";
+window.I18N.en.ui["Мозаики можно собирать дома — это самый быстрый способ начать."] = "Mosaics can be done at home — the quickest way to start.";
+window.I18N.en.ui["⬇ Скачать всю книгу (PDF)"] = "⬇ Download the whole book (PDF)";
+window.I18N.en.ui["Вся книга — после {n}%"] = "Whole book — at {n}%";
+window.I18N.en.ui["🛒 Купить на Amazon"] = "🛒 Buy on Amazon";
+window.I18N.en.ui["🛒 Купить на Amazon (на английском)"] = "🛒 Buy on Amazon (in English)";
+window.I18N.en.ui["Готовлю книгу…"] = "Preparing the book…";
+window.I18N.en.ui["Не получилось. Проверьте интернет и попробуйте ещё раз."] = "That did not work. Check your connection and try again.";
+

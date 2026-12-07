@@ -135,6 +135,26 @@ Object.assign(window.I18N_UI.lt, {"Скачать":"Įdiegti"});
 Object.assign(window.I18N_UI.lt, {"Приложение уже установлено на этом устройстве.": "Programėlė šiame įrenginyje jau įdiegta.", "Чтобы поставить приложение на телефон, наведите камеру телефона на этот код.": "Kad įdiegtumėte programėlę telefone, nukreipkite telefono kamerą į šį kodą.", "Если в меню нет пункта «Установить приложение», значит, оно уже установлено: ищите значок «Dinaburga 1810» на экране телефона.": "Jei meniu nėra punkto „Įdiegti programą“, ji jau įdiegta: ieškokite piktogramos „Dinaburga 1810“ telefono ekrane.", "На компьютер: меню браузера (три точки ⋮) → «Установить Dinaburga 1810». Если такого пункта нет, приложение уже установлено.": "Kompiuteryje: naršyklės meniu (trys taškai ⋮) → „Įdiegti Dinaburga 1810“. Jei tokio punkto nėra, programėlė jau įdiegta."});
 
 // 05.12.2026: галерея «Тогда и сейчас» (пары старый ↔ современный снимок)
-Object.assign(window.I18N.lt.ui, {"Тогда и сейчас": "Tada ir dabar", "Старый снимок и та же точка сегодня · пар: {n}": "Sena nuotrauka ir ta pati vieta šiandien · porų: {n}", "Сравнить тогда и сейчас": "Palyginti tada ir dabar", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Patraukite užuolaidą: kairėje – sena nuotrauka, dešinėje – ta pati vieta šiandien. Porų: {n}. Žemiau – senos nuotraukos, kurioms šiuolaikinė nuotrauka iš tos pačios vietos dar nerasta.", "Пока только старое фото": "Kol kas tik sena nuotrauka", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Šiuolaikinės nuotraukos iš tos pačios vietos dar nėra. Galite surasti šią vietą ir nufotografuoti patys – žaidime su kamera."});
+Object.assign(window.I18N_UI.lt, {"Тогда и сейчас": "Tada ir dabar", "Старый снимок и та же точка сегодня · пар: {n}": "Sena nuotrauka ir ta pati vieta šiandien · porų: {n}", "Сравнить тогда и сейчас": "Palyginti tada ir dabar", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Patraukite užuolaidą: kairėje – sena nuotrauka, dešinėje – ta pati vieta šiandien. Porų: {n}. Žemiau – senos nuotraukos, kurioms šiuolaikinė nuotrauka iš tos pačios vietos dar nerasta.", "Пока только старое фото": "Kol kas tik sena nuotrauka", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Šiuolaikinės nuotraukos iš tos pačios vietos dar nėra. Galite surasti šią vietą ir nufotografuoti patys – žaidime su kamera."});
 // 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
-Object.assign(window.I18N.lt.ui, {"Снимок автора проекта, с согласия фотографов": "Projekto autoriaus nuotrauka, fotografų sutikimu"});
+Object.assign(window.I18N_UI.lt, {"Снимок автора проекта, с согласия фотографов": "Projekto autoriaus nuotrauka, fotografų sutikimu"});
+
+// 07.12.2026: книга — RU и LV бесплатно, остальные языки: превью 7 страниц, вся книга после 70% игры
+window.I18N_UI.lt["Превью бесплатно · вся книга — за {n}% прохождения (у вас {p}%)"] = "Ištrauka nemokamai · visa knyga — pasiekus {n}% (jūs: {p}%)";
+window.I18N_UI.lt["Вся книга открыта. Спасибо, что прошли крепость!"] = "Visa knyga atrakinta. Ačiū, kad apžiūrėjote tvirtovę!";
+window.I18N_UI.lt["Первые 7 страниц — бесплатно. Всю книгу можно получить бесплатно, когда пройдёте {n}% приложения: снимки, квесты и мозаики вместе."] = "Pirmi 7 puslapiai — nemokamai. Visą knygą gausite nemokamai, kai įveiksite {n}% programėlės: nuotraukos, užduotys ir mozaikos kartu.";
+window.I18N_UI.lt["Или купите её на Amazon."] = "Arba įsigykite ją Amazon.";
+window.I18N_UI.lt["📄 Читать первые 7 страниц"] = "📄 Skaityti pirmus 7 puslapius";
+window.I18N_UI.lt["Пройдено {p}% из нужных {n}%"] = "Įveikta {p}% iš reikalingų {n}%";
+window.I18N_UI.lt["осталось шагов: {k}"] = "liko žingsnių: {k}";
+window.I18N_UI.lt["📷 Снимки"] = "📷 Nuotraukos";
+window.I18N_UI.lt["🎯 Кадры квестов"] = "🎯 Užduočių kadrai";
+window.I18N_UI.lt["🧩 Мозаики"] = "🧩 Mozaikos";
+window.I18N_UI.lt["Мозаики можно собирать дома — это самый быстрый способ начать."] = "Mozaikas galima dėlioti namie — tai greičiausias būdas pradėti.";
+window.I18N_UI.lt["⬇ Скачать всю книгу (PDF)"] = "⬇ Atsisiųsti visą knygą (PDF)";
+window.I18N_UI.lt["Вся книга — после {n}%"] = "Visa knyga — pasiekus {n}%";
+window.I18N_UI.lt["🛒 Купить на Amazon"] = "🛒 Pirkti Amazon";
+window.I18N_UI.lt["🛒 Купить на Amazon (на английском)"] = "🛒 Pirkti Amazon (anglų k.)";
+window.I18N_UI.lt["Готовлю книгу…"] = "Ruošiama knyga…";
+window.I18N_UI.lt["Не получилось. Проверьте интернет и попробуйте ещё раз."] = "Nepavyko. Patikrinkite internetą ir bandykite dar kartą.";
+

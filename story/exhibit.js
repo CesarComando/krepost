@@ -416,9 +416,20 @@ async function syncExhibit() {
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
   labelExhibit(root);
+  // RU и LV — бесплатные PDF; остальные языки — окно книги (превью 7 страниц, вся книга после 70% игры)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
-    const file = BOOK_PDF[download.dataset.bookEdition];
-    if (file) download.href = file;
+    const L = download.dataset.bookEdition, file = BOOK_PDF[L];
+    if (file) { download.href = file; continue; }
+    download.removeAttribute('download');
+    download.removeAttribute('target');
+    download.href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
+    const pages = download.querySelector('small');
+    if (pages) pages.textContent = '🔒 70%';
+    download.addEventListener('click', e => {
+      if (typeof window.openBook !== 'function') return;
+      e.preventDefault();
+      window.openBook(L);
+    });
   }
   appScroll = document.getElementById('list').scrollTop;
   document.getElementById('v2HeroVid').pause();

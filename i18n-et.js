@@ -145,6 +145,26 @@ Object.assign(window.I18N_UI.et, {"Скачать":"Paigalda"});
 Object.assign(window.I18N_UI.et, {"Приложение уже установлено на этом устройстве.": "Rakendus on selles seadmes juba paigaldatud.", "Чтобы поставить приложение на телефон, наведите камеру телефона на этот код.": "Rakenduse paigaldamiseks telefoni suunake telefoni kaamera sellele koodile.", "Если в меню нет пункта «Установить приложение», значит, оно уже установлено: ищите значок «Dinaburga 1810» на экране телефона.": "Kui menüüs pole punkti „Paigalda rakendus”, on see juba paigaldatud: otsige telefoni ekraanilt ikooni „Dinaburga 1810”.", "На компьютер: меню браузера (три точки ⋮) → «Установить Dinaburga 1810». Если такого пункта нет, приложение уже установлено.": "Arvutis: brauseri menüü (kolm punkti ⋮) → „Paigalda Dinaburga 1810”. Kui sellist punkti pole, on rakendus juba paigaldatud."});
 
 // 05.12.2026: галерея «Тогда и сейчас» (пары старый ↔ современный снимок)
-Object.assign(window.I18N.et.ui, {"Тогда и сейчас": "Siis ja nüüd", "Старый снимок и та же точка сегодня · пар: {n}": "Vana foto ja sama koht täna · paare: {n}", "Сравнить тогда и сейчас": "Võrdle siis ja nüüd", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Lohista eesriiet: vasakul vana foto, paremal sama koht tänapäeval. Paare: {n}. Allpool on vanad fotod, mille jaoks samast kohast tehtud tänapäevast fotot pole veel leitud.", "Пока только старое фото": "Praegu ainult vana foto", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Samast kohast tehtud tänapäevast fotot veel pole. Võid selle koha üles leida ja ise pildistada — kaameramängus."});
+Object.assign(window.I18N_UI.et, {"Тогда и сейчас": "Siis ja nüüd", "Старый снимок и та же точка сегодня · пар: {n}": "Vana foto ja sama koht täna · paare: {n}", "Сравнить тогда и сейчас": "Võrdle siis ja nüüd", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Lohista eesriiet: vasakul vana foto, paremal sama koht tänapäeval. Paare: {n}. Allpool on vanad fotod, mille jaoks samast kohast tehtud tänapäevast fotot pole veel leitud.", "Пока только старое фото": "Praegu ainult vana foto", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Samast kohast tehtud tänapäevast fotot veel pole. Võid selle koha üles leida ja ise pildistada — kaameramängus."});
 // 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
-Object.assign(window.I18N.et.ui, {"Снимок автора проекта, с согласия фотографов": "Projekti autori foto, fotograafide nõusolekul"});
+Object.assign(window.I18N_UI.et, {"Снимок автора проекта, с согласия фотографов": "Projekti autori foto, fotograafide nõusolekul"});
+
+// 07.12.2026: книга — RU и LV бесплатно, остальные языки: превью 7 страниц, вся книга после 70% игры
+window.I18N_UI.et["Превью бесплатно · вся книга — за {n}% прохождения (у вас {p}%)"] = "Eelvaade tasuta · kogu raamat {n}% juures (teil {p}%)";
+window.I18N_UI.et["Вся книга открыта. Спасибо, что прошли крепость!"] = "Kogu raamat on avatud. Aitäh, et kindluse läbi käisite!";
+window.I18N_UI.et["Первые 7 страниц — бесплатно. Всю книгу можно получить бесплатно, когда пройдёте {n}% приложения: снимки, квесты и мозаики вместе."] = "Esimesed 7 lehekülge on tasuta. Kogu raamatu saate tasuta, kui olete läbinud {n}% rakendusest: fotod, ülesanded ja mosaiigid kokku.";
+window.I18N_UI.et["Или купите её на Amazon."] = "Või ostke see Amazonist.";
+window.I18N_UI.et["📄 Читать первые 7 страниц"] = "📄 Loe esimesi 7 lehekülge";
+window.I18N_UI.et["Пройдено {p}% из нужных {n}%"] = "Läbitud {p}% vajalikust {n}%-st";
+window.I18N_UI.et["осталось шагов: {k}"] = "samme jäänud: {k}";
+window.I18N_UI.et["📷 Снимки"] = "📷 Fotod";
+window.I18N_UI.et["🎯 Кадры квестов"] = "🎯 Ülesannete kaadrid";
+window.I18N_UI.et["🧩 Мозаики"] = "🧩 Mosaiigid";
+window.I18N_UI.et["Мозаики можно собирать дома — это самый быстрый способ начать."] = "Mosaiike saab teha kodus — see on kiireim viis alustada.";
+window.I18N_UI.et["⬇ Скачать всю книгу (PDF)"] = "⬇ Laadi alla kogu raamat (PDF)";
+window.I18N_UI.et["Вся книга — после {n}%"] = "Kogu raamat — {n}% juures";
+window.I18N_UI.et["🛒 Купить на Amazon"] = "🛒 Osta Amazonist";
+window.I18N_UI.et["🛒 Купить на Amazon (на английском)"] = "🛒 Osta Amazonist (inglise keeles)";
+window.I18N_UI.et["Готовлю книгу…"] = "Valmistan raamatut ette…";
+window.I18N_UI.et["Не получилось. Проверьте интернет и попробуйте ещё раз."] = "Ei õnnestunud. Kontrollige internetti ja proovige uuesti.";
+
