@@ -3269,8 +3269,8 @@ const BOOK_PDF = { ru: 'books/Dinaburga1810_book_RU.pdf', lv: 'books/Dinaburga18
 const BOOK_FILES = { en: 'Dinaburga1810_book_EN', de: 'Dinaburga1810_Buch_DE', lt: 'Dinaburga1810_knyga_LT', pl: 'Dinaburga1810_ksiazka_PL', et: 'Dinaburga1810_raamat_ET', fr: 'Dinaburga1810_livre_FR', it: 'Dinaburga1810_libro_IT', es: 'Dinaburga1810_libro_ES', zh: 'Dinaburga1810_book_ZH', ar: 'Dinaburga1810_kitab_AR', cs: 'Dinaburga1810_kniha_CS' };
 const BOOK_KEY = '5CWrnR6k5You76yGlKC7ERBtHFR9/BZ2n7OjOrcfjgE=';
 const BOOK_NEED = 70; // % прохождения для полной книги
-// Английская Kindle-книга на Amazon (пока ссылка на поиск — заменить на прямую ссылку книги). Пусто — кнопки нет.
-const AMAZON_BOOK = { en: 'https://www.amazon.com/s?k=Daugavpils+Fortress+History+and+Guide+Truth+and+Legends&i=digital-text' };
+// Английская Kindle-книга на Amazon (издание 2, ASIN B0HV2D1JRV). Пусто — кнопки нет.
+const AMAZON_BOOK = { en: 'https://www.amazon.com/dp/B0HV2D1JRV' };
 const BOOK_OPEN_KEY = 'krepost.bookOpen';
 let bookPick = null; // язык, выбранный на выставке (плашки языков); иначе — язык приложения
 const bookLang = () => { const L = bookPick || (window.LANG || 'ru').slice(0, 2); return BOOK_PDF[L] || BOOK_FILES[L] ? L : 'en'; };
