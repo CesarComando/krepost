@@ -135,6 +135,26 @@ Object.assign(window.I18N_UI.de, {"Скачать":"Installieren"});
 Object.assign(window.I18N_UI.de, {"Приложение уже установлено на этом устройстве.": "Die App ist auf diesem Gerät bereits installiert.", "Чтобы поставить приложение на телефон, наведите камеру телефона на этот код.": "Um die App auf dem Telefon zu installieren, richten Sie die Kamera des Telefons auf diesen Code.", "Если в меню нет пункта «Установить приложение», значит, оно уже установлено: ищите значок «Dinaburga 1810» на экране телефона.": "Wenn das Menü keinen Punkt „App installieren“ hat, ist die App bereits installiert: Suchen Sie das Symbol „Dinaburga 1810“ auf dem Bildschirm.", "На компьютер: меню браузера (три точки ⋮) → «Установить Dinaburga 1810». Если такого пункта нет, приложение уже установлено.": "Am Computer: Browsermenü (drei Punkte ⋮) → „Dinaburga 1810 installieren“. Fehlt dieser Punkt, ist die App bereits installiert."});
 
 // 05.12.2026: галерея «Тогда и сейчас» (пары старый ↔ современный снимок)
-Object.assign(window.I18N.de.ui, {"Тогда и сейчас": "Damals und heute", "Старый снимок и та же точка сегодня · пар: {n}": "Altes Foto und dieselbe Stelle heute · Paare: {n}", "Сравнить тогда и сейчас": "Damals und heute vergleichen", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Schieben Sie den Regler: links das alte Foto, rechts derselbe Ort heute. Paare: {n}. Unten alte Fotos, für die noch kein heutiges Foto vom selben Standpunkt gefunden wurde.", "Пока только старое фото": "Vorerst nur das alte Foto", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Ein heutiges Foto vom selben Standpunkt gibt es noch nicht. Sie können den Ort finden und selbst fotografieren — im Kameraspiel."});
+Object.assign(window.I18N_UI.de, {"Тогда и сейчас": "Damals und heute", "Старый снимок и та же точка сегодня · пар: {n}": "Altes Foto und dieselbe Stelle heute · Paare: {n}", "Сравнить тогда и сейчас": "Damals und heute vergleichen", "Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.": "Schieben Sie den Regler: links das alte Foto, rechts derselbe Ort heute. Paare: {n}. Unten alte Fotos, für die noch kein heutiges Foto vom selben Standpunkt gefunden wurde.", "Пока только старое фото": "Vorerst nur das alte Foto", "Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.": "Ein heutiges Foto vom selben Standpunkt gibt es noch nicht. Sie können den Ort finden und selbst fotografieren — im Kameraspiel."});
 // 06.12.2026: подпись к своим снимкам в «Тогда и сейчас»
-Object.assign(window.I18N.de.ui, {"Снимок автора проекта, с согласия фотографов": "Foto des Projektautors, mit Zustimmung der Fotografen"});
+Object.assign(window.I18N_UI.de, {"Снимок автора проекта, с согласия фотографов": "Foto des Projektautors, mit Zustimmung der Fotografen"});
+
+// 07.12.2026: книга — RU и LV бесплатно, остальные языки: превью 7 страниц, вся книга после 70% игры
+window.I18N_UI.de["Превью бесплатно · вся книга — за {n}% прохождения (у вас {p}%)"] = "Leseprobe gratis · ganzes Buch ab {n}% Fortschritt (Sie: {p}%)";
+window.I18N_UI.de["Вся книга открыта. Спасибо, что прошли крепость!"] = "Das ganze Buch ist freigeschaltet. Danke, dass Sie die Festung erkundet haben!";
+window.I18N_UI.de["Первые 7 страниц — бесплатно. Всю книгу можно получить бесплатно, когда пройдёте {n}% приложения: снимки, квесты и мозаики вместе."] = "Die ersten 7 Seiten sind gratis. Das ganze Buch gibt es kostenlos, sobald Sie {n}% der App geschafft haben: Fotos, Quests und Mosaike zusammen.";
+window.I18N_UI.de["Или купите её на Amazon."] = "Oder kaufen Sie es bei Amazon.";
+window.I18N_UI.de["📄 Читать первые 7 страниц"] = "📄 Die ersten 7 Seiten lesen";
+window.I18N_UI.de["Пройдено {p}% из нужных {n}%"] = "Geschafft: {p}% von nötigen {n}%";
+window.I18N_UI.de["осталось шагов: {k}"] = "noch {k} Schritte";
+window.I18N_UI.de["📷 Снимки"] = "📷 Fotos";
+window.I18N_UI.de["🎯 Кадры квестов"] = "🎯 Quest-Aufnahmen";
+window.I18N_UI.de["🧩 Мозаики"] = "🧩 Mosaike";
+window.I18N_UI.de["Мозаики можно собирать дома — это самый быстрый способ начать."] = "Mosaike gehen auch zu Hause — der schnellste Einstieg.";
+window.I18N_UI.de["⬇ Скачать всю книгу (PDF)"] = "⬇ Ganzes Buch herunterladen (PDF)";
+window.I18N_UI.de["Вся книга — после {n}%"] = "Ganzes Buch — ab {n}%";
+window.I18N_UI.de["🛒 Купить на Amazon"] = "🛒 Bei Amazon kaufen";
+window.I18N_UI.de["🛒 Купить на Amazon (на английском)"] = "🛒 Bei Amazon kaufen (auf Englisch)";
+window.I18N_UI.de["Готовлю книгу…"] = "Buch wird vorbereitet…";
+window.I18N_UI.de["Не получилось. Проверьте интернет и попробуйте ещё раз."] = "Das hat nicht geklappt. Prüfen Sie die Verbindung und versuchen Sie es erneut.";
+
