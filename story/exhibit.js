@@ -438,12 +438,45 @@ async function syncExhibit() {
   root.hidden = false;
   mounted = new AbortController();
   mountExhibit(root, mounted.signal);
+  watchSections(mounted.signal);
   requestAnimationFrame(() => {
     if (id !== transition) return;
     scrollToChapter();
     root.querySelector('.exhibit-back').focus({ preventScroll: true });
   });
 }
+
+/* 10.12.2026, «да» Дайниса: статистика выставки — до какого раздела долистали и что нажали.
+   Пишется в ту же анонимную статистику приложения (track), без имён и личных данных. */
+function exTrack(target) {
+  if (typeof window.track === 'function') window.track('feature', String(target).slice(0, 80));
+}
+function watchSections(signal) {
+  const seen = new Set();
+  window.__exSec = 'exhibit-hero';
+  exTrack('ex_open');
+  const io = new IntersectionObserver(items => {
+    for (const it of items) {
+      if (!it.isIntersecting) continue;
+      const id = it.target.id;
+      window.__exSec = id;
+      if (!seen.has(id)) { seen.add(id); exTrack('ex_sec:' + id); }
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' }); // раздел считается увиденным, когда дошёл до середины экрана
+  root.querySelectorAll('section[id], #book-editions').forEach(el => io.observe(el));
+  signal.addEventListener('abort', () => { io.disconnect(); window.__exSec = null; });
+}
+root.addEventListener('click', event => {
+  const el = event.target.closest('a, button');
+  if (!el || !root.contains(el)) return;
+  const href = el.getAttribute('href') || '';
+  const what = el.dataset.exhibitExit ? 'exit:' + el.dataset.exhibitExit
+    : el.dataset.bookEdition ? 'book:' + el.dataset.bookEdition
+    : el.dataset.ghostMode ? 'ghost:' + el.dataset.ghostMode
+    : href.startsWith('#') ? 'go:' + href.slice(1)
+    : el.id || (typeof el.className === 'string' && el.className.split(' ')[0]) || el.tagName.toLowerCase();
+  exTrack('ex_click:' + what);
+}, true);
 
 entry.addEventListener('click', event => {
   if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
