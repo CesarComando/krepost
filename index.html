@@ -531,18 +531,24 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   .icSec summary::after { content:"▾"; opacity:.6; transition:transform .2s; } .icSec[open] summary::after { transform:rotate(180deg); }
   .icSec[open] summary { margin-bottom:8px; } .gdP .icA:first-of-type { margin-top:12px; }
   #guidesBook a, .gdP a.icA { display:flex; align-items:center; min-height:44px; padding:0 12px; margin-bottom:8px; border-radius:12px; background:rgba(217,164,65,.12); color:inherit; text-decoration:none; font-weight:600; }
-  /* ===== Книга: превью, прогресс до 70%, Amazon ===== */
+  /* ===== Книга: промо, превью 7 страниц, вся книга — Amazon (EN) или поддержка 5 € ===== */
+  #bookTeaser .bkPh { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 10px; }
+  #bookTeaser figure { margin:0; }
+  #bookTeaser figure img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; background:#2a2118; }
+  #bookTeaser figcaption { font-size:11.5px; line-height:1.3; opacity:.8; margin-top:3px; }
+  #bookQs { margin:0 0 10px; padding-left:18px; font-size:14.5px; line-height:1.45; }
+  #bookQs li { margin-bottom:4px; }
+  #bookNote { display:block; margin:0 0 10px; opacity:.75; font-size:13px; line-height:1.4; }
+  #bookPaid { display:block; width:100%; min-height:44px; margin:0 0 10px; border-radius:12px; border:1px solid rgba(217,164,65,.5); background:transparent; color:inherit; font:600 15px Inter,system-ui,sans-serif; }
+  #bookPaid[hidden], #bookNote[hidden], #bookTeaser[hidden] { display:none; }
   #bookDlg { width:min(440px, calc(100vw - 24px)); max-height:calc(100dvh - 40px); border:0; padding:0; border-radius:14px; background:#1c1610; color:var(--text); }
   #bookDlg::backdrop { background:rgba(0,0,0,.7); }
   #bookDlg p { margin:0 0 10px; font-size:15px; line-height:1.5; }
   .bookBtn { display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px; margin:0 0 10px; border-radius:12px; background:rgba(217,164,65,.14); color:inherit; text-decoration:none; font:600 15px Inter,system-ui,sans-serif; text-align:center; }
   .bookBtn[hidden] { display:none; }
-  .bookTrack { height:10px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden; margin:4px 0 8px; }
-  .bookTrack i { display:block; height:100%; width:0; background:var(--accent, #d9a441); border-radius:999px; }
-  #bookParts { margin:0 0 8px; padding-left:20px; font-size:14px; line-height:1.6; }
-  #bookHint { display:block; margin:0 0 10px; opacity:.75; font-size:13px; line-height:1.4; }
   #bookFull { display:block; width:100%; min-height:44px; margin:4px 0 10px; }
   #bookFull:disabled { opacity:.6; }
+  #bookFull[hidden] { display:none; }
   #bookBack { display:block; width:100%; min-height:44px; margin-top:0; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:transparent; color:inherit; font:600 15px Inter,system-ui,sans-serif; }
   html[data-theme="light"] #bookDlg { background:#f7f5f5; }
   html[data-theme="light"] #bookBack { border-color:rgba(0,0,0,.2); }
@@ -2019,16 +2025,21 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <dialog id="bookDlg">
   <div class="guidesBox">
     <h3 id="bookH"></h3>
+    <div id="bookTeaser">
+      <div class="bkPh">
+        <figure><img src="photos/book_teaser_sobor.jpg" alt="" loading="lazy"><figcaption id="bookC1"></figcaption></figure>
+        <figure><img src="photos/book_teaser_ostrog.jpg" alt="" loading="lazy"><figcaption id="bookC2"></figcaption></figure>
+        <figure><img src="photos/book_teaser_kuchel.jpg" alt="" loading="lazy"><figcaption id="bookC3"></figcaption></figure>
+      </div>
+      <ul id="bookQs"></ul>
+    </div>
     <p id="bookIntro"></p>
     <a id="bookPrev" class="bookBtn" target="_blank" rel="noopener"></a>
-    <div id="bookProg">
-      <div class="bookTrack"><i id="bookBar"></i></div>
-      <p id="bookPct"></p>
-      <ul id="bookParts"></ul>
-      <small id="bookHint"></small>
-    </div>
-    <button type="button" id="bookFull" class="main"></button>
     <a id="bookAmazon" class="bookBtn" target="_blank" rel="noopener" hidden></a>
+    <a id="bookPay" class="bookBtn" target="_blank" rel="noopener" hidden></a>
+    <small id="bookNote" hidden></small>
+    <button type="button" id="bookPaid" hidden></button>
+    <button type="button" id="bookFull" class="main"></button>
     <button type="button" id="bookBack"></button>
   </div>
 </dialog>
@@ -3260,73 +3271,63 @@ $('eraGo').onclick = () => { try { localStorage.setItem(ERA_KEY, '1'); } catch {
 $('eraBack').onclick = () => $('eraDlg').close();
 $('eraDlg').addEventListener('click', e => { if (e.target === $('eraDlg')) $('eraDlg').close(); });
 /* Книга о крепости (PDF) на языке приложения.
-   Решение Дайниса 07.12.2026: русская и латышская — бесплатно, сразу (обычные PDF в books/).
-   Остальные 11 языков: первые 7 страниц — всем; вся книга — после 70% прохождения (снимки + кадры квестов + мозаики вместе),
-   английская ещё и на Amazon. Телефон/ПК Дайниса (?me=1) и модератор видят всё.
-   Полные книги этих языков лежат зашифрованными (books/full_xx.bin), см. tools/books/make_books.py. Это защита от случайного
-   скачивания, а не от программиста: ключ ниже, в коде. */
-const BOOK_PDF = { ru: 'books/Dinaburga1810_book_RU.pdf', lv: 'books/Dinaburga1810_gramata_LV.pdf' };
-const BOOK_FILES = { en: 'Dinaburga1810_book_EN', de: 'Dinaburga1810_Buch_DE', lt: 'Dinaburga1810_knyga_LT', pl: 'Dinaburga1810_ksiazka_PL', et: 'Dinaburga1810_raamat_ET', fr: 'Dinaburga1810_livre_FR', it: 'Dinaburga1810_libro_IT', es: 'Dinaburga1810_libro_ES', zh: 'Dinaburga1810_book_ZH', ar: 'Dinaburga1810_kitab_AR', cs: 'Dinaburga1810_kniha_CS' };
+   Решение Дайниса 12.12.2026 (заменяет 07.12): ВСЕ 13 языков — первые 7 страниц бесплатно (books/preview/).
+   Вся книга: английская — только на Amazon; остальные 12 — после поддержки проекта 5 €.
+   Перед кнопкой «Читать» — промо: пересказ, 3 снимка (собор, острог, план с «домом Кюхельбекера») и вопросы-загадки.
+   Телефон/ПК Дайниса (?me=1) и модератор видят всё.
+   Оплата: BOOK_PAY_URL — платёжная ссылка Stripe (Payment Link на 5 €), после оплаты Stripe возвращает на
+   https://dinaburga1810.lv/?book=<BOOK_PAID_CODE> — книга открывается сама. Пока ссылки нет — Revolut (DONATE_URL)
+   и кнопка «Я поддержал(а)» (на честном слове).
+   Полные книги лежат зашифрованными (books/full_xx.bin), см. tools/books/make_books.py. Это защита от случайного
+   скачивания, а не от программиста: ключ и код ниже, в коде. */
+const BOOK_FILES = { ru: 'Dinaburga1810_book_RU', lv: 'Dinaburga1810_gramata_LV', en: 'Dinaburga1810_book_EN', de: 'Dinaburga1810_Buch_DE', lt: 'Dinaburga1810_knyga_LT', pl: 'Dinaburga1810_ksiazka_PL', et: 'Dinaburga1810_raamat_ET', fr: 'Dinaburga1810_livre_FR', it: 'Dinaburga1810_libro_IT', es: 'Dinaburga1810_libro_ES', zh: 'Dinaburga1810_book_ZH', ar: 'Dinaburga1810_kitab_AR', cs: 'Dinaburga1810_kniha_CS' };
 const BOOK_KEY = '5CWrnR6k5You76yGlKC7ERBtHFR9/BZ2n7OjOrcfjgE=';
-const BOOK_NEED = 70; // % прохождения для полной книги
-// Английская Kindle-книга на Amazon (издание 2, ASIN B0HV2D1JRV). Пусто — кнопки нет.
+// Английская Kindle-книга на Amazon (издание 2, ASIN B0HV2D1JRV).
 const AMAZON_BOOK = { en: 'https://www.amazon.com/dp/B0HV2D1JRV' };
-const BOOK_OPEN_KEY = 'krepost.bookOpen';
+const BOOK_PAY_URL = ''; // Stripe Payment Link на 5 € (пусто — Revolut + кнопка «Я поддержал»)
+const BOOK_PAID_CODE = 'd1810-5eur';
+const BOOK_PAID_KEY = 'krepost.bookPaid';
+try { const u = new URL(location.href); if (u.searchParams.get('book') === BOOK_PAID_CODE) { localStorage.setItem(BOOK_PAID_KEY, '1'); u.searchParams.delete('book'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); setTimeout(() => { try { track('feature', 'book_paid'); openBook(); } catch {} }, 800); } } catch {}
 let bookPick = null; // язык, выбранный на выставке (плашки языков); иначе — язык приложения
-const bookLang = () => { const L = bookPick || (window.LANG || 'ru').slice(0, 2); return BOOK_PDF[L] || BOOK_FILES[L] ? L : 'en'; };
-const bookFree = L => !!BOOK_PDF[L];
-// Прохождение: отмеченные снимки + снятые кадры квестов + собранные мозаики. Данные берём прямо из памяти телефона.
-function bookProgress() {
-  const spots = visibleSpots(), ids = new Set(allSpots().map(s => s.id));
-  const ph = { a: spots.filter(s => found.includes(s.id)).length, b: spots.length };
-  const qd = read('krepost.quests', {}), qs = { a: 0, b: 0 };
-  for (const q of (window.QUESTS_DATA || [])) for (const st of q.steps) if (ids.has(st.spot)) { qs.b++; if ((qd[q.id] || {})[st.spot]) qs.a++; }
-  const md = read('krepost.mosaics', {}), ms = { a: 0, b: 0 };
-  for (const m of (window.MOSAICS_DATA || [])) if (ids.has(m.spot)) { ms.b++; if ((md[m.id] || {}).ever || (md[m.id] || {}).done) ms.a++; }
-  const a = ph.a + qs.a + ms.a, b = ph.b + qs.b + ms.b;
-  const pct = b ? Math.floor(100 * a / b) : 0;
-  const need = Math.ceil(b * BOOK_NEED / 100);
-  return { ph, qs, ms, a, b, pct, left: Math.max(0, need - a) };
+const bookLang = () => { const L = bookPick || (window.LANG || 'ru').slice(0, 2); return BOOK_FILES[L] ? L : 'en'; };
+const bookPaid = () => { try { return localStorage.getItem(BOOK_PAID_KEY) === '1'; } catch { return false; } };
+function bookOpen(L = bookLang()) {
+  if (ME || ADMIN) return true;
+  return L !== 'en' && bookPaid();
 }
-function bookOpen() {
-  if (ME || ADMIN || bookFree(bookLang())) return true;
-  try { if (localStorage.getItem(BOOK_OPEN_KEY) === '1') return true; } catch {}
-  if (bookProgress().pct >= BOOK_NEED) { try { localStorage.setItem(BOOK_OPEN_KEY, '1'); } catch {} track('feature', 'book_unlocked'); return true; }
-  return false;
-}
-const amazonUrl = () => AMAZON_BOOK[bookLang()] || AMAZON_BOOK.en || '';
+const bookPayUrl = () => BOOK_PAY_URL || (typeof DONATE_URL === 'string' ? DONATE_URL : '');
 function renderBookRow() {
   bookPick = null;
   $('bookRow').querySelector('.gT').textContent = T('Книга о крепости');
-  $('bookRow').querySelector('.gN').textContent = bookOpen() ? T('История и путеводитель · PDF') : Tf('Превью бесплатно · вся книга — за {n}% прохождения (у вас {p}%)', { n: BOOK_NEED, p: bookProgress().pct });
+  $('bookRow').querySelector('.gN').textContent = bookOpen() ? T('История и путеводитель · PDF') : bookLang() === 'en' ? T('Превью бесплатно · вся книга — на Amazon') : T('Превью бесплатно · вся книга — 5 €');
 }
 function renderBookDlg() {
-  const open = bookOpen(), pr = bookProgress(), L = bookLang();
+  const open = bookOpen(), L = bookLang(), en = L === 'en';
   $('bookH').textContent = T('Книга о крепости');
-  $('bookIntro').textContent = open ? T('Вся книга открыта. Спасибо, что прошли крепость!') : Tf('Первые 7 страниц — бесплатно. Всю книгу можно получить бесплатно, когда пройдёте {n}% приложения: снимки, квесты и мозаики вместе.', { n: BOOK_NEED }) + (amazonUrl() ? ' ' + T('Или купите её на Amazon.') : '');
+  $('bookTeaser').hidden = open;
+  $('bookC1').textContent = T('Крепостной собор');
+  $('bookC2').textContent = T('Острог, 1864: узник нарисовал свою камеру');
+  $('bookC3').textContent = T('План 1855: «дом Кюхельбекера»');
+  $('bookQs').replaceChildren(...['Есть ли под крепостью подземный ход — и куда он ведёт по легенде?', 'Куда исчез бронзовый орёл с фонтана 1912 года?', 'Где на самом деле сидел Кюхельбекер, друг Пушкина?', 'Кто из узников острога нарисовал свою камеру?'].map(q => {
+    const li = document.createElement('li'); li.textContent = T(q); return li;
+  }));
+  $('bookIntro').textContent = open ? T('Спасибо за поддержку! Вся книга открыта.') : T('Полная история Даугавпилсской крепости: от иезуитов XVIII века до наших дней. Около 230 страниц, архивные планы и снимки. У фактов — источники, у легенд — пометки.') + ' ' + T('Ответы — в книге. Первые 7 страниц бесплатно.');
   $('bookPrev').href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
   $('bookPrev').textContent = T('📄 Читать первые 7 страниц');
   $('bookPrev').hidden = open;
-  $('bookProg').hidden = open;
-  if (!open) {
-    $('bookBar').style.width = Math.min(100, pr.pct * 100 / BOOK_NEED).toFixed(1) + '%';
-    $('bookPct').textContent = Tf('Пройдено {p}% из нужных {n}%', { p: pr.pct, n: BOOK_NEED }) + ' · ' + Tf('осталось шагов: {k}', { k: pr.left });
-    $('bookParts').replaceChildren(...[[T('📷 Снимки'), pr.ph], [T('🎯 Кадры квестов'), pr.qs], [T('🧩 Мозаики'), pr.ms]].map(([t, x]) => {
-      const li = document.createElement('li'); li.textContent = t + ': ' + Tf('{a} из {b}', { a: x.a, b: x.b }); return li;
-    }));
-    $('bookHint').textContent = T('Мозаики можно собирать дома — это самый быстрый способ начать.');
-  }
-  $('bookFull').textContent = open ? T('⬇ Скачать всю книгу (PDF)') : '🔒 ' + Tf('Вся книга — после {n}%', { n: BOOK_NEED });
-  $('bookFull').disabled = !open;
-  const az = amazonUrl();
-  $('bookAmazon').hidden = !az || open;
-  if (az) { $('bookAmazon').href = az; $('bookAmazon').textContent = L === 'en' ? T('🛒 Купить на Amazon') : T('🛒 Купить на Amazon (на английском)'); }
+  const az = AMAZON_BOOK[L];
+  $('bookAmazon').hidden = open || !az;
+  if (az) { $('bookAmazon').href = az; $('bookAmazon').textContent = T('🛒 Купить на Amazon'); }
+  const pay = bookPayUrl();
+  $('bookPay').hidden = open || en || !pay;
+  if (pay) { $('bookPay').href = pay; $('bookPay').textContent = T('💛 Поддержать на 5 € и открыть книгу'); }
+  $('bookNote').hidden = open || !pay;
+  $('bookNote').textContent = en ? T('Вся книга на английском — на Amazon.') : BOOK_PAY_URL ? T('После оплаты вы вернётесь сюда — книга откроется сама.') : T('После оплаты нажмите кнопку ниже.');
+  $('bookPaid').hidden = true;
+  $('bookPaid').textContent = T('✅ Я поддержал(а) — открыть книгу');
+  $('bookFull').textContent = T('⬇ Скачать всю книгу (PDF)');
+  $('bookFull').hidden = !open;
   $('bookBack').textContent = T('Назад');
-}
-function bookFreeDownload(L) {
-  track('feature', 'book_' + L);
-  const a = document.createElement('a'); a.href = BOOK_PDF[L]; a.target = '_blank'; a.rel = 'noopener';
-  a.download = BOOK_PDF[L].split('/').pop(); document.body.append(a); a.click(); a.remove();
 }
 async function bookDownload(btn) {
   const L = bookLang(), name = BOOK_FILES[L] + '.pdf', was = btn.textContent;
@@ -3345,19 +3346,19 @@ async function bookDownload(btn) {
   }
   btn.disabled = false;
 }
-// Открыть книгу на языке L (или на языке приложения): RU/LV — сразу скачать, остальные — окно с превью и прогрессом
+// Открыть окно книги на языке L (или на языке приложения): промо, превью 7 страниц, Amazon / поддержка 5 €
 function openBook(L) {
   bookPick = L || null;
-  const lang = bookLang();
-  if (bookFree(lang)) { askDonateThen('ebook', () => bookFreeDownload(lang)); return; }
   track('feature', 'book_open_' + (bookOpen() ? 'full' : 'locked'));
-  renderBookDlg(); navPush(); $('bookDlg').showModal();
+  renderBookDlg(); if (!$('bookDlg').open) { navPush(); $('bookDlg').showModal(); }
 }
 window.openBook = openBook;
 $('bookRow').onclick = () => openBook();
 $('bookPrev').addEventListener('click', () => track('feature', 'book_preview_' + bookLang()));
 $('bookAmazon').addEventListener('click', () => track('feature', 'book_amazon'));
-$('bookFull').onclick = e => { const btn = e.currentTarget; if (!bookOpen()) return; askDonateThen('ebook', () => { track('feature', 'book_' + bookLang()); bookDownload(btn); }); };
+$('bookPay').addEventListener('click', () => { track('feature', 'book_pay_' + bookLang()); if (!BOOK_PAY_URL) $('bookPaid').hidden = false; });
+$('bookPaid').onclick = () => { try { localStorage.setItem(BOOK_PAID_KEY, '1'); } catch {} track('feature', 'book_paid_self'); const pick = bookPick; renderBookRow(); bookPick = pick; renderBookDlg(); };
+$('bookFull').onclick = e => { const btn = e.currentTarget; if (!bookOpen()) return; track('feature', 'book_' + bookLang()); bookDownload(btn); };
 $('bookBack').onclick = () => navBack();
 $('bookDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
 $('bookDlg').addEventListener('click', e => { if (e.target === $('bookDlg')) navBack(); });
@@ -6662,7 +6663,7 @@ if (document.documentElement.dir === 'rtl') {
           <span class="visitor-roman">IV.</span>
           <div class="visitor-block__body">
             <h4>Книга, офлайн-режим и поддержка</h4>
-            <p><strong>Внутри приложения:</strong> полная книга о крепости (~230 стр., 89 иллюстраций) на 13 языках в PDF (русская и латышская — сразу, остальные — после 70% игры), квест «Ворота крепости» и работа без интернета.</p>
+            <p><strong>Внутри приложения:</strong> полная книга о крепости (~230 стр., 89 иллюстраций) на 13 языках в PDF (первые 7 страниц — бесплатно; вся книга: английская — на Amazon, остальные — за поддержку проекта 5 €), квест «Ворота крепости» и работа без интернета.</p>
             <p><strong>Проект бесплатный:</strong> без рекламы и регистрации. <a href="https://revolut.me/dainis9d0x" target="_blank" rel="noopener">Поддержать разработчика (Revolut)</a></p>
           </div>
         </div>
@@ -6670,7 +6671,7 @@ if (document.documentElement.dir === 'rtl') {
       <div class="book-editions" id="book-editions">
         <div class="book-editions__head">
           <h4>Полная книга о крепости · Издание 2026 года (PDF)</h4>
-          <span>[ 13 ЯЗЫКОВ · 89 АРХИВНЫХ ИЛЛЮСТРАЦИЙ · RU И LV — БЕСПЛАТНО, ОСТАЛЬНЫЕ — ПОСЛЕ 70% ИГРЫ ]</span>
+          <span>[ 13 ЯЗЫКОВ · 89 АРХИВНЫХ ИЛЛЮСТРАЦИЙ · 7 СТРАНИЦ БЕСПЛАТНО · ВСЯ КНИГА: EN — AMAZON, ОСТАЛЬНЫЕ — 5 € ]</span>
         </div>
         <div class="book-editions__grid">
           <a class="book-pill" data-book-edition="ru" target="_blank" rel="noopener" download><span><strong>RU</strong>Русский</span><small>230 стр. ↓</small></a>
