@@ -416,15 +416,14 @@ async function syncExhibit() {
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
   labelExhibit(root);
-  // RU и LV — бесплатные PDF; остальные языки — окно книги (превью 7 страниц, вся книга после 70% игры)
+  // Все языки — окно книги: промо, превью 7 страниц; вся книга — EN на Amazon, остальные за поддержку 5 € (12.12.2026)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
-    const L = download.dataset.bookEdition, file = BOOK_PDF[L];
-    if (file) { download.href = file; continue; }
+    const L = download.dataset.bookEdition;
     download.removeAttribute('download');
     download.removeAttribute('target');
     download.href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
     const pages = download.querySelector('small');
-    if (pages) pages.textContent = '🔒 70%';
+    if (pages) pages.textContent = '🔒 7 / ' + pages.textContent.replace(/\D+/g, '');
     download.addEventListener('click', e => {
       if (typeof window.openBook !== 'function') return;
       e.preventDefault();
