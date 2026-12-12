@@ -8,10 +8,13 @@
    а после «← Главная» в этой же вкладке (и при обновлении страницы) — обычное приложение. */
 (() => {
   try {
-    if (location.search || location.hash) return;
+    // 10.12.2026: метка источника (?src=qr, utm_*) не мешает открыть выставку — её читает и убирает статистика ниже
+    const q = new URLSearchParams(location.search);
+    if (location.hash || [...q.keys()].some(k => k !== 'src' && !k.startsWith('utm_'))) return;
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
     if (sessionStorage.getItem('krepost.inApp') === '1') return;
-    history.replaceState(null, '', location.pathname + '?view=story');
+    q.set('view', 'story');
+    history.replaceState(null, '', location.pathname + '?' + q);
   } catch { /* */ }
 })();
 </script>
@@ -2238,6 +2241,50 @@ function flushTrack() {
     body: JSON.stringify(rows) }).catch(() => {});
 }
 track('open', matchMedia('(display-mode: standalone)').matches ? 'app' : 'web');
+/* 10.12.2026, «да» Дайниса: откуда пришли (QR / Google / Facebook / напрямую), телефон или компьютер,
+   сколько секунд пробыли и на каком экране ушли. Без имён, IP и места: только слово-метка и число секунд. */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const tag = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+  if ([...q.keys()].some(k => k === 'src' || k.startsWith('utm_'))) { // метку из адреса убираем, чтобы она не уходила дальше в «Поделиться»
+    for (const k of [...q.keys()]) if (k === 'src' || k.startsWith('utm_')) q.delete(k);
+    try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch { /* */ }
+  }
+  let sent = false; try { sent = sessionStorage.getItem('krepost.srcSent') === '1'; sessionStorage.setItem('krepost.srcSent', '1'); } catch { /* */ }
+  if (sent) return; // один раз за посещение, не при каждом обновлении страницы
+  let src = tag;
+  if (!src) {
+    let h = ''; try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch { /* нет ссылки */ }
+    src = !h ? 'direct'
+      : (h === location.hostname || /(^|\.)(dinaburga1810\.lv|cesarcomando\.github\.io)$/.test(h)) ? 'direct'
+      : /(^|\.)google\./.test(h) ? 'google'
+      : /(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/.test(h) ? 'facebook'
+      : /(^|\.)instagram\.com$/.test(h) ? 'instagram'
+      : /(^|\.)(bing\.com|yandex\.[a-z]+|duckduckgo\.com)$/.test(h) ? 'search'
+      : 'site:' + h.slice(0, 40);
+  }
+  track('feature', 'from:' + src);
+  const coarse = matchMedia('(pointer: coarse)').matches, side = Math.min(screen.width || 0, screen.height || 0);
+  track('feature', 'dev:' + (!coarse ? 'pc' : side >= 600 ? 'tablet' : 'phone'));
+})();
+// Время на странице (только пока она на экране) и экран, на котором ушли: событие leave:<экран>:<секунды>
+const SEEN = { ms: 0, at: document.visibilityState === 'visible' ? performance.now() : 0, away: document.visibilityState !== 'visible' };
+function curScreen() {
+  if (document.documentElement.classList.contains('exhibit-mode')) return 'ex:' + (window.__exSec || 'top');
+  const s = [...document.querySelectorAll('section.screen')].find(e => !e.hidden && e.id !== 'list');
+  if (s) return s.id;
+  try { return view; } catch { return '?'; }
+}
+function trackLeave() {
+  if (SEEN.away) return;
+  SEEN.away = true; SEEN.ms += performance.now() - SEEN.at;
+  track('feature', 'leave:' + curScreen() + ':' + Math.round(SEEN.ms / 1000));
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') trackLeave();
+  else { SEEN.away = false; SEEN.at = performance.now(); }
+});
+addEventListener('pagehide', trackLeave);
 // Подтверждение для Дайниса: ссылка ?me=1 / ?me=0 показывает на 5 секунд, что метка «это я» поставлена или снята
 if (/[?&]me=[01]\b/.test(location.search)) addEventListener('load', () => {
   const b = document.createElement('div');
@@ -6280,6 +6327,7 @@ if (document.documentElement.dir === 'rtl') {
     if (prevB) { prevB.disabled = cur === 0; prevB.style.opacity = cur === 0 ? '.45' : ''; }
     if (nextB) { nextB.disabled = cur === CH.length - 1; nextB.style.opacity = cur === CH.length - 1 ? '.45' : ''; }
     vid.src = 'videos/' + ch.f;
+    track('feature', 'video:' + ch.no); // 10.12.2026: какое видео хроники включили
     if (!dlg.open) dlg.showModal();
     vid.play().catch(() => {});
   }
