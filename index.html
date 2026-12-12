@@ -540,7 +540,9 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #bookQs li { margin-bottom:4px; }
   #bookNote { display:block; margin:0 0 10px; opacity:.75; font-size:13px; line-height:1.4; }
   #bookPaid { display:block; width:100%; min-height:44px; margin:0 0 10px; border-radius:12px; border:1px solid rgba(217,164,65,.5); background:transparent; color:inherit; font:600 15px Inter,system-ui,sans-serif; }
-  #bookPaid[hidden], #bookNote[hidden], #bookTeaser[hidden] { display:none; }
+  #bookPaid[hidden], #bookNote[hidden], #bookTeaser[hidden], #bookProof[hidden], #bookTxErr[hidden] { display:none; }
+  #bookTx { display:block; width:100%; box-sizing:border-box; min-height:44px; margin:0 0 6px; padding:0 12px; border-radius:12px; border:1px solid rgba(217,164,65,.5); background:rgba(255,255,255,.06); color:inherit; font:15px Inter,system-ui,sans-serif; }
+  #bookTxErr { display:block; margin:0 0 6px; color:#e07a6a; font-size:13px; }
   #bookDlg { width:min(440px, calc(100vw - 24px)); max-height:calc(100dvh - 40px); border:0; padding:0; border-radius:14px; background:#1c1610; color:var(--text); }
   #bookDlg::backdrop { background:rgba(0,0,0,.7); }
   #bookDlg p { margin:0 0 10px; font-size:15px; line-height:1.5; }
@@ -2038,7 +2040,11 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <a id="bookAmazon" class="bookBtn" target="_blank" rel="noopener" hidden></a>
     <a id="bookPay" class="bookBtn" target="_blank" rel="noopener" hidden></a>
     <small id="bookNote" hidden></small>
-    <button type="button" id="bookPaid" hidden></button>
+    <div id="bookProof" hidden>
+      <input id="bookTx" type="text" autocomplete="off" maxlength="60">
+      <small id="bookTxErr" hidden></small>
+      <button type="button" id="bookPaid"></button>
+    </div>
     <button type="button" id="bookFull" class="main"></button>
     <button type="button" id="bookBack"></button>
   </div>
@@ -3277,7 +3283,8 @@ $('eraDlg').addEventListener('click', e => { if (e.target === $('eraDlg')) $('er
    Телефон/ПК Дайниса (?me=1) и модератор видят всё.
    Оплата: BOOK_PAY_URL — платёжная ссылка Stripe (Payment Link на 5 €), после оплаты Stripe возвращает на
    https://dinaburga1810.lv/?book=<BOOK_PAID_CODE> — книга открывается сама. Пока ссылки нет — Revolut (DONATE_URL)
-   и кнопка «Я поддержал(а)» (на честном слове).
+   и поле «номер платежа»: человек вводит номер транзакции из чека Revolut, книга открывается, номер уходит в статистику
+   (krepost_events, target 'book_tx:…') — Дайнис сверяет его со своими поступлениями. Автоматически номер не проверяется.
    Полные книги лежат зашифрованными (books/full_xx.bin), см. tools/books/make_books.py. Это защита от случайного
    скачивания, а не от программиста: ключ и код ниже, в коде. */
 const BOOK_FILES = { ru: 'Dinaburga1810_book_RU', lv: 'Dinaburga1810_gramata_LV', en: 'Dinaburga1810_book_EN', de: 'Dinaburga1810_Buch_DE', lt: 'Dinaburga1810_knyga_LT', pl: 'Dinaburga1810_ksiazka_PL', et: 'Dinaburga1810_raamat_ET', fr: 'Dinaburga1810_livre_FR', it: 'Dinaburga1810_libro_IT', es: 'Dinaburga1810_libro_ES', zh: 'Dinaburga1810_book_ZH', ar: 'Dinaburga1810_kitab_AR', cs: 'Dinaburga1810_kniha_CS' };
@@ -3322,8 +3329,11 @@ function renderBookDlg() {
   $('bookPay').hidden = open || en || !pay;
   if (pay) { $('bookPay').href = pay; $('bookPay').textContent = T('💛 Поддержать на 5 € и открыть книгу'); }
   $('bookNote').hidden = open || !pay;
-  $('bookNote').textContent = en ? T('Вся книга на английском — на Amazon.') : BOOK_PAY_URL ? T('После оплаты вы вернётесь сюда — книга откроется сама.') : T('После оплаты нажмите кнопку ниже.');
-  $('bookPaid').hidden = true;
+  $('bookNote').textContent = en ? T('Вся книга на английском — на Amazon.') : BOOK_PAY_URL ? T('После оплаты вы вернётесь сюда — книга откроется сама.') : T('После оплаты введите номер платежа (транзакции) из чека Revolut.');
+  $('bookProof').hidden = open || en || !!BOOK_PAY_URL || !pay;
+  $('bookTx').placeholder = T('Номер платежа из Revolut');
+  $('bookTxErr').hidden = true;
+  $('bookTxErr').textContent = T('Введите номер платежа — минимум 6 знаков.');
   $('bookPaid').textContent = T('✅ Я поддержал(а) — открыть книгу');
   $('bookFull').textContent = T('⬇ Скачать всю книгу (PDF)');
   $('bookFull').hidden = !open;
@@ -3356,8 +3366,12 @@ window.openBook = openBook;
 $('bookRow').onclick = () => openBook();
 $('bookPrev').addEventListener('click', () => track('feature', 'book_preview_' + bookLang()));
 $('bookAmazon').addEventListener('click', () => track('feature', 'book_amazon'));
-$('bookPay').addEventListener('click', () => { track('feature', 'book_pay_' + bookLang()); if (!BOOK_PAY_URL) $('bookPaid').hidden = false; });
-$('bookPaid').onclick = () => { try { localStorage.setItem(BOOK_PAID_KEY, '1'); } catch {} track('feature', 'book_paid_self'); const pick = bookPick; renderBookRow(); bookPick = pick; renderBookDlg(); };
+$('bookPay').addEventListener('click', () => track('feature', 'book_pay_' + bookLang()));
+$('bookPaid').onclick = () => {
+  const tx = $('bookTx').value.trim().replace(/\s+/g, ' ');
+  if (tx.replace(/[^0-9A-Za-z]/g, '').length < 6) { $('bookTxErr').hidden = false; $('bookTx').focus(); return; }
+  try { localStorage.setItem(BOOK_PAID_KEY, '1'); localStorage.setItem('krepost.bookTx', tx); } catch {}
+  track('feature', 'book_tx:' + bookLang() + ':' + tx); try { flushTrack(); } catch {} const pick = bookPick; renderBookRow(); bookPick = pick; renderBookDlg(); };
 $('bookFull').onclick = e => { const btn = e.currentTarget; if (!bookOpen()) return; track('feature', 'book_' + bookLang()); bookDownload(btn); };
 $('bookBack').onclick = () => navBack();
 $('bookDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
