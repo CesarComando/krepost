@@ -12,7 +12,10 @@
     const q = new URLSearchParams(location.search);
     if (location.hash || [...q.keys()].some(k => k !== 'src' && !k.startsWith('utm_'))) return;
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
-    if (sessionStorage.getItem('krepost.inApp') === '1') return;
+    // 14.12.2026, Дайнис: «История» (?view=story) — главная страница сайта. Приложение остаётся только
+    // при обновлении страницы / «назад» в той же вкладке; новый заход на dinaburga1810.lv (адрес, ссылка, QR) — всегда выставка.
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (sessionStorage.getItem('krepost.inApp') === '1' && (nav.type === 'reload' || nav.type === 'back_forward')) return;
     q.set('view', 'story');
     history.replaceState(null, '', location.pathname + '?' + q);
   } catch { /* */ }
@@ -6660,19 +6663,19 @@ if (document.documentElement.dir === 'rtl') {
 
         <div class="facts-strip">
           <div class="fact-cell">
-            <span class="fact-cell__num" data-sc-count="0 386">386</span>
+            <span class="fact-cell__num">386</span>
             <span class="fact-cell__lbl">архивных фото в галерее</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-cell__num" data-sc-count="0 336">336</span>
+            <span class="fact-cell__num">336</span>
             <span class="fact-cell__lbl">точек «тогда и сейчас»</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-cell__num" data-sc-count="0 13">13</span>
-            <span class="fact-cell__lbl">остановок гида и языков</span>
+            <span class="fact-cell__num">13</span>
+            <span class="fact-cell__lbl">остановок аудиогида</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-cell__num" data-sc-count="0 12">12</span>
+            <span class="fact-cell__num">12</span>
             <span class="fact-cell__lbl">видео-глав хроники 1810-1812</span>
           </div>
         </div>
