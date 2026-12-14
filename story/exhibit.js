@@ -368,7 +368,84 @@ function closeExhibit() {
   entry.focus({ preventScroll: true });
 }
 
+/* 14.12.2026, Дайнис: «История» — главная, всё приложение внутри неё. Плитки разделов берут значок и подпись
+   (уже на языке приложения) с кнопок приложения. Окна (гид, инфо, книга, настройки) открываются поверх «Истории»;
+   экраны (карта, камера, галерея…) — поверх, а «Назад» возвращает в «Историю». */
+const toolsTitle = { ru: 'Разделы приложения', lv: 'Lietotnes sadaļas', en: 'App sections', lt: 'Programėlės skiltys', pl: 'Działy aplikacji', de: 'Bereiche der App', cs: 'Části aplikace', et: 'Rakenduse osad', fr: 'Rubriques de l’appli', it: 'Sezioni dell’app', es: 'Secciones de la app', zh: '应用栏目', ar: 'أقسام التطبيق' };
+const APP_TOOLS = [
+  // [ключ, кнопка приложения, окно поверх выставки?]
+  ['map', '#botNav .tab[data-view="map"]', false],
+  ['shoot', '#shootTab', false],
+  ['places', '#places .ptile.all', false],
+  ['gal', '#galRow', false],
+  ['tn', '#tnRow', false],
+  ['guide', '#guideRow', true],
+  ['info', '#guidesRow', true],
+  ['book', '#bookRow', true],
+  ['quests', '#botNav .tab[data-view="quests"]', false],
+  ['lib', '#botNav .tab[data-view="lib"]', false],
+  ['settings', '#setOpen', true]
+];
+const TILE_ICONS = {
+  places: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+const sectionsShort = { ru: 'Разделы', lv: 'Sadaļas', en: 'Sections', lt: 'Skiltys', pl: 'Działy', de: 'Bereiche', cs: 'Části', et: 'Osad', fr: 'Rubriques', it: 'Sezioni', es: 'Secciones', zh: '栏目', ar: 'الأقسام' };
+function buildAppTiles(root) {
+  // Кнопка в шапке выставки: вместо ухода на старую главную — к разделам приложения (главная теперь «История»)
+  const top = root.querySelector('.exhibit-back');
+  const tools = root.querySelector('#app-tools');
+  if (top && tools) {
+    top.textContent = '☰ ' + (sectionsShort[lang] || sectionsShort.en);
+    top.lang = lang;
+    top.setAttribute('href', '#app-tools');
+    delete top.dataset.exhibitExit;
+    top.addEventListener('click', e => {
+      e.preventDefault();
+      const bar = root.querySelector('.ledger-bar');
+      const y = window.scrollY + tools.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+  }
+  const box = root.querySelector('.app-tools__grid');
+  if (!box) return;
+  const h = root.querySelector('#appToolsH');
+  if (h) { h.textContent = toolsTitle[lang] || toolsTitle.en; h.lang = lang; }
+  for (const [key, sel, dialog] of APP_TOOLS) {
+    const src = document.querySelector(sel);
+    if (!src) continue;
+    const lab = ['.gT', ':scope > span', ':scope > b'].map(q => src.querySelector(q)).find(e => e && e.textContent.trim());
+    const label = lab ? lab.textContent.trim() : (src.getAttribute('aria-label') || '');
+    if (!label) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'app-tile';
+    btn.dataset.appTool = key;
+    btn.lang = lang;
+    const svg = TILE_ICONS[key] ? null : src.querySelector('svg');
+    if (svg) btn.append(svg.cloneNode(true));
+    else if (TILE_ICONS[key]) btn.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" aria-hidden="true">${TILE_ICONS[key]}</svg>`);
+    const t = document.createElement('span'); t.textContent = label; btn.append(t);
+    const sub = src.querySelector('.gN, small');
+    if (sub && sub.textContent.trim()) { const m = document.createElement('small'); m.textContent = sub.textContent.trim(); btn.append(m); }
+    btn.addEventListener('click', () => openFromExhibit(sel, dialog));
+    box.append(btn);
+  }
+}
+function openFromExhibit(sel, dialog) {
+  const src = document.querySelector(sel);
+  if (!src) return;
+  if (dialog) { src.click(); return; }
+  try { sessionStorage.setItem('krepost.inApp', '1'); } catch { /* */ }
+  history.pushState({ exhibitReturn: true }, '', appUrl());
+  closeExhibit();
+  window.__exhibitReturn = true;
+  requestAnimationFrame(() => src.click());
+}
+
 function exitTo(destination) {
+  if (destination === 'map') { openFromExhibit('#botNav .tab[data-view="map"]', false); return; }
   try { sessionStorage.setItem('krepost.inApp', '1'); } catch { /* */ }
   if (destination === 'home' && history.state?.exhibitFromHome) {
     history.back();
@@ -416,6 +493,7 @@ async function syncExhibit() {
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
   labelExhibit(root);
+  buildAppTiles(root);
   // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
     const L = download.dataset.bookEdition;

@@ -2609,6 +2609,11 @@ addEventListener('popstate', e => {
   const target = (e.state && e.state.d) || 0;
   if (target >= navDepth && navDepth > 0) { navDepth--; stepBack(); return; } // старая запись истории: всё равно шаг назад
   while (navDepth > target) { navDepth--; stepBack(); }
+  // 14.12.2026: раздел открыт из «Истории» (story/exhibit.js openFromExhibit) — «Назад» до главной возвращает в «Историю»
+  if (window.__exhibitReturn && navDepth === 0 && view === 'home' && $('cam').hidden && $('result').hidden) {
+    window.__exhibitReturn = false;
+    history.back();
+  }
 });
 
 /* ===== Моя библиотека: снимки, сделанные в приложении, хранятся в телефоне (IndexedDB) ===== */
@@ -6489,6 +6494,12 @@ if (document.documentElement.dir === 'rtl') {
         </dl>
       </aside>
     </div>
+  </section>
+
+  <!-- 14.12.2026, Дайнис: всё приложение внутри «Истории» — плитки строит story/exhibit.js (buildAppTiles) из кнопок приложения -->
+  <section id="app-tools" class="app-tools" aria-labelledby="appToolsH">
+    <h2 id="appToolsH">Разделы приложения</h2>
+    <div class="app-tools__grid"></div>
   </section>
 
   <!-- ACT 2: Optical Darkroom Negatoscope (1921 ↔ 2026) -->
