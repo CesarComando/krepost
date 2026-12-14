@@ -541,6 +541,7 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #bookTeaser figcaption { font-size:11.5px; line-height:1.3; opacity:.8; margin-top:3px; }
   #bookQs { margin:0 0 10px; padding-left:18px; font-size:14.5px; line-height:1.45; }
   #bookQs li { margin-bottom:4px; }
+  #bookSrc { margin:0 0 12px; font-size:13px; line-height:1.45; opacity:.8; font-style:italic; }
   #bookNote { display:block; margin:0 0 10px; opacity:.75; font-size:13px; line-height:1.4; }
   #bookPaid { display:block; width:100%; min-height:44px; margin:0 0 10px; border-radius:12px; border:1px solid rgba(217,164,65,.5); background:transparent; color:inherit; font:600 15px Inter,system-ui,sans-serif; }
   #bookPaid[hidden], #bookNote[hidden], #bookTeaser[hidden], #bookProof[hidden], #bookTxErr[hidden] { display:none; }
@@ -2040,6 +2041,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
       <ul id="bookQs"></ul>
     </div>
     <p id="bookIntro"></p>
+    <p id="bookSrc"></p>
     <a id="bookPrev" class="bookBtn" target="_blank" rel="noopener"></a>
     <a id="bookAmazon" class="bookBtn" target="_blank" rel="noopener" hidden></a>
     <small id="bookNote" hidden></small>
@@ -3359,6 +3361,7 @@ function renderBookDlg() {
     const li = document.createElement('li'); li.textContent = T(q); return li;
   }));
   $('bookIntro').textContent = open ? T('Спасибо за поддержку! Вся книга открыта.') : T('Полная история Даугавпилсской крепости: от иезуитов XVIII века до наших дней. Около 230 страниц, архивные планы и снимки. У фактов — источники, у легенд — пометки.') + ' ' + T('Ответы — в книге. Первые 7 страниц бесплатно.');
+  $('bookSrc').textContent = T("Автор — житель крепости: живёт в ней 31 год, знал многих её жителей 1920–30-х годов рождения и застал многие здания, валы, редюиты и казематы до их разрушения, когда там ещё было безопасно.") + ' ' + T("Своими глазами видел капитальный ремонт труб и дорог в крепости до укладки брусчатки и те самые старые трубы, спускался под мост, видел, как в 2003 году закрывали школу. Бывал во всех зданиях, которые сегодня закрыты, — в госпитале, школе, Инженерном арсенале до реконструкции. Работал строителем в Ditton Būve и строил Центр Марка Ротко.") + ' ' + T("Автор работал с гидами крепости и по одобренным ими источникам. Консультировался с: Виталий Петкун (главный консультант), Галина Верёвочникова, mantojums.lv, Даугавпилсский краеведческий и художественный музей, музей «Pie komandanta».");
   $('bookPrev').href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
   $('bookPrev').textContent = T('📄 Читать первые 7 страниц');
   $('bookPrev').hidden = open;
