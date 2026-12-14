@@ -416,7 +416,7 @@ async function syncExhibit() {
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
   labelExhibit(root);
-  // Все языки — окно книги: промо, превью 7 страниц; вся книга — EN на Amazon, остальные за поддержку 5 € (12.12.2026)
+  // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
     const L = download.dataset.bookEdition;
     download.removeAttribute('download');
