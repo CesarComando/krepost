@@ -392,6 +392,48 @@ const TILE_ICONS = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
 const sectionsShort = { ru: 'Разделы', lv: 'Sadaļas', en: 'Sections', lt: 'Skiltys', pl: 'Działy', de: 'Bereiche', cs: 'Části', et: 'Osad', fr: 'Rubriques', it: 'Sezioni', es: 'Secciones', zh: '栏目', ar: 'الأقسام' };
+/* 17.12.2026, Дайнис: на «Истории» (главной) не было выбора языка. Кнопка 🌐 в шапке, рядом с «☰ Разделы».
+   Список языков — как в приложении (латышский первым, он же по умолчанию); выбор перезагружает страницу на новом языке. */
+const LANG_NAMES = { lv: 'Latviešu', en: 'English', ru: 'Русский', lt: 'Lietuvių', pl: 'Polski', de: 'Deutsch', cs: 'Čeština', et: 'Eesti', fr: 'Français', it: 'Italiano', es: 'Español', zh: '中文', ar: 'العربية' };
+function addLangPicker(root) {
+  const right = root.querySelector('.ledger-right');
+  if (!right || typeof window.setLang !== 'function') return;
+  const box = document.createElement('div');
+  box.className = 'ex-lang';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'exLang';
+  btn.className = 'btn-ghost';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Valoda / Язык / Language');
+  btn.textContent = '🌐 ' + String(lang).toUpperCase();
+  const list = document.createElement('div');
+  list.className = 'ex-lang__list';
+  list.setAttribute('role', 'listbox');
+  list.hidden = true;
+  for (const l of Object.keys(LANG_NAMES)) {
+    const o = document.createElement('button');
+    o.type = 'button';
+    o.setAttribute('role', 'option');
+    o.setAttribute('aria-selected', String(l === lang));
+    o.lang = l;
+    o.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (l === lang) o.className = 'on';
+    const name = document.createElement('span'); name.textContent = LANG_NAMES[l];
+    const code = document.createElement('small'); code.textContent = l.toUpperCase();
+    o.append(name, code);
+    o.addEventListener('click', () => { if (l !== lang) window.setLang(l); else close(); });
+    list.append(o);
+  }
+  const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', e => { e.stopPropagation(); list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden)); });
+  document.addEventListener('click', e => { if (!list.hidden && !box.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) close(); });
+  box.append(btn, list);
+  right.prepend(box);
+}
+
 function buildAppTiles(root) {
   // Кнопка в шапке выставки: вместо ухода на старую главную — к разделам приложения (главная теперь «История»)
   const top = root.querySelector('.exhibit-back');
@@ -494,6 +536,7 @@ async function syncExhibit() {
   root.append(template.content.cloneNode(true));
   labelExhibit(root);
   buildAppTiles(root);
+  addLangPicker(root);
   // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
     const L = download.dataset.bookEdition;
