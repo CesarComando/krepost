@@ -626,6 +626,7 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   .safety { margin:14px 0 0; padding:10px 12px; border-radius:8px; background:rgba(244,198,75,.12); border:1px solid rgba(244,198,75,.45); color:#f1e6cc; font-size:14px; line-height:1.45; text-align:left; }
   /* ===== О приложении ===== */
   .free { text-align:center; margin:-4px 0 12px; font-size:13px; color:var(--muted); }
+  .visitCount { font-weight:600; color:var(--accent); }
   #aboutLink { background:none; border:0; padding:0; color:var(--accent); text-decoration:underline; font:inherit; min-height:0; }
   #about { margin:16px 0 8px; padding:12px 14px; border:1px solid var(--brass2); border-radius:8px; color:var(--muted); font-size:14px; line-height:1.5; }
   #about summary { cursor:pointer; color:var(--text); font:700 15px var(--cond); text-transform:uppercase; letter-spacing:.03em; }
@@ -1900,6 +1901,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <p><b>🏰 Берегите крепость.</b> Это наследие не только наше, но и всего человечества. Не оставляйте после себя мусор, не царапайте и не разбирайте стены. Если видите брошенный мусор, старые покрышки, грязь или что-то, что портит крепость и что хочется изменить, — смело сообщите: нажмите 📜 у ближайшего снимка и выберите «🗑 Мусор, нужно убрать». А ещё попросите коменданта крепости, чтобы найденное убрали.</p>
     <p>Исторические справки собраны по открытым источникам и могут содержать неточности. Поправки и воспоминания очень ценны — пишите через 📜.</p>
     <p>Ваши снимки из «Библиотеки» хранятся только на вашем телефоне. Рассказы, отправленные через 📜, после проверки видят все; контакт видит только модератор. Чтобы понимать, что людям интересно, приложение отправляет анонимную статистику: язык, какие разделы и фото открывались и какие места сняты — без имени и номера телефона; вместо них — случайный номер, по которому видно только, сколько людей заходило и как долго. Если вы присылаете более точное место снимка, отправляется только место метки на карте. Имена, сами снимки и координаты телефона не отправляются. Карта, статистика и сам сайт загружаются с серверов OpenStreetMap, Supabase и GitHub; как любые сайты, они видят сетевой адрес вашего устройства.</p>
+    <p id="visitCount" class="visitCount" hidden></p>
   </details>
   </div>
 </dialog>
@@ -5211,6 +5213,25 @@ async function updateShotStats() {
     el.textContent = `📷 Снимков всего: ${s.shots} · за 30 дней: ${s.shots30}`;
   } catch { /* без сети */ }
 }
+/* 16.12.2026, «да» Дайниса: всем видно, сколько раз открыли приложение и сколько было посетителей.
+   Числа отдаёт функция базы krepost_public_counts (только два числа, без открытий автора и модератора).
+   Загружаем, когда открывают «О приложении»; без сети строка просто не появляется. */
+let visitCountLoaded = false;
+async function loadVisitCount() {
+  if (visitCountLoaded) return;
+  visitCountLoaded = true;
+  try {
+    const r = await fetch(`${FACTS_URL}/rpc/krepost_public_counts`, { method: 'POST',
+      headers: { apikey: FACTS_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!r.ok) throw new Error(r.status);
+    const c = await r.json();
+    if (!Number.isFinite(+c.opens) || !Number.isFinite(+c.visitors)) throw new Error('bad');
+    const el = $('visitCount');
+    el.textContent = '👁 ' + Tf('Открытий приложения: {o} · посетителей: {v}', { o: +c.opens, v: +c.visitors });
+    el.hidden = false;
+  } catch { visitCountLoaded = false; } // без сети — попробуем при следующем открытии
+}
+$('about').addEventListener('toggle', () => { if ($('about').open) loadVisitCount(); });
 $('aboutLink').onclick = () => { navPush(); $('setDlg').showModal(); $('about').open = true; setTimeout(() => $('about').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); };
 $('factsDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
 $('factsForm').onsubmit = async e => {
