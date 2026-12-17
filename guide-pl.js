@@ -160,7 +160,7 @@ Teraz proszę zejść wzdłuż wału na południe, w stronę rzeki. Po około cz
 
 9 kwietnia 1920 roku do Dyneburga przyjechali poeta Rainis i poetka Aspazja. Przez czternaście lat żyli na emigracji w Szwajcarii, a teraz wracali do wolnej Łotwy. Miasto przywitało ich uroczyście. W dzień spacerowali po twierdzy, a wieczorem wyjechali do Rygi, gdzie czekały na nich tysiące ludzi.
 
-Fotograf Vilis Ridzenieks sfotografował Rainisa odpoczywającego pod starym drzewem przy wale. Przez ponad sto lat nikt nie wiedział dokładnie, gdzie to było. Potem, w listopadzie 2026 roku, mieszkaniec twierdzy Dainis Miglāns porównał stare zdjęcie z krajobrazem – w oddali widać ten sam stalowy most na Dźwinie – i odnalazł to miejsce. Z drzewa został tylko ścięty pień. Ale wzdłuż wału wciąż wije się ścieżka. Może ludzie chodzili nią także sto lat temu.
+Fotograf Vilis Ridzenieks sfotografował Rainisa odpoczywającego pod starym drzewem przy wale. Przez ponad sto lat nikt nie wiedział dokładnie, gdzie to było. Potem, w listopadzie 2026 roku, mieszkaniec twierdzy, autor tego projektu, porównał stare zdjęcie z krajobrazem – w oddali widać ten sam stalowy most na Dźwinie – i odnalazł to miejsce. Z drzewa został tylko ścięty pień. Ale wzdłuż wału wciąż wije się ścieżka. Może ludzie chodzili nią także sto lat temu.
 
 Z tą okolicą wiąże się też dzieciństwo Rainisa: niedaleko Dyneburga, w Berķenele, stoi dom, w którym mieszkała jego rodzina – dziś to miejsce pamięci. Dla niego ten spacer był więc prawie powrotem do domu.
 

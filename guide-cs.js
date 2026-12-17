@@ -147,7 +147,7 @@ Teď sejděte podél valu na jih, k řece. Asi po čtyřech stech metrech hledej
 
 Devátého dubna 1920 přijeli do Daugavpilsu básník Rainis a básnířka Aspazija. Čtrnáct let žili v exilu ve Švýcarsku a nyní se vraceli do svobodného Lotyšska. Město je slavnostně přivítalo. Přes den se procházeli po pevnosti a večer odjeli do Rigy, kde na ně čekaly tisíce lidí.
 
-Fotograf Vilis Ridzenieks vyfotografoval Rainise, jak odpočívá pod starým stromem u valu. Přes sto let nikdo přesně nevěděl, kde to bylo. Pak v listopadu 2026 obyvatel pevnosti Dainis Miglāns porovnal starou fotografii s krajinou – v dálce je tentýž ocelový most přes Daugavu – a místo našel. Ze stromu zbyl jen uříznutý pařez. Ale podél valu se dodnes vine pěšina. Možná po ní lidé chodili i před sto lety.
+Fotograf Vilis Ridzenieks vyfotografoval Rainise, jak odpočívá pod starým stromem u valu. Přes sto let nikdo přesně nevěděl, kde to bylo. Pak v listopadu 2026 obyvatel pevnosti, autor tohoto projektu, porovnal starou fotografii s krajinou – v dálce je tentýž ocelový most přes Daugavu – a místo našel. Ze stromu zbyl jen uříznutý pařez. Ale podél valu se dodnes vine pěšina. Možná po ní lidé chodili i před sto lety.
 
 S tímto krajem je spojeno i Rainisovo dětství: nedaleko Daugavpilsu, v Berķenele, stojí dům, kde žila jeho rodina – dnes je to pamětní místo. Pro něj tedy byla tato procházka skoro návratem domů.
 

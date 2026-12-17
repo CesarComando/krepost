@@ -160,7 +160,7 @@ Gehen Sie nun am Wall entlang nach Süden hinunter, zum Fluss. Suchen Sie nach e
 
 Am 9. April 1920 kamen der Dichter Rainis und die Dichterin Aspazija nach Daugavpils. Sie hatten vierzehn Jahre im Exil in der Schweiz gelebt und kehrten nun in ein freies Lettland zurück. Die Stadt empfing sie feierlich. Tagsüber spazierten sie durch die Festung, und abends fuhren sie weiter nach Riga, wo Tausende Menschen auf sie warteten.
 
-Der Fotograf Vilis Ridzenieks fotografierte Rainis, wie er sich unter einem alten Baum am Wall ausruhte. Mehr als hundert Jahre lang wusste niemand genau, wo das war. Dann, im November 2026, verglich ein Bewohner der Festung, Dainis Miglāns, das alte Foto mit der Landschaft – in der Ferne ist dieselbe Stahlbrücke über die Daugava zu sehen – und fand die Stelle. Vom Baum ist nur ein abgesägter Stumpf geblieben. Aber noch immer schlängelt sich ein Pfad am Wall entlang. Vielleicht gingen hier auch vor hundert Jahren Menschen.
+Der Fotograf Vilis Ridzenieks fotografierte Rainis, wie er sich unter einem alten Baum am Wall ausruhte. Mehr als hundert Jahre lang wusste niemand genau, wo das war. Dann, im November 2026, verglich ein Bewohner der Festung, der Autor dieses Projekts, das alte Foto mit der Landschaft – in der Ferne ist dieselbe Stahlbrücke über die Daugava zu sehen – und fand die Stelle. Vom Baum ist nur ein abgesägter Stumpf geblieben. Aber noch immer schlängelt sich ein Pfad am Wall entlang. Vielleicht gingen hier auch vor hundert Jahren Menschen.
 
 Auch Rainis' Kindheit ist mit dieser Gegend verbunden: Nicht weit von Daugavpils, in Berķenele, steht das Haus, in dem seine Familie lebte – heute eine Gedenkstätte. Für ihn war dieser Spaziergang also fast eine Heimkehr.
 

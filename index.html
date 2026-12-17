@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* 05.12.2026, просьба Дайниса: QR в инфоцентре (cesarcomando.github.io/krepost/ → dinaburga1810.lv/) должен открывать новую «Историческую выставку».
+/* 05.12.2026, просьба автора проекта: QR в инфоцентре (cesarcomando.github.io/krepost/ → dinaburga1810.lv/) должен открывать новую «Историческую выставку».
    Голый адрес сайта в браузере → выставка (?view=story). Остальное как было: установленное приложение, ссылки ?spot= ?obj= ?lang= #move=,
    а после «← Главная» в этой же вкладке (и при обновлении страницы) — обычное приложение. */
 (() => {
@@ -12,7 +12,7 @@
     const q = new URLSearchParams(location.search);
     if (location.hash || [...q.keys()].some(k => k !== 'src' && !k.startsWith('utm_'))) return;
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
-    // 14.12.2026, Дайнис: «История» (?view=story) — главная страница сайта. Приложение остаётся только
+    // 14.12.2026, автор проекта: «История» (?view=story) — главная страница сайта. Приложение остаётся только
     // при обновлении страницы / «назад» в той же вкладке; новый заход на dinaburga1810.lv (адрес, ссылка, QR) — всегда выставка.
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
     if (sessionStorage.getItem('krepost.inApp') === '1' && (nav.type === 'reload' || nav.type === 'back_forward')) return;
@@ -944,7 +944,7 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #heroTop { position:absolute; z-index:5; top:calc(12px + env(safe-area-inset-top)); left:16px; right:16px; display:flex; justify-content:flex-end; align-items:center; gap:8px; }
   #heroTop #langBar { margin:0; }
   #langBar button { background:rgba(18,14,10,.65); backdrop-filter:blur(4px); }
-  /* Кнопка «Скачать на телефон» рядом с выбором языка (05.12.2026, просьба Дайниса) */
+  /* Кнопка «Скачать на телефон» рядом с выбором языка (05.12.2026, просьба автора проекта) */
   #installTop { min-height:0; height:38px; padding:0 12px 0 9px; border-radius:19px; display:inline-flex; align-items:center; gap:6px; background:rgba(243,198,80,.92); border:1px solid rgba(243,210,122,.6); color:#17130f; font:600 13px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; white-space:nowrap; }
   #installTop[hidden] { display:none; }
   #heroTop #langBtn, #heroTop #setOpen { white-space:nowrap; flex:none; }
@@ -2164,7 +2164,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   // ?lang=lv — переход со страницы места (ru/, lv/, en/): приложение открывается на том же языке (30.11.2026)
   try { var ql = new URLSearchParams(location.search).get('lang'); if (L.indexOf(ql) >= 0) localStorage.setItem('krepost.lang', JSON.stringify(ql)); } catch (e) {}
   try { l = JSON.parse(localStorage.getItem('krepost.lang')); } catch (e) { /* нет хранилища */ }
-  // Первое открытие — латышский (государственный язык, 05.12.2026, просьба Дайниса); другой язык человек выбирает кнопкой 🌐, выбор запоминается
+  // Первое открытие — латышский (государственный язык, 05.12.2026, просьба автора проекта); другой язык человек выбирает кнопкой 🌐, выбор запоминается
   if (L.indexOf(l) < 0) l = 'lv';
   var f = l === 'ru' ? [] : l === 'lv' ? ['i18n-lv.js'] : l === 'en' ? ['i18n-en.js'] : ['i18n-en.js', 'i18n-' + l + '.js', 'guide-' + l + '.js']; // guide-xx.js — тексты аудиогида для голоса телефона
   window.I18N_FILES = f;
@@ -2247,9 +2247,9 @@ const MOD_KEY = 'krepost.mod';
 let modSess = (() => { try { return JSON.parse(localStorage.getItem(MOD_KEY)); } catch { return null; } })();
 const ADMIN = !!(modSess && modSess.admin);
 // Анонимная статистика: что открывают и какие фото нажимают. Без имён и без номера телефона.
-// 23.11.2026 (по «да» Дайниса): телефону выдаётся СЛУЧАЙНЫЙ номер (krepost.visitor), чтобы считать людей, новые телефоны и время в приложении.
+// 23.11.2026 (по «да» автора проекта): телефону выдаётся СЛУЧАЙНЫЙ номер (krepost.visitor), чтобы считать людей, новые телефоны и время в приложении.
 // Номер ни с чем не связан: не имя, не номер телефона, стирается вместе с данными сайта.
-// «Это я»: ссылка ?me=1 помечает телефон/компьютер Дайниса (adm = true, в подсчёт посетителей не идёт); ?me=0 снимает метку.
+// «Это я»: ссылка ?me=1 помечает телефон/компьютер автора проекта (adm = true, в подсчёт посетителей не идёт); ?me=0 снимает метку.
 // Автотесты и локальная копия не пишут в статистику
 const NOTRACK = navigator.webdriver === true || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const ME = (() => { try { const q = new URLSearchParams(location.search).get('me'); if (q === '1') localStorage.setItem('krepost.me', '1'); if (q === '0') localStorage.removeItem('krepost.me'); return localStorage.getItem('krepost.me') === '1'; } catch { return false; } })();
@@ -2280,7 +2280,7 @@ function flushTrack() {
     body: JSON.stringify(rows) }).catch(() => {});
 }
 track('open', matchMedia('(display-mode: standalone)').matches ? 'app' : 'web');
-/* 10.12.2026, «да» Дайниса: откуда пришли (QR / Google / Facebook / напрямую), телефон или компьютер,
+/* 10.12.2026, «да» автора проекта: откуда пришли (QR / Google / Facebook / напрямую), телефон или компьютер,
    сколько секунд пробыли и на каком экране ушли. Без имён, IP и места: только слово-метка и число секунд. */
 (() => {
   const q = new URLSearchParams(location.search);
@@ -2324,7 +2324,7 @@ document.addEventListener('visibilitychange', () => {
   else { SEEN.away = false; SEEN.at = performance.now(); }
 });
 addEventListener('pagehide', trackLeave);
-// Подтверждение для Дайниса: ссылка ?me=1 / ?me=0 показывает на 5 секунд, что метка «это я» поставлена или снята
+// Подтверждение для автора проекта: ссылка ?me=1 / ?me=0 показывает на 5 секунд, что метка «это я» поставлена или снята
 if (/[?&]me=[01]\b/.test(location.search)) addEventListener('load', () => {
   const b = document.createElement('div');
   b.textContent = ME ? '✓ Это я: этот телефон/компьютер не считается посетителем' : 'Метка «это я» снята';
@@ -2349,7 +2349,7 @@ const DEMO = (() => { try { const q = new URLSearchParams(location.search).get('
 // Снимки «Солдаты и люди» показываем только для утверждённых городских ракурсов
 const NOT_PUBLIC_GROUPS = ['Солдаты и люди'];
 const PUBLIC_OK = new Set(["s101", "s583", "s024", "s087", "s091", "s106", "s108", "s121", "s133", "s136", "s141", "s144", "s146", "s156", "s160", "s162", "s163", "s166", "s169", "s176", "s187", "s196", "s198", "s211", "s448", "s462", "s463", "s478", "s490", "s481", "s494", "s499", "s505", "s480", "s236", "s479", "s077", "s074", "s094", "s122", "s137", "s142", "s149", "s174", "s186", "s188", "s191", "s193", "s194", "s216", "s240", "s452", "s482", "s483", "s484", "s487", "s488", "s489", "s500", "s501", "s503", "s504", "s509", "s510", "s119", "s063", "s126", "s445", "s459", "s449", "s502", "s104"]);
-/* Период «Военное авиационное училище (ДВВАИУ), 1948–1993» (23.11.2026, по просьбе Дайниса). Снимки с пометкой era
+/* Период «Военное авиационное училище (ДВВАИУ), 1948–1993» (23.11.2026, по просьбе автора проекта). Снимки с пометкой era
    не входят в общую ленту, карту, игру и счёт — их видно только внутри периода и только после дисклеймера (eraDlg). */
 const ERA = 'Военное авиационное училище (ДВВАИУ), 1948–1993';
 /* Номера охраняемых памятников (mantojums.lv): вся крепость — № 7428, у отдельных зданий свои номера */
@@ -2830,7 +2830,7 @@ function setView(v) {
   renderList();
   placeLang();
 }
-/* 17.12.2026, Дайнис: выбор языка во всех вкладках меню. Одна и та же кнопка 🌐 переезжает в шапку открытого экрана:
+/* 17.12.2026, автор проекта: выбор языка во всех вкладках меню. Одна и та же кнопка 🌐 переезжает в шапку открытого экрана:
    главная — рядом с ⚙, карта / квесты / паспорт / разделы — справа в шапке, камера — справа вверху. */
 function placeLang() {
   const box = $('langBox');
@@ -3107,17 +3107,17 @@ function renderGuideRow() {
   $('guideRow').querySelector('.gT').textContent = T('Аудиогид');
   $('guideRow').querySelector('.gN').textContent = Tf('Маршрут по кругу · {n} точек', { n: GD.stops.length });
 }
-/* Информационный центр крепости (24.11.2026, по просьбе Дайниса: живые экскурсоводы пока отложены).
+/* Информационный центр крепости (24.11.2026, по просьбе автора проекта: живые экскурсоводы пока отложены).
    Данные: путеводитель «Daugavpils 2025» (visitdaugavpils.lv) — Daugavpils cietokšņa Apmeklētāju centrs, Nikolaja iela 5,
-   GPS 55.883883, 26.495869, +371 65424043, +371 28686331, cietoksnis@daugavpils.lv. Часы: пн–вс 10:00–18:00 (latgale.travel, daugavpils.lv, проверено Дайнисом 24.11.2026).
-   28.11.2026 (просьба Дайниса): окно стало блоком «Информация и как добраться» — транспорт, часы и билеты, кафе, официальные сайты.
+   GPS 55.883883, 26.495869, +371 65424043, +371 28686331, cietoksnis@daugavpils.lv. Часы: пн–вс 10:00–18:00 (latgale.travel, daugavpils.lv, проверено автором проекта 24.11.2026).
+   28.11.2026 (просьба автора проекта): окно стало блоком «Информация и как добраться» — транспорт, часы и билеты, кафе, официальные сайты.
    Источники (проверено 28.11.2026): автобусы/трамваи — en.wikipedia.org/wiki/Daugavpils_Satiksme (данные 2020–2023) и lvportals.lv 07.07.2026;
    Центр Ротко — rothkomuseum.com/en/for-rothko-center-visitors (часы) и …/prices-for-visiting (цены); кафе «Arsenāls», автостанция,
    городской турцентр — буклет visitdaugavpils.lv 2026 (Daugavpils_brosuraENG.pdf). Парковка, туалеты, доступность — ещё не проверены,
-   добавить в INFO_EXTRA, когда Дайнис подтвердит.
+   добавить в INFO_EXTRA, когда автор проекта подтвердит.
    Уточнено в тот же день: транспорт и бесплатная парковка у музея — rothkomuseum.com/en/for-rothko-center-visitors/how-to-reach/;
    туалеты и доступность — …/availability; часы центра посетителей — visitdaugavpils.lv (изм. 10.09.2026); кафе 10–22 — visitdaugavpils.lv/en/turisma-objekts/kafejnica-arsenals/.
-   Магазин в крепости — не найден. Стоянка у Центра Ротко: 55°52'58.8"N 26°29'50.6"E (55.883000, 26.497389) — точка от Дайниса 30.11.2026. */
+   Магазин в крепости — не найден. Стоянка у Центра Ротко: 55°52'58.8"N 26°29'50.6"E (55.883000, 26.497389) — точка от автора проекта 30.11.2026. */
 const INFO_CENTER = { lat: 55.883883, lng: 26.495869 };
 const INFO_EXTRA = []; // [{ h: 'Парковка', p: '…', href: '…', a: '…' }] — после проверки на месте
 function renderGuidesRow() {
@@ -3197,7 +3197,7 @@ $('guidesRow').onclick = () => {
 };
 $('guidesClose').onclick = () => $('guidesDlg').close();
 $('guidesDlg').addEventListener('click', e => { if (e.target === $('guidesDlg')) $('guidesDlg').close(); });
-/* ===== Галерея старых фото (26.11.2026, просьба Дайниса): все снимки просто посмотреть, без камеры и без похода к месту.
+/* ===== Галерея старых фото (26.11.2026, просьба автора проекта): все снимки просто посмотреть, без камеры и без похода к месту.
    Разбивка по историческим периодам (по первому году в подписи), внутри — по годам; у снимка — что на нём, год и к какому месту относится.
    Берём те же снимки, что видят посетители, плюс «Из архива» (arch) и рисунки/открытки (illus).
    Снимки училища (era) сюда не входят — только кнопкой в конце, через дисклеймер, как на главной. */
@@ -3220,7 +3220,7 @@ function renderGalRow() {
 }
 $('galRow').onclick = () => { track('feature', 'gallery'); goView('gal'); };
 
-/* ===== «Тогда и сейчас» (05.12.2026, просьба Дайниса) — отдельная галерея, не игра и не обычная галерея.
+/* ===== «Тогда и сейчас» (05.12.2026, просьба автора проекта) — отдельная галерея, не игра и не обычная галерея.
    Сверху — пары: старый снимок и современный с той же точки (шторка), данные в tn.js. Современные снимки — Wikimedia Commons
    под свободными лицензиями (автор, лицензия и ссылка на файл обязательно видны под парой) и снимки автора проекта
    (own: true — без имени и ссылки, по его просьбе).
@@ -3372,12 +3372,12 @@ $('eraGo').onclick = () => { try { localStorage.setItem(ERA_KEY, '1'); } catch {
 $('eraBack').onclick = () => $('eraDlg').close();
 $('eraDlg').addEventListener('click', e => { if (e.target === $('eraDlg')) $('eraDlg').close(); });
 /* Книга о крепости (PDF) на языке приложения.
-   Решение Дайниса 14.12.2026 (заменяет 12.12): ВСЕ 13 языков — первые 7 страниц бесплатно (books/preview/).
+   Решение автора проекта 14.12.2026 (заменяет 12.12): ВСЕ 13 языков — первые 7 страниц бесплатно (books/preview/).
    Вся книга — только покупка английской Kindle-книги на Amazon (цена как на Amazon). Пожертвований/Revolut за книгу нет.
    После покупки человек вводит номер заказа Amazon — открывается полный PDF на ЛЮБОМ из 13 языков.
    Номер уходит в статистику (krepost_events, target 'book_amz:<язык>:<номер>'); автоматически не проверяется
    (KDP не показывает номера заказов покупателей). Старые отметки krepost.bookPaid тоже открывают книгу.
-   Телефон/ПК Дайниса (?me=1) и модератор видят всё.
+   Телефон/ПК автора проекта (?me=1) и модератор видят всё.
    Полные книги лежат зашифрованными (books/full_xx.bin), см. tools/books/make_books.py. Это защита от случайного
    скачивания, а не от программиста: ключ и код ниже, в коде. */
 const BOOK_FILES = { ru: 'Dinaburga1810_book_RU', lv: 'Dinaburga1810_gramata_LV', en: 'Dinaburga1810_book_EN', de: 'Dinaburga1810_Buch_DE', lt: 'Dinaburga1810_knyga_LT', pl: 'Dinaburga1810_ksiazka_PL', et: 'Dinaburga1810_raamat_ET', fr: 'Dinaburga1810_livre_FR', it: 'Dinaburga1810_libro_IT', es: 'Dinaburga1810_libro_ES', zh: 'Dinaburga1810_book_ZH', ar: 'Dinaburga1810_kitab_AR', cs: 'Dinaburga1810_kniha_CS' };
@@ -3808,17 +3808,17 @@ $('gPrev').onclick = () => { ttsStop(); guideGo(guideCur - 1, true); };
 $('gNext').onclick = () => { ttsStop(); guideGo(guideCur + 1, true); };
 $('guideStartBtn').onclick = () => { ttsStop(); for (const a of $('guidePager').querySelectorAll('audio')) a.pause(); guideChooseStart(); };
 // Экран блокировки: название трека и кнопки ⏯ ⏮ ⏭ — переход к соседней точке маршрута
-/* Тихая музыка под рассказом гида (23.11.2026, по просьбе Дайниса). Громкость выровнена (−20 LUFS),
+/* Тихая музыка под рассказом гида (23.11.2026, по просьбе автора проекта). Громкость выровнена (−20 LUFS),
    под голосом (≈ −16,5 LUFS) играет ещё на 16 дБ тише. Через Web Audio — на iPhone обычная громкость <audio> не меняется.
    Звучит только пока идёт рассказ; кнопка «🎵 Музыка» выключает. */
 const GUIDE_MUSIC = [
-  { id: 'lute', name: 'Lute Voice', src: 'audio/music/dainis-lute-voice.mp3', t: 'Lute Voice — Дайнис Миглан (CesarComando)' },
+  { id: 'lute', name: 'Lute Voice', src: 'audio/music/lute-voice.mp3', t: 'Lute Voice — музыка автора проекта' },
   { id: 'nocturne', name: 'Шопен, ноктюрн', src: 'audio/music/chopin-nocturne-op9-2.mp3', t: 'Ф. Шопен — Ноктюрн ми-бемоль мажор, op. 9 № 2. Исп. Frank Levy. Musopen, общественное достояние' },
   { id: 'ballade', name: 'Шопен, баллада', src: 'audio/music/chopin-ballade-1.mp3', t: 'Ф. Шопен — Баллада № 1, op. 23. Musopen, общественное достояние' },
 ];
-/* 23.11.2026: Вивальди убран по просьбе Дайниса. Слушатель сам выбирает фон кнопкой «🎵 Музыка» (по кругу: Lute Voice → ноктюрн → баллада → выкл).
+/* 23.11.2026: Вивальди убран по просьбе автора проекта. Слушатель сам выбирает фон кнопкой «🎵 Музыка» (по кругу: Lute Voice → ноктюрн → баллада → выкл).
    По умолчанию везде Lute Voice. Выбор хранится в krepost.music2; старое «выкл» (krepost.music = '0') сохраняется. */
-const MUS_KEY = 'krepost.music2', MUS_LEVEL = 0.144; // 26.11.2026: на 10% тише по просьбе Дайниса (было 0.16), голос без изменений
+const MUS_KEY = 'krepost.music2', MUS_LEVEL = 0.144; // 26.11.2026: на 10% тише по просьбе автора проекта (было 0.16), голос без изменений
 let musChoice = (() => { try {
   const v = localStorage.getItem(MUS_KEY);
   if (v === 'off' || GUIDE_MUSIC.some(m => m.id === v)) return v;
@@ -4900,7 +4900,7 @@ if (ADMIN) {
   $('modBox').hidden = false;
   modPull(false).then(ch => { if (ch && !sessionStorage.getItem('krepost.modSync')) { sessionStorage.setItem('krepost.modSync', '1'); location.reload(); } }).catch(() => {});
 }
-// 21.11.2026: роль модератора пока убрана (единственный админ — Дайнис). Ссылка с ?admin больше не открывает вход по паролю —
+// 21.11.2026: роль модератора пока убрана (единственный админ — автор проекта). Ссылка с ?admin больше не открывает вход по паролю —
 // просто открывается обычное приложение, а «?admin» убирается из адреса. Код входа оставлен выключенным, чтобы вернуть позже.
 const MOD_LOGIN_ON = false;
 if (new URLSearchParams(location.search).has('admin')) {
@@ -5127,7 +5127,7 @@ $('surveyForm').onsubmit = async e => {
       body: JSON.stringify({ spot_id: survey.spotId, mode: survey.mode, ...survey.r, comment: comment || null })
     });
     if (!r.ok) throw new Error(r.status);
-    // После оценки окно не закрываем само: предлагаем поделиться приложением (23.11.2026, просьба Дайниса)
+    // После оценки окно не закрываем само: предлагаем поделиться приложением (23.11.2026, просьба автора проекта)
     $('sMsg').textContent = T('✓ Спасибо! Ответ отправлен. Понравилось — поделитесь с друзьями.');
     $('sSkip').textContent = T('Закрыть'); $('sShare').classList.add('main'); $('sSend').style.display = 'none';
   } catch {
@@ -5146,7 +5146,7 @@ async function shareApp(msgEl) {
 }
 $('sShare').onclick = () => shareApp($('sMsg'));
 
-/* ===== Перенос прогресса на другое устройство (24.11.2026, выбор Дайниса: код переноса без логина) =====
+/* ===== Перенос прогресса на другое устройство (24.11.2026, выбор автора проекта: код переноса без логина) =====
    Прогресс (посещённые места, даты «печатей», задания квестов, место в аудиогиде) сжимается в ссылку
    …/krepost/#move=КОД. Часть после # не уходит на сервер и в статистику. На другом устройстве ссылка
    открывается, прогресс ДОБАВЛЯЕТСЯ к тому, что там уже есть (ничего не стирается). */
@@ -5249,7 +5249,7 @@ async function updateShotStats() {
     el.textContent = `📷 Снимков всего: ${s.shots} · за 30 дней: ${s.shots30}`;
   } catch { /* без сети */ }
 }
-/* 16.12.2026, «да» Дайниса: всем видно, сколько раз открыли приложение и сколько было посетителей.
+/* 16.12.2026, «да» автора проекта: всем видно, сколько раз открыли приложение и сколько было посетителей.
    Числа отдаёт функция базы krepost_public_counts (только два числа, без открытий автора и модератора).
    Загружаем, когда открывают «О приложении»; без сети строка просто не появляется. */
 let visitCountLoaded = false;
@@ -6228,7 +6228,7 @@ $('installBtn').onclick = async () => {
     return;
   }
   // Браузер сам не предлагает установку: обычно значит «уже установлено» или браузер так не умеет (iPhone).
-  // 06.12.2026: Дайнис нажал кнопку в уже установленном окне на ПК и увидел совет про меню, где пункта нет.
+  // 06.12.2026: автор проекта нажал кнопку в уже установленном окне на ПК и увидел совет про меню, где пункта нет.
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const lines = [];
   if (isStandalone()) lines.push(T('Приложение уже установлено на этом устройстве.'));
@@ -6558,7 +6558,7 @@ if (document.documentElement.dir === 'rtl') {
     </div>
   </section>
 
-  <!-- 14.12.2026, Дайнис: всё приложение внутри «Истории» — плитки строит story/exhibit.js (buildAppTiles) из кнопок приложения -->
+  <!-- 14.12.2026, автор проекта: всё приложение внутри «Истории» — плитки строит story/exhibit.js (buildAppTiles) из кнопок приложения -->
   <section id="app-tools" class="app-tools" aria-labelledby="appToolsH">
     <h2 id="appToolsH">Разделы приложения</h2>
     <div class="app-tools__grid"></div>
