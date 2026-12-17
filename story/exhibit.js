@@ -192,7 +192,7 @@ const labels = {
 const lang = window.LANG;
 const [entryTitle, entryDetail] = labels[lang] || labels.en;
 document.getElementById('exhibitEntryTitle').textContent = entryTitle;
-document.getElementById('exhibitEntryDetail').textContent = entryDetail + (lang === 'ru' ? '' : ' · RU');
+document.getElementById('exhibitEntryDetail').textContent = entryDetail;
 entry.hidden = false;
 
 // Archive prose keeps its Russian metadata. The controls follow the app language.
@@ -211,6 +211,47 @@ const interfaceLabels = {
   zh: ['20世纪30年代档案', '参观指南', '历史影像', '图书（PDF）', '叠加', '放大镜', '关于展览', '展览文本为俄语'],
   ar: ['أرشيف الثلاثينيات', 'دليل الزائر', 'السجل التاريخي', 'كتب (PDF)', 'تراكب', 'عدسة مكبّرة', 'عن المعرض', 'نص المعرض باللغة الروسية']
 };
+
+/* 17.12.2026, автор проекта: тексты «Истории» — на языке посетителя. Латышский и английский — полные (story/exhibit-i18n.js),
+   русский — как в шаблоне, остальные 10 языков — английский текст с пометкой в шапке. */
+const textLang = lang === 'ru' ? 'ru' : (lang === 'lv' ? 'lv' : 'en');
+function translateExhibit(root) {
+  const dict = (window.EXHIBIT_TEXT || {})[textLang];
+  if (!dict) return;
+  const norm = t => t.replace(/\s+/g, ' ').trim();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const key = norm(n.nodeValue);
+    if (!key || !dict[key]) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0], tail = n.nodeValue.match(/\s*$/)[0];
+    n.nodeValue = lead + dict[key] + tail;
+  }
+  for (const el of root.querySelectorAll('[alt], [aria-label], [title]')) {
+    for (const at of ['alt', 'aria-label', 'title']) {
+      const v = el.getAttribute(at);
+      if (v && dict[norm(v)]) el.setAttribute(at, dict[norm(v)]);
+    }
+  }
+  for (const el of root.querySelectorAll('[lang="ru"]')) {
+    if (el.matches('[data-book-edition] > span')) continue;
+    el.lang = textLang === 'ru' ? 'ru' : lang;
+  }
+  root.lang = textLang === 'ru' ? 'ru' : lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+}
+// Подписи с числами (их пересчитывает приложение)
+const statText = {
+  ru: { dt: g => `Архивная галерея и ${g} точек съёмки`, outro: g => `Отмечай найденные точки (из ${g}), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.`,
+    inside: ['Внутри:', (a, g, s) => `${a} фото, ${g} точек, ${s} остановок гида, 12 видео-глав, книга PDF`] },
+  lv: { dt: g => `Arhīva galerija un ${g} uzņemšanas punkti`, outro: g => `Atzīmē atrastos punktus (no ${g}), krāj kvesta zīmogus, lejupielādē grāmatu par cietoksni PDF formātā un saglabā visu arhīvu tālrunī.`,
+    inside: ['Iekšā:', (a, g, s) => `${a} foto, ${g} punkti, ${s} gida pieturas, 12 video nodaļas, PDF grāmata`] },
+  en: { dt: g => `Archive gallery and ${g} photo spots`, outro: g => `Mark the spots you find (out of ${g}), collect quest stamps, download the PDF book about the fortress and save the whole archive to your phone.`,
+    inside: ['Inside:', (a, g, s) => `${a} photos, ${g} spots, ${s} guide stops, 12 video chapters, PDF book`] }
+};
+// Пометка для языков без своего перевода выставки
+const englishNote = { lt: 'Parodos tekstas anglų kalba', pl: 'Tekst wystawy po angielsku', de: 'Ausstellungstext auf Englisch', cs: 'Text výstavy je v angličtině',
+  et: 'Näituse tekst on inglise keeles', fr: 'Texte de l’exposition en anglais', it: 'Testo della mostra in inglese', es: 'Texto de la exposición en inglés',
+  zh: '展览文本为英语', ar: 'نص المعرض باللغة الإنجليزية' };
 
 function labelExhibit(root) {
   const [archive, guide, chronicle, books, overlay, magnifier, about, archiveNote] =
@@ -259,7 +300,7 @@ function labelExhibit(root) {
   modes.setAttribute('aria-label', overlay);
   setLanguage(modes);
 
-  if (lang !== 'ru') set('.hero-kicker', archiveNote);
+  if (englishNote[lang]) set('.hero-kicker', englishNote[lang]);
   if (typeof window.getExhibitStats === 'function') {
     const st = window.getExhibitStats();
     const cells = root.querySelectorAll('.hero-colophon__grid .colophon-cell');
@@ -267,16 +308,20 @@ function labelExhibit(root) {
       const dd = cells[0].querySelector('dd');
       const dt = cells[0].querySelector('dt');
       if (dd && dd.firstChild) dd.firstChild.textContent = st.gallery + ' ';
-      if (dt) dt.textContent = `Архивная галерея и ${st.game} точек съёмки`;
+      if (dt) dt.textContent = statText[textLang].dt(st.game);
     }
     const factNums = root.querySelectorAll('.facts-strip .fact-cell__num');
     if (factNums[0]) { factNums[0].textContent = String(st.gallery); }
     if (factNums[1]) { factNums[1].textContent = String(st.game); }
     if (factNums[2]) { factNums[2].textContent = String(st.stops); }
     const outro = root.querySelector('#exhibitOutroTxt');
-    if (outro) outro.textContent = `Отмечай найденные точки (из ${st.game}), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.`;
+    if (outro) outro.textContent = statText[textLang].outro(st.game);
     const inside = root.querySelector('#exhibitInsideSummary');
-    if (inside) inside.innerHTML = `<strong>Внутри:</strong> ${st.gallery} фото, ${st.game} точек, ${st.stops} остановок гида, 12 видео-глав, книга PDF`;
+    if (inside) {
+      const [head, body] = statText[textLang].inside;
+      const strong = document.createElement('strong'); strong.textContent = head;
+      inside.replaceChildren(strong, ' ' + body(st.gallery, st.game, st.stops));
+    }
   }
   for (const name of root.querySelectorAll('[data-book-edition] > span')) {
     name.lang = name.parentElement.dataset.bookEdition;
@@ -354,8 +399,38 @@ function scrollToChapter(animate = false) {
   window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
 }
 
+/* 17.12.2026, автор проекта: старой главной больше нет. Её блоки, которых нет в плитках (ближайшая точка «Начните отсюда»,
+   «Скачать на телефон», плитки мест крепости, лента 12 видеоглав), на время «Истории» переезжают в неё и возвращаются обратно,
+   когда открыт раздел приложения. Обработчики кнопок остаются те же — из index.html. */
+const PORTALS = [
+  ['near', '#nearCard'],
+  ['install', '#installBox'],
+  ['placesH', '#home > h2.secTitle'],
+  ['places', '#places'],
+  ['chronicle', '#v2CinemaSec']
+];
+const portalHomes = [];
+function portalIn(root) {
+  for (const [key, sel] of PORTALS) {
+    const el = document.querySelector(sel);
+    const slot = root.querySelector(`[data-portal-slot="${key}"]`);
+    if (!el || !slot) continue;
+    const mark = document.createComment('portal:' + key);
+    el.before(mark);
+    portalHomes.push([el, mark]);
+    slot.append(el);
+  }
+}
+function portalOut() {
+  for (const [el, mark] of portalHomes) mark.replaceWith(el);
+  portalHomes.length = 0;
+}
+// Кнопки переехавших блоков, которые открывают экран приложения (место, камера): сначала уйти из «Истории», потом нажать
+const PORTAL_TO_APP = '#places button, #places a, #nearCard button, #nearCard a';
+
 function closeExhibit() {
   if (!mounted) return;
+  portalOut();
   mounted.abort();
   mounted = undefined;
   document.body.classList.remove('exhibit-open');
@@ -382,6 +457,7 @@ const APP_TOOLS = [
   ['guide', '#guideRow', true],
   ['info', '#guidesRow', true],
   ['book', '#bookRow', true],
+  ['era', '#eraRow', false],
   ['quests', '#botNav .tab[data-view="quests"]', false],
   ['lib', '#botNav .tab[data-view="lib"]', false],
   ['settings', '#setOpen', true]
@@ -456,7 +532,7 @@ function buildAppTiles(root) {
   if (h) { h.textContent = toolsTitle[lang] || toolsTitle.en; h.lang = lang; }
   for (const [key, sel, dialog] of APP_TOOLS) {
     const src = document.querySelector(sel);
-    if (!src) continue;
+    if (!src || src.hidden) continue;
     const lab = ['.gT', ':scope > span', ':scope > b'].map(q => src.querySelector(q)).find(e => e && e.textContent.trim());
     const label = lab ? lab.textContent.trim() : (src.getAttribute('aria-label') || '');
     if (!label) continue;
@@ -476,7 +552,7 @@ function buildAppTiles(root) {
   }
 }
 function openFromExhibit(sel, dialog) {
-  const src = document.querySelector(sel);
+  const src = typeof sel === 'string' ? document.querySelector(sel) : sel;
   if (!src) return;
   if (dialog) { src.click(); return; }
   try { sessionStorage.setItem('krepost.inApp', '1'); } catch { /* */ }
@@ -485,6 +561,14 @@ function openFromExhibit(sel, dialog) {
   window.__exhibitReturn = true;
   requestAnimationFrame(() => src.click());
 }
+root.addEventListener('click', event => {
+  if (!mounted) return;
+  const el = event.target.closest(PORTAL_TO_APP);
+  if (!el || !root.contains(el)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  openFromExhibit(el, false);
+}, true);
 
 function exitTo(destination) {
   if (destination === 'map') { openFromExhibit('#botNav .tab[data-view="map"]', false); return; }
@@ -534,8 +618,10 @@ async function syncExhibit() {
 
   for (const link of links) link.media = 'all';
   root.append(template.content.cloneNode(true));
+  translateExhibit(root);
   labelExhibit(root);
   buildAppTiles(root);
+  portalIn(root);
   addLangPicker(root);
   // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
@@ -624,6 +710,14 @@ root.addEventListener('click', event => {
   scrollToChapter(true);
 });
 
+/* 17.12.2026, автор проекта: старой главной больше нет — приложение, вернувшись на «главную», открывает «Историю» (index.html queueStoryHome). */
+window.__storyHome = () => {
+  if (mounted || isExhibitUrl()) return;
+  const url = appUrl();
+  url.searchParams.set('view', 'story');
+  history.replaceState(null, '', url);
+  syncExhibit();
+};
 window.addEventListener('popstate', syncExhibit);
 syncExhibit();
 })();

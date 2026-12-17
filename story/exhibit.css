@@ -1797,3 +1797,11 @@ body.exhibit-open::after { display: none; }
 #fortressExhibit .ex-lang__list button:hover, #fortressExhibit .ex-lang__list button:focus-visible { background: rgba(243, 210, 122, 0.12); outline: none; }
 #fortressExhibit .ex-lang__list button.on { color: var(--sc-accent); font-weight: 700; }
 #fortressExhibit .ex-lang__list small { color: var(--sc-ink-soft); font-size: 0.75rem; letter-spacing: 0.06em; }
+
+/* 17.12.2026: блоки бывшей главной внутри «Истории» (story/exhibit.js PORTALS) */
+#fortressExhibit .app-tools__more:empty, #fortressExhibit .app-tools__places:empty { display: none; }
+#fortressExhibit .app-tools__more { margin-top: 1rem; }
+#fortressExhibit .app-tools__places h2.secTitle { font-family: var(--sc-font-display); font-weight: 500; font-size: clamp(1.3rem, 3.6vw, 1.8rem); color: var(--sc-ink); margin: 2rem 0 .9rem; }
+#fortressExhibit #installBox { padding: 0; }
+#fortressExhibit .exhibit-chronicle-link .v2-csec { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 2rem; text-align: start; }
+#fortressExhibit .exhibit-chronicle-link .v2-chead h2 { font-family: var(--sc-font-display); font-weight: 600; }

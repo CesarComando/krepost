@@ -9,13 +9,15 @@
 (() => {
   try {
     // 10.12.2026: метка источника (?src=qr, utm_*) не мешает открыть выставку — её читает и убирает статистика ниже
+    // 17.12.2026, автор проекта: старой главной больше нет. «История» открывается всегда: и в установленном приложении,
+    // и по ссылкам с ?lang= / ?me=, и после обновления страницы. Сразу в приложение ведут только ссылки на точку,
+    // место, карту, перенос прогресса (?spot= ?obj= ?view=map|chronicle ?install=1 #move=) и возврат в камеру после перезагрузки.
     const q = new URLSearchParams(location.search);
-    if (location.hash || [...q.keys()].some(k => k !== 'src' && !k.startsWith('utm_'))) return;
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
-    // 14.12.2026, автор проекта: «История» (?view=story) — главная страница сайта. Приложение остаётся только
-    // при обновлении страницы / «назад» в той же вкладке; новый заход на dinaburga1810.lv (адрес, ссылка, QR) — всегда выставка.
+    const keep = k => k === 'src' || k.startsWith('utm_') || k === 'lang' || k === 'me' || k === 'view';
+    if (/^#move=/.test(location.hash) || [...q.keys()].some(k => !keep(k))) return;
+    if (q.has('view') && q.get('view') !== 'story') return;
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-    if (sessionStorage.getItem('krepost.inApp') === '1' && (nav.type === 'reload' || nav.type === 'back_forward')) return;
+    if (nav.type === 'reload' && sessionStorage.getItem('krepost.resume')) return; // камера была открыта — вернуть в неё
     q.set('view', 'story');
     history.replaceState(null, '', location.pathname + '?' + q);
   } catch { /* */ }
@@ -2589,6 +2591,20 @@ function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   placeLang();
   if (id === 'list') requestAnimationFrame(() => { if (view === 'all' && listScroll) list.scrollTop = listScroll; });
+  if (id === 'list') queueStoryHome();
+}
+/* 17.12.2026, автор проекта: старой главной (hero + плитки) больше нет — её место заняла «История».
+   Как только приложение возвращается на «главную» (нижняя кнопка «Главная», «Назад» с камеры, места, раздела),
+   вместо старой главной открывается «История» (story/exhibit.js → window.__storyHome). */
+let storyHomeTimer = 0;
+function queueStoryHome() {
+  clearTimeout(storyHomeTimer);
+  storyHomeTimer = setTimeout(() => {
+    if (view !== 'home' || window.__exhibitReturn || document.body.classList.contains('exhibit-open')) return;
+    if (!$('list') || $('list').hidden || !$('cam').hidden || !$('result').hidden || !$('mosDlg').hidden) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (typeof window.__storyHome === 'function') window.__storyHome();
+  }, 60);
 }
 
 /* ===== Кнопка «Назад» телефона: шаг назад внутри приложения, а не выход =====
@@ -2631,6 +2647,7 @@ addEventListener('popstate', e => {
   // 14.12.2026: раздел открыт из «Истории» (story/exhibit.js openFromExhibit) — «Назад» до главной возвращает в «Историю»
   if (window.__exhibitReturn && navDepth === 0 && view === 'home' && $('cam').hidden && $('result').hidden) {
     window.__exhibitReturn = false;
+    clearTimeout(storyHomeTimer); // «История» уже лежит в истории браузера шагом назад — открыть её, а не вторую копию
     history.back();
   }
 });
@@ -2829,6 +2846,7 @@ function setView(v) {
   if (v === 'quests') openQuest = null;
   renderList();
   placeLang();
+  if (home) queueStoryHome();
 }
 /* 17.12.2026, автор проекта: выбор языка во всех вкладках меню. Одна и та же кнопка 🌐 переезжает в шапку открытого экрана:
    главная — рядом с ⚙, карта / квесты / паспорт / разделы — справа в шапке, камера — справа вверху. */
@@ -4059,7 +4077,7 @@ function renderObj() {
 const PHOTO_CACHE = 'krepost-photos', OFF_CACHE = 'krepost-offline';
 const SHELL = ['./', 'index.html', 'spots.js', 'quests.js', 'mosaics.js', 'history.js', 'guide.js', 'i18n.js', ...(window.I18N_FILES || []),
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/qrcode/qrcode.js', 'vendor/fonts/fonts.css', 'manifest.webmanifest',
-  'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js',
+  'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js', 'story/exhibit-i18n.js',
   'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/edition.css', 'story/assets/fonts/fonts.css',
   'story/assets/hero.webp', 'story/assets/guide_intro_plan.webp', 'story/assets/nikolaja-zima-1to1.webp', 'story/assets/nikolaja-2026-aligned.webp',
   'story/assets/chronicle-thumbs/01-surveyor-river.webp',
@@ -6328,6 +6346,7 @@ if (FROM_SPOT || FROM_PLACE) {
   }
 })();
 if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
+setTimeout(queueStoryHome, 600); // 17.12.2026: если после всех ссылок приложение осталось на «главной» — открыть «Историю»
 (() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
   let v = null;
   try { v = sessionStorage.getItem('krepost.langView'); sessionStorage.removeItem('krepost.langView'); } catch { /* */ }
@@ -6562,6 +6581,11 @@ if (document.documentElement.dir === 'rtl') {
   <section id="app-tools" class="app-tools" aria-labelledby="appToolsH">
     <h2 id="appToolsH">Разделы приложения</h2>
     <div class="app-tools__grid"></div>
+    <!-- 17.12.2026: сюда при открытии «Истории» переезжают блоки бывшей главной (story/exhibit.js PORTALS), при уходе — возвращаются -->
+    <div class="app-tools__more" data-portal-slot="near"></div>
+    <div class="app-tools__more" data-portal-slot="install"></div>
+    <div class="app-tools__places" data-portal-slot="placesH"></div>
+    <div class="app-tools__places" data-portal-slot="places"></div>
   </section>
 
   <!-- ACT 2: Optical Darkroom Negatoscope (1921 ↔ 2026) -->
@@ -6862,9 +6886,8 @@ if (document.documentElement.dir === 'rtl') {
     </div>
     </section>
 
-  <div class="exhibit-chronicle-link">
-    <a class="btn-ghost" href="./" data-exhibit-exit="chronicle">Смотреть все 12 видеоглав</a>
-  </div>
+  <!-- 17.12.2026: все 12 видеоглав — прямо здесь (лента с бывшей главной), видео открывается окном поверх «Истории» -->
+  <div class="exhibit-chronicle-link" data-portal-slot="chronicle"></div>
 
   <!-- ACT 6: Monumental Engraved Colophon Close -->
   <section id="close" data-sc-act="pin" data-sc-span="1.4" data-sc-drift="#15110d" data-era="2026">
@@ -6911,6 +6934,7 @@ if (document.documentElement.dir === 'rtl') {
 </main>
 </template>
 <div id="fortressExhibit" lang="ru" dir="ltr" hidden></div>
+<script defer src="story/exhibit-i18n.js"></script>
 <script defer src="story/exhibit.js"></script>
 </body>
 </html>
