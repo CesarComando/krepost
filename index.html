@@ -2342,7 +2342,8 @@ const KVO_OF_GROUP = { 'Михайловские ворота': 4722, 'Нико�
 const ERA_KEY = 'krepost.eraOk';
 const eraOk = () => { try { return localStorage.getItem(ERA_KEY) === '1'; } catch { return false; } };
 const eraCtx = () => { try { return eraOk() && ((view === 'obj' && objGroup === ERA) || (view === 'all' && activeGroup === ERA)); } catch { return false; } };
-const visibleSpots = () => allSpots().filter(s => !s.illus && !s.arch && (!s.era || eraCtx()) && (ADMIN || !NOT_PUBLIC_GROUPS.includes(groupOf(s)) || PUBLIC_OK.has(s.id)) && (ADMIN || (DEMO && s.demo) || (!s.hidden && !hiddenIds.includes(s.id))));
+// 17.12.2026 (аудит): снимки новее 1993 года (сейчас только s581, 2026) — не для камеры «тогда и сейчас»; в аудиогиде остаются
+const visibleSpots = () => allSpots().filter(s => !s.illus && !s.arch && !(yearOfSpot(s) > 1993 && yearOfSpot(s) < 9999) && (!s.era || eraCtx()) && (ADMIN || !NOT_PUBLIC_GROUPS.includes(groupOf(s)) || PUBLIC_OK.has(s.id)) && (ADMIN || (DEMO && s.demo) || (!s.hidden && !hiddenIds.includes(s.id))));
 const illusOf = g => byYear(allSpots().filter(s => s.illus && groupOf(s) === g));
 // Архив (arch): снимки, которые не переснять (с воздуха и т. п.), — только в «Истории крепости», мини-статьями по объектам
 const archGroups = () => { const m = new Map(); for (const s of allSpots()) if (s.arch && !s.hidden) { const g = groupOf(s); if (!m.has(g)) m.set(g, []); m.get(g).push(s); } return [...m].map(([g, l]) => [g, byYear(l)]); };
@@ -3193,7 +3194,8 @@ $('galRow').onclick = () => { track('feature', 'gallery'); goView('gal'); };
 const TN_SKIP_GROUPS = ['Солдаты и люди', 'Другое', 'Собор', 'Виды сверху'];
 function tnPairs() {
   const byId = new Map(allSpots().map(s => [s.id, s]));
-  return (window.TN_PAIRS || []).map(p => ({ ...p, old: byId.get(p.id) })).filter(p => p.old && p.old.src);
+  // 17.12.2026: снимки периода ДВВАИУ (era) — только за предупреждением, в «Тогда и сейчас» их нет (правило 23.11)
+  return (window.TN_PAIRS || []).map(p => ({ ...p, old: byId.get(p.id) })).filter(p => p.old && p.old.src && !p.old.era);
 }
 function tnOldOnly() {
   const paired = new Set((window.TN_PAIRS || []).map(p => p.id));
