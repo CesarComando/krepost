@@ -23,7 +23,9 @@ window.SPOTS_DATA = [
   "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid02WD4TEGLKS1w5Et1bx1iWbDu54Bks5qJngTjjrhf7x8HgS9HxxhLFVYkfnqMZ95K4l",
   "original": "489785473_733585682671309_5975442801454541864_n.jpg",
   "thumb": "photos/thumbs/spot02.jpg",
-  "group": "Михайловские ворота"
+  "group": "Михайловские ворота",
+  "lat": 55.883273,
+  "lng": 26.499206
  },
  {
   "id": "s03",
@@ -111,7 +113,7 @@ window.SPOTS_DATA = [
  {
   "id": "s14",
   "src": "photos/spot14.jpg",
-  "title": "Дорога Pagulankas ceļš",
+  "title": "Погулянская дорога (Pagulankas ceļš)",
   "year": "1907–1930",
   "hint": "Старая открытка",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -780,13 +782,14 @@ window.SPOTS_DATA = [
   "id": "s085",
   "src": "photos/spot085.jpg",
   "thumb": "photos/thumbs/spot085.jpg",
-  "title": "Daugavpils cietoksnis. Šāda panorāma būtu redzama no cietokšņa (bijušās…",
+  "title": "Панорама из крепости на Даугаву",
   "year": "1920-1930",
   "hint": "Реконструкция: так мог выглядеть вид из крепости (не фотография)",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
   "source": "https://www.facebook.com/OldDaugavpils/posts/pfbid02Dfkxg2jzdbtkcPRNqoJzfLp6gFwHg6m3sRjp1ZXz1waAteCzrhER5TnKCywUyJQul",
   "original": "489294774_732640979432446_9139480994228305828_n.jpg",
-  "group": "Виды сверху"
+  "group": "Виды сверху",
+  "arch": true
  },
  {
   "id": "s086",
@@ -946,13 +949,15 @@ window.SPOTS_DATA = [
   "id": "s100",
   "src": "photos/spot100.jpg",
   "thumb": "photos/thumbs/spot100.jpg",
-  "title": "Даугавпилсская крепость, Константиновские ворота. Советское время. Свод ворот…",
+  "title": "Разрушенный свод Константиновских ворот, советское время",
   "year": "1945-1950",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
   "source": "https://www.facebook.com/photo/?fbid=390642843632263",
   "original": "489885894_737778492252028_324641060072361176_n.jpg",
-  "group": "Константиновские ворота"
+  "group": "Константиновские ворота",
+  "lat": 55.888177,
+  "lng": 26.490655
  },
  {
   "id": "s101",
@@ -976,7 +981,9 @@ window.SPOTS_DATA = [
   "credit": "Источник и автор не установлены",
   "source": "",
   "original": "489901291_737773318919212_2610499294000031030_n.jpg",
-  "group": "Николаевские ворота"
+  "group": "Николаевские ворота",
+  "lat": 55.883424,
+  "lng": 26.495934
  },
  {
   "id": "s103",
@@ -1160,7 +1167,7 @@ window.SPOTS_DATA = [
   "id": "s123",
   "src": "photos/spot123.jpg",
   "thumb": "photos/thumbs/spot123.jpg",
-  "title": "Daugavpils Cietoksnis. Latvijas armijas karavīri uz vaļņa pie Nikolaja…",
+  "title": "Солдаты латвийской армии на валу у Николаевских ворот",
   "year": "1930-1940",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1256,7 +1263,7 @@ window.SPOTS_DATA = [
   "id": "s135",
   "src": "photos/spot135.jpg",
   "thumb": "photos/thumbs/spot135.jpg",
-  "title": "Даугавпилсская крепость. Константиновские ворота. Внешняя…",
+  "title": "Солдаты в строю у Константиновских ворот, внешняя сторона",
   "year": "1920-1940",
   "hint": "Форма латвийской армии 1920–30-х годов",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1366,7 +1373,7 @@ window.SPOTS_DATA = [
   "id": "s146",
   "src": "photos/spot146.jpg",
   "thumb": "photos/thumbs/spot146.jpg",
-  "title": "Daugavpils cietoksnis. 1920-1930. Солдат на мотоцикле Puch катает местную…",
+  "title": "Солдат катает местных жителей на мотоцикле Puch",
   "year": "1920-1930",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1468,7 +1475,7 @@ window.SPOTS_DATA = [
   "id": "s154",
   "src": "photos/spot154.jpg",
   "thumb": "photos/thumbs/spot154.jpg",
-  "title": "Inženieru Arsenāls",
+  "title": "Инженерный арсенал и строй солдат",
   "year": "1930-1940",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1825,7 +1832,7 @@ window.SPOTS_DATA = [
   "id": "s196",
   "src": "photos/spot196.jpg",
   "thumb": "photos/thumbs/spot196.jpg",
-  "title": "Daugavpils cietoksnis. 11 Dobeles kājnieku pulka karavīri pie Daugavpils…",
+  "title": "Солдаты 11-го Добельского пехотного полка на лестнице",
   "year": "1920-1930",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1949,7 +1956,7 @@ window.SPOTS_DATA = [
   "id": "s211",
   "src": "photos/spot211.jpg",
   "thumb": "photos/thumbs/spot211.jpg",
-  "title": "Cietokšņa dārzs – piemineklis-strūklaka, 1920.–1930. gadi. Fotogrāfijās…",
+  "title": "Солдаты у памятника-фонтана в Комендантском саду",
   "year": "1920-1930",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -1977,7 +1984,7 @@ window.SPOTS_DATA = [
   "id": "s213",
   "src": "photos/spot213.jpg",
   "thumb": "photos/thumbs/spot213.jpg",
-  "title": "Cietokšņa dārzs – piemineklis-strūklaka, 1920.–1930. gadi. Fotogrāfijās…",
+  "title": "Солдаты на памятнике-фонтане в Комендантском саду, зима",
   "year": "1920-1930",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -2137,7 +2144,7 @@ window.SPOTS_DATA = [
   "id": "s238",
   "src": "photos/spot238.jpg",
   "thumb": "photos/thumbs/spot238.jpg",
-  "title": "Cietokšņa parka lapene. Komandanta dārza lapene Daugavpils cietoksnī.…",
+  "title": "Солдаты в беседке Комендантского сада",
   "year": "1920-1930",
   "hint": "",
   "credit": "Источник: Facebook, Old Daugavpils. Автор не установлен",
@@ -2377,9 +2384,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244742",
   "original": "1970-1975__pastvu_1244742.jpg",
   "thumb": "photos/thumbs/spot260.jpg",
-  "group": "Михайловские ворота",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.883812,
-  "lng": 26.499024
+  "lng": 26.499024,
+  "oldGroup": "Михайловские ворота",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s261",
@@ -2391,9 +2401,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244330",
   "original": "1971__pastvu_1244330.jpg",
   "thumb": "photos/thumbs/spot261.jpg",
-  "group": "Михайловские ворота",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.883779,
-  "lng": 26.498772
+  "lng": 26.498772,
+  "oldGroup": "Михайловские ворота",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s263",
@@ -3646,9 +3659,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244401",
   "original": "1976-1980__pastvu_1244401.jpg",
   "thumb": "photos/thumbs/spot382.jpg",
-  "group": "Артиллерийский арсенал",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.884025,
-  "lng": 26.49914
+  "lng": 26.49914,
+  "oldGroup": "Артиллерийский арсенал",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s383",
@@ -3674,9 +3690,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244158",
   "original": "1976-1985__pastvu_1244158.jpg",
   "thumb": "photos/thumbs/spot384.jpg",
-  "group": "Улицы и здания",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.883479,
-  "lng": 26.498997
+  "lng": 26.498997,
+  "oldGroup": "Улицы и здания",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s393",
@@ -3702,10 +3721,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1242249",
   "original": "1980-1990__pastvu_1242249.jpg",
   "thumb": "photos/thumbs/spot398.jpg",
-  "group": "Комендантский дом",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.885487,
   "lng": 26.492822,
-  "arch": true
+  "oldGroup": "Комендантский дом",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s399",
@@ -3883,9 +3904,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1242252",
   "original": "1975-1985__pastvu_1242252.jpg",
   "thumb": "photos/thumbs/spot419.jpg",
-  "group": "Артиллерийский арсенал",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.883688,
-  "lng": 26.49906
+  "lng": 26.49906,
+  "oldGroup": "Артиллерийский арсенал",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s420",
@@ -3897,9 +3921,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244410",
   "original": "1975__pastvu_1244410.jpg",
   "thumb": "photos/thumbs/spot420.jpg",
-  "group": "Улицы и здания",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.883544,
-  "lng": 26.499784
+  "lng": 26.499784,
+  "oldGroup": "Улицы и здания",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s421",
@@ -3925,10 +3952,12 @@ window.SPOTS_DATA = [
   "source": "https://pastvu.com/p/1244148",
   "original": "1980-1985__pastvu_1244148.jpg",
   "thumb": "photos/thumbs/spot422.jpg",
-  "group": "Комендантский дом",
+  "group": "Военное авиационное училище (ДВВАИУ), 1948–1993",
   "lat": 55.885123,
   "lng": 26.494264,
-  "arch": true
+  "oldGroup": "Комендантский дом",
+  "sov": true,
+  "era": "dvvaiu"
  },
  {
   "id": "s423",
