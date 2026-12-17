@@ -160,7 +160,7 @@ Nüüd minge mööda valli lõuna poole, jõe suunas. Umbes neljasaja meetri pä
 
 9. aprillil 1920 saabusid Daugavpilsi luuletaja Rainis ja luuletaja Aspazija. Nad olid elanud neliteist aastat eksiilis Šveitsis ja naasid nüüd vabasse Lätti. Linn võttis neid pidulikult vastu. Päeval jalutasid nad kindluses ja õhtul sõitsid edasi Riiga, kus neid ootasid tuhanded inimesed.
 
-Fotograaf Vilis Ridzenieks pildistas Rainist puhkamas vana puu all valli ääres. Üle saja aasta ei teadnud keegi täpselt, kus see oli. Siis, 2026. aasta novembris, võrdles kindluse elanik Dainis Miglāns vana fotot maastikuga — kaugel paistab sama terassild üle Daugava — ja leidis selle koha. Puust on alles vaid saetud känd. Kuid valli ääres looklev rada on alles. Võib-olla käisid inimesed seal ka sada aastat tagasi.
+Fotograaf Vilis Ridzenieks pildistas Rainist puhkamas vana puu all valli ääres. Üle saja aasta ei teadnud keegi täpselt, kus see oli. Siis, 2026. aasta novembris, võrdles kindluse elanik, selle projekti autor, vana fotot maastikuga — kaugel paistab sama terassild üle Daugava — ja leidis selle koha. Puust on alles vaid saetud känd. Kuid valli ääres looklev rada on alles. Võib-olla käisid inimesed seal ka sada aastat tagasi.
 
 Ka Rainise lapsepõlv on selle piirkonnaga seotud: Daugavpilsi lähedal, Berķenele's, seisab maja, kus elas tema pere — täna on see mälestuspaik. Nii et tema jaoks oli see jalutuskäik peaaegu kojutulek.
 

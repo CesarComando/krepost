@@ -160,7 +160,7 @@ Ora scendete lungo il vallo verso sud, verso il fiume. Dopo circa quattrocento m
 
 Il 9 aprile 1920 il poeta Rainis e la poetessa Aspazija arrivarono a Daugavpils. Avevano vissuto per quattordici anni in esilio in Svizzera e ora tornavano in una Lettonia libera. La città li accolse solennemente. Di giorno passeggiarono per la fortezza e la sera partirono per Riga, dove li aspettavano migliaia di persone.
 
-Il fotografo Vilis Ridzenieks fotografò Rainis mentre riposava sotto un vecchio albero vicino al vallo. Per più di cent'anni nessuno sapeva esattamente dove fosse. Poi, nel novembre 2026, un abitante della fortezza, Dainis Miglāns, confrontò la vecchia fotografia con il paesaggio — in lontananza si vede lo stesso ponte d'acciaio sulla Daugava — e trovò il punto. Dell'albero è rimasto solo un ceppo tagliato. Ma lungo il vallo serpeggia ancora un sentiero. Forse la gente lo percorreva anche cent'anni fa.
+Il fotografo Vilis Ridzenieks fotografò Rainis mentre riposava sotto un vecchio albero vicino al vallo. Per più di cent'anni nessuno sapeva esattamente dove fosse. Poi, nel novembre 2026, un abitante della fortezza, l’autore di questo progetto, confrontò la vecchia fotografia con il paesaggio — in lontananza si vede lo stesso ponte d'acciaio sulla Daugava — e trovò il punto. Dell'albero è rimasto solo un ceppo tagliato. Ma lungo il vallo serpeggia ancora un sentiero. Forse la gente lo percorreva anche cent'anni fa.
 
 Anche l'infanzia di Rainis è legata a questa zona: non lontano da Daugavpils, a Berķenele, c'è la casa dove viveva la sua famiglia — oggi un luogo commemorativo. Per lui questa passeggiata fu quasi un ritorno a casa.
 

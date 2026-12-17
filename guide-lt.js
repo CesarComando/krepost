@@ -160,7 +160,7 @@ Dabar leiskitės palei pylimą į pietus, upės link. Maždaug po keturių šimt
 
 1920 metų balandžio 9 dieną į Daugpilį atvyko poetas Rainis ir poetė Aspazija. Keturiolika metų jie gyveno tremtyje Šveicarijoje, o dabar grįžo į laisvą Latviją. Miestas juos sutiko iškilmingai. Dieną jie vaikščiojo po tvirtovę, o vakare išvyko į Rygą, kur jų laukė tūkstančiai žmonių.
 
-Fotografas Vilis Ridzenieks nufotografavo Rainį, ilsintis po senu medžiu prie pylimo. Daugiau nei šimtą metų niekas tiksliai nežinojo, kur tai buvo. Paskui, 2026 metų lapkritį, tvirtovės gyventojas Dainis Miglāns palygino seną nuotrauką su kraštovaizdžiu – tolumoje matyti tas pats plieninis tiltas per Dauguvą – ir rado tą vietą. Iš medžio liko tik nupjautas kelmas. Bet palei pylimą vis dar vingiuoja takelis. Galbūt juo žmonės vaikščiojo ir prieš šimtą metų.
+Fotografas Vilis Ridzenieks nufotografavo Rainį, ilsintis po senu medžiu prie pylimo. Daugiau nei šimtą metų niekas tiksliai nežinojo, kur tai buvo. Paskui, 2026 metų lapkritį, tvirtovės gyventojas, šio projekto autorius, palygino seną nuotrauką su kraštovaizdžiu – tolumoje matyti tas pats plieninis tiltas per Dauguvą – ir rado tą vietą. Iš medžio liko tik nupjautas kelmas. Bet palei pylimą vis dar vingiuoja takelis. Galbūt juo žmonės vaikščiojo ir prieš šimtą metų.
 
 Su šiuo kraštu susijusi ir Rainio vaikystė: netoli Daugpilio, Berķenelėje, stovi namas, kuriame gyveno jo šeima, – šiandien tai memorialinė vieta. Taigi jam šis pasivaikščiojimas buvo beveik grįžimas namo.
 

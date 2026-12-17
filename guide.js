@@ -537,7 +537,7 @@ Now go down along the rampart to the south, towards the river. After about four 
 
 9 апреля 1920 года в Даугавпилс приехали поэт Янис Райнис и поэтесса Аспазия. Четырнадцать лет они прожили в эмиграции, в Швейцарии, и теперь возвращались в свободную Латвию. Город встречал их торжественно. Днём они гуляли по крепости, а вечером уехали в Ригу, где их ждали тысячи людей.
 
-Фотограф Вилис Ридзениекс снял Райниса отдыхающим под старым деревом у вала. Сто с лишним лет никто не знал, где именно это было. А в ноябре 2026 года житель крепости Дайнис Миглан сверил старый снимок с местностью — вдали тот же стальной мост через Даугаву — и нашёл это место. От дерева остался только спиленный пень. А вдоль вала и сейчас вьётся тропинка. Возможно, по ней ходили и сто лет назад.
+Фотограф Вилис Ридзениекс снял Райниса отдыхающим под старым деревом у вала. Сто с лишним лет никто не знал, где именно это было. А в ноябре 2026 года житель крепости — автор этого проекта — сверил старый снимок с местностью — вдали тот же стальной мост через Даугаву — и нашёл это место. От дерева остался только спиленный пень. А вдоль вала и сейчас вьётся тропинка. Возможно, по ней ходили и сто лет назад.
 
 Детство Райниса тоже связано с этими краями: недалеко от Даугавпилса, в Беркенеле, стоит дом, где жила его семья, — сегодня это памятное место. Так что для него эта прогулка была почти возвращением домой.
 
@@ -547,7 +547,7 @@ Now go down along the rampart to the south, towards the river. After about four 
 
 1920. gada 9. aprīlī Daugavpilī ieradās dzejnieks Rainis un dzejniece Aspazija. Četrpadsmit gadus viņi bija nodzīvojuši trimdā Šveicē un tagad atgriezās brīvajā Latvijā. Pilsēta viņus sagaidīja svinīgi. Dienā viņi pastaigājās pa cietoksni, bet vakarā aizbrauca uz Rīgu, kur viņus gaidīja tūkstošiem cilvēku.
 
-Fotogrāfs Vilis Ridzenieks nofotografēja Raini atpūšamies zem veca koka pie vaļņa. Vairāk nekā simt gadu neviens nezināja, kur tieši tas bija. Bet 2026. gada novembrī cietokšņa iedzīvotājs Dainis Miglāns salīdzināja veco uzņēmumu ar apvidu — tālumā tas pats tērauda tilts pār Daugavu — un atrada šo vietu. No koka palicis tikai nozāģēts celms. Bet gar valni joprojām vijas taciņa. Iespējams, pa to staigāja arī pirms simt gadiem.
+Fotogrāfs Vilis Ridzenieks nofotografēja Raini atpūšamies zem veca koka pie vaļņa. Vairāk nekā simt gadu neviens nezināja, kur tieši tas bija. Bet 2026. gada novembrī cietokšņa iedzīvotājs — šī projekta autors — salīdzināja veco uzņēmumu ar apvidu — tālumā tas pats tērauda tilts pār Daugavu — un atrada šo vietu. No koka palicis tikai nozāģēts celms. Bet gar valni joprojām vijas taciņa. Iespējams, pa to staigāja arī pirms simt gadiem.
 
 Arī Raiņa bērnība saistīta ar šo novadu: netālu no Daugavpils, Berķenelē, stāv māja, kur dzīvoja viņa ģimene, — šodien tā ir piemiņas vieta. Tāpēc viņam šī pastaiga bija gandrīz atgriešanās mājās.
 
@@ -556,7 +556,7 @@ No šejienes ejiet gar upi uz austrumiem, atpakaļ pie Nikolaja vārtiem. Bet, j
 
 On 9 April 1920 the poet Rainis and the poet Aspazija came to Daugavpils. They had lived in exile in Switzerland for fourteen years and were now returning to a free Latvia. The town welcomed them in ceremony. In the daytime they walked around the fortress, and in the evening they left for Riga, where thousands of people were waiting for them.
 
-The photographer Vilis Ridzenieks photographed Rainis resting under an old tree by the rampart. For more than a hundred years nobody knew exactly where it was. Then in November 2026 a resident of the fortress, Dainis Miglāns, compared the old photograph with the landscape — in the distance is the same steel bridge over the Daugava — and found the spot. All that remains of the tree is a sawn-off stump. But a path still winds along the rampart. Perhaps people walked along it a hundred years ago too.
+The photographer Vilis Ridzenieks photographed Rainis resting under an old tree by the rampart. For more than a hundred years nobody knew exactly where it was. Then in November 2026 a resident of the fortress, the author of this project, compared the old photograph with the landscape — in the distance is the same steel bridge over the Daugava — and found the spot. All that remains of the tree is a sawn-off stump. But a path still winds along the rampart. Perhaps people walked along it a hundred years ago too.
 
 Rainis's childhood is also connected with this region: not far from Daugavpils, at Berķenele, stands the house where his family lived — today it is a memorial site. So for him this walk was almost a homecoming.
 

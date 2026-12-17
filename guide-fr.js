@@ -160,7 +160,7 @@ Descendez maintenant le long du rempart vers le sud, vers la rivière. Après en
 
 Le 9 avril 1920, le poète Rainis et la poétesse Aspazija arrivèrent à Daugavpils. Ils avaient vécu quatorze ans en exil en Suisse et rentraient dans une Lettonie libre. La ville les accueillit solennellement. Dans la journée, ils se promenèrent dans la forteresse, et le soir ils partirent pour Riga, où des milliers de personnes les attendaient.
 
-Le photographe Vilis Ridzenieks photographia Rainis se reposant sous un vieil arbre près du rempart. Pendant plus de cent ans, personne ne savait exactement où c'était. Puis, en novembre 2026, un habitant de la forteresse, Dainis Miglāns, compara la vieille photo avec le paysage — au loin on voit le même pont d'acier sur la Daugava — et retrouva l'endroit. De l'arbre, il ne reste qu'une souche coupée. Mais un sentier serpente toujours le long du rempart. Peut-être que des gens l'empruntaient déjà il y a cent ans.
+Le photographe Vilis Ridzenieks photographia Rainis se reposant sous un vieil arbre près du rempart. Pendant plus de cent ans, personne ne savait exactement où c'était. Puis, en novembre 2026, un habitant de la forteresse, l'auteur de ce projet, compara la vieille photo avec le paysage — au loin on voit le même pont d'acier sur la Daugava — et retrouva l'endroit. De l'arbre, il ne reste qu'une souche coupée. Mais un sentier serpente toujours le long du rempart. Peut-être que des gens l'empruntaient déjà il y a cent ans.
 
 L'enfance de Rainis est aussi liée à cette région : non loin de Daugavpils, à Berķenele, se trouve la maison où vivait sa famille — aujourd'hui un lieu de mémoire. Pour lui, cette promenade était donc presque un retour à la maison.
 
