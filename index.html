@@ -845,6 +845,16 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
 
   /* ===== Выбор языка: кнопка и список ===== */
   #langBox { position:relative; }
+  /* 17.12.2026: кнопка языка в шапке вкладок и камеры */
+  #subBar #langBox { margin-left:auto; flex:none; }
+  #subBar #subTitle { min-width:0; flex:1 1 auto; }
+  #cam .bar #langBox { position:absolute; right:12px; top:16px; z-index:30; }
+  #cam .bar:has(#langBox) .title { max-width:calc(100% - 180px); }
+  #subBar #langBtn, #cam .bar #langBtn { height:40px; padding:0 10px; white-space:nowrap; }
+  #subBar:has(#langList:not([hidden])) { z-index:1100; } /* поверх карты (у Leaflet слои до 1000) */
+  #cam .bar:has(#langList:not([hidden])) { z-index:60; } /* открытый список языков — поверх стрелок и кнопок камеры */
+  #cam .bar #langBox { pointer-events:auto; } /* шапка камеры пропускает нажатия насквозь — кнопке языка их вернуть */
+  @media (orientation: portrait), (orientation: landscape) and (max-height: 600px) { #cam .bar #langBox { top:4px; right:8px; } }
   #langBtn { min-height:0; height:38px; padding:0 12px; border-radius:19px; background:rgba(18,14,10,.65); backdrop-filter:blur(4px); border:1px solid rgba(243,210,122,.35); color:#f2e8d8; font:600 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
   #langBtn b { color:#f3c650; }
   #langList { position:absolute; z-index:40; right:0; top:44px; width:200px; max-height:min(420px, 70vh); overflow-y:auto; padding:6px; border-radius:14px; background:#1c1610; border:1px solid rgba(217,164,65,.45); box-shadow:0 14px 34px rgba(0,0,0,.6); display:flex; flex-direction:column; gap:2px; }
@@ -2182,7 +2192,12 @@ translateDom(document.body); // язык: i18n.js
     o.className = l === LANG ? 'on' : '';
     o.innerHTML = `<span></span><small>${l.toUpperCase()}</small>`;
     o.firstChild.textContent = NAMES[l];
-    o.onclick = () => { if (l !== LANG) setLang(l); else close(); };
+    o.onclick = () => {
+      if (l === LANG) return close();
+      // 17.12.2026: после перезагрузки на новом языке вернуться в ту же вкладку (камера возвращается сама — RESUME_KEY)
+      try { if (['map', 'quests', 'lib'].includes(view) && $('cam').hidden) sessionStorage.setItem('krepost.langView', view); } catch { /* нет хранилища */ }
+      setLang(l);
+    };
     list.append(o);
   }
   if (LANG !== 'ru') { // перевод проверяют носители языка — приглашаем стать тестировщиком
@@ -2572,6 +2587,7 @@ function show(id) {
   const list = $('list');
   if (id !== 'list' && !list.hidden) listScroll = list.scrollTop; // запомнить место в ленте
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
+  placeLang();
   if (id === 'list') requestAnimationFrame(() => { if (view === 'all' && listScroll) list.scrollTop = listScroll; });
 }
 
@@ -2812,6 +2828,24 @@ function setView(v) {
   if (!all) $('empty').hidden = true;
   if (v === 'quests') openQuest = null;
   renderList();
+  placeLang();
+}
+/* 17.12.2026, Дайнис: выбор языка во всех вкладках меню. Одна и та же кнопка 🌐 переезжает в шапку открытого экрана:
+   главная — рядом с ⚙, карта / квесты / паспорт / разделы — справа в шапке, камера — справа вверху. */
+function placeLang() {
+  const box = $('langBox');
+  if (!box) return;
+  let host = null, before = null;
+  if (!$('cam').hidden) host = $('cam').querySelector('.bar');
+  else if (!$('list').hidden) {
+    if (!$('hero').hidden) { host = $('heroTop'); before = $('setOpen'); }
+    else host = $('subBar');
+  }
+  if (!host) return;
+  if (box.parentElement !== host || (before && box.nextElementSibling !== before)) {
+    $('langList').hidden = true; $('langBtn').setAttribute('aria-expanded', 'false');
+    host.insertBefore(box, before);
+  }
 }
 /* Стопка экранов для кнопки «Назад»: главная → место → все снимки места → … */
 const viewStack = [];
@@ -6294,6 +6328,11 @@ if (FROM_SPOT || FROM_PLACE) {
   }
 })();
 if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
+(() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
+  let v = null;
+  try { v = sessionStorage.getItem('krepost.langView'); sessionStorage.removeItem('krepost.langView'); } catch { /* */ }
+  if (['map', 'quests', 'lib'].includes(v)) goView(v);
+})();
 </script>
 <script>
 /* Арабский (справа налево): стрелки «назад» смотрят вправо */
