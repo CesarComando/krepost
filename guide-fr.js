@@ -82,7 +82,7 @@ Franchissez maintenant la porte et allez tout droit par la rue Nikolaja. Après 
 
 `Une forteresse devait tenir un long siège. Et pour cela, il faut beaucoup de nourriture. Devant vous, le plus grand entrepôt de la forteresse — le Magasin aux vivres.
 
-Il fut construit de 1830 à 1834, probablement d'après un projet du même Staubert. Il compte vingt et une sections avec des entrées séparées. À l'intérieur, il y avait de la place pour environ six mille trois cents tonnes de farine, de pain, de fromage et de viande salée. Il y avait même un moulin. Les voûtes étaient en brique épaisse pour résister aux bombes. Et sous le plancher passaient des conduits d'aération pour que le grain ne pourrisse pas.
+Il fut construit entre 1827 et 1837, probablement d'après un projet du même Staubert. Il compte vingt et une sections avec des entrées séparées. À l'intérieur, il y avait de la place pour environ six mille trois cents tonnes de farine, de pain, de fromage et de viande salée. Il y avait même un moulin. Les voûtes étaient en brique épaisse pour résister aux bombes. Et sous le plancher passaient des conduits d'aération pour que le grain ne pourrisse pas.
 
 Le ministre de la Guerre exigeait que la forteresse ait toujours six mois de vivres. À l'époque lettone, la division de Zemgale y gardait ses réserves, à l'époque soviétique l'école militaire. Depuis 1994, le bâtiment est presque inutilisé. Seule une partie abrite une galerie.
 
@@ -92,7 +92,7 @@ Continuez par la rue Nikolaja jusqu'à la rue Komandanta. Cherchez une grande ma
 
 `À cette maison est liée l'histoire d'une amitié que même la prison n'a pas pu détruire.
 
-Devant vous, la maison du commandant de la forteresse. Elle fut achevée en 1818 d'après le projet d'Alexandre Staubert. Le bureau du commandant y travaillait. Et quand la grande route de Saint-Pétersbourg vers l'Europe passa par la forteresse, on aménagea au troisième étage un palais de voyage — des appartements pour la famille impériale. Alexandre Ier, Nicolas Ier et Alexandre II y séjournèrent. Nicolas Ier venait très souvent : entre 1833 et 1852, il inspecta les travaux plus de dix fois.
+Devant vous, la maison du commandant de la forteresse. Elle fut construite en 1815 ; le projet est attribué à Alexandre Staubert. Le bureau du commandant y travaillait. Et quand la grande route de Saint-Pétersbourg vers l'Europe passa par la forteresse, on aménagea au troisième étage un palais de voyage — des appartements pour la famille impériale. Alexandre Ier, Nicolas Ier et Alexandre II y séjournèrent. Nicolas Ier venait très souvent : entre 1833 et 1852, il inspecta les travaux plus de dix fois.
 
 Sur le mur, une plaque commémorative du poète Wilhelm Küchelbecker. Il étudia au lycée de Tsarskoïe Selo avec Pouchkine et fut son ami proche. En décembre 1825, Küchelbecker sortit sur la place du Sénat avec les décembristes. Il fut condamné à une longue détention et, de 1827 à 1831, enfermé dans la forteresse de Dinaburg. Où exactement, on l'ignore : la plaque fut posée en 1975 de façon symbolique.
 
@@ -132,7 +132,7 @@ L'Arsenal du génie fut construit de 1840 à 1845. Sa façade s'étend sur deux 
 
 À l'époque soviétique, il y avait ici les ateliers d'instruction de l'école d'aviation. Et après 1993, le bâtiment resta vide et se dégrada pendant près de trente ans.
 
-De 2019 à 2021, l'aile ouest fut restaurée. C'est maintenant un centre de technologie et de design industriel — avec des objets que l'on a le droit de toucher.
+De 2021 à 2023, l'aile ouest fut restaurée. C'est maintenant un centre de technologie et de design industriel — avec des objets que l'on a le droit de toucher.
 
 La Porte Alexandre est toute proche. Marchez vers le rempart.`,
 

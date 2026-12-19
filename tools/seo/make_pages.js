@@ -96,7 +96,7 @@ ${alt.map(([hl, h]) => `<link rel="alternate" hreflang="${hl}" href="${h}">`).jo
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${image}">
 <meta name="theme-color" content="#17130f">
-<link rel="icon" href="/icons/icon-192.png">
+<link rel="icon" href="/icons/fort-192.png">
 <link rel="stylesheet" href="/seo.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>

@@ -82,7 +82,7 @@ Ahora cruce la puerta, entre en la fortaleza y siga recto por la calle Nikolaja.
 
 `Una fortaleza tenía que resistir un largo asedio. Y para eso hace falta mucha comida. Delante tiene el mayor almacén de la fortaleza: el Almacén de víveres.
 
-Se construyó entre 1830 y 1834, probablemente según un proyecto del mismo Staubert. Tiene veintiuna secciones con entradas separadas. Dentro cabían unas seis mil trescientas toneladas de harina, pan, queso y carne salada. Había incluso un molino propio. Las bóvedas eran de ladrillo grueso para resistir las bombas. Y bajo el suelo corrían conductos de ventilación para que el grano no se pudriera.
+Se construyó entre 1827 y 1837, probablemente según un proyecto del mismo Staubert. Tiene veintiuna secciones con entradas separadas. Dentro cabían unas seis mil trescientas toneladas de harina, pan, queso y carne salada. Había incluso un molino propio. Las bóvedas eran de ladrillo grueso para resistir las bombas. Y bajo el suelo corrían conductos de ventilación para que el grano no se pudriera.
 
 El ministro de la Guerra exigía que la fortaleza tuviera siempre víveres para seis meses. En el periodo letón la División de Zemgale guardaba aquí sus provisiones; en la época soviética, la escuela militar. Desde 1994 el edificio apenas se usa. Solo una parte alberga una galería.
 
@@ -92,7 +92,7 @@ Siga por la calle Nikolaja hasta la calle Komandanta. Busque una casa grande y c
 
 `A esta casa está ligada la historia de una amistad que ni siquiera la cárcel pudo destruir.
 
-Delante tiene la casa del comandante de la fortaleza. Se terminó en 1818 según el proyecto de Alexander Staubert. Aquí trabajaba la comandancia. Y cuando la carretera de San Petersburgo a Europa empezó a pasar por la fortaleza, en la tercera planta se habilitó un palacio de viaje: habitaciones para la familia imperial. Se alojaron aquí Alejandro Primero, Nicolás Primero y Alejandro Segundo. Nicolás Primero venía muy a menudo: entre 1833 y 1852 inspeccionó las obras más de diez veces.
+Delante tiene la casa del comandante de la fortaleza. Se construyó en 1815; el proyecto se atribuye a Alexander Staubert. Aquí trabajaba la comandancia. Y cuando la carretera de San Petersburgo a Europa empezó a pasar por la fortaleza, en la tercera planta se habilitó un palacio de viaje: habitaciones para la familia imperial. Se alojaron aquí Alejandro Primero, Nicolás Primero y Alejandro Segundo. Nicolás Primero venía muy a menudo: entre 1833 y 1852 inspeccionó las obras más de diez veces.
 
 En la pared hay una placa en memoria del poeta Wilhelm Küchelbecker. Estudió con Pushkin en el Liceo de Tsárskoye Seló y fue su amigo íntimo. En diciembre de 1825 Küchelbecker salió con los decembristas a la plaza del Senado. Fue condenado a una larga prisión y de 1827 a 1831 estuvo encerrado en la fortaleza de Dinaburg. Dónde exactamente, no se sabe: la placa se colocó en 1975 de forma simbólica.
 
@@ -132,7 +132,7 @@ El Arsenal de ingenieros se construyó entre 1840 y 1845. Su fachada se extiende
 
 En la época soviética aquí estaban los talleres de prácticas de la escuela de aviación. Y después de 1993 el edificio estuvo casi treinta años vacío y deteriorándose.
 
-Entre 2019 y 2021 se restauró el ala oeste. Ahora es un centro de tecnología y diseño industrial, con piezas que se pueden tocar.
+Entre 2021 y 2023 se restauró el ala oeste. Ahora es un centro de tecnología y diseño industrial, con piezas que se pueden tocar.
 
 La Puerta de Alejandro está muy cerca. Camine hacia la muralla.`,
 

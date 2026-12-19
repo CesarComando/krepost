@@ -82,7 +82,7 @@ Teraz proszę przejść przez bramę do twierdzy i iść prosto ulicą Nikolaja.
 
 `Twierdza musiała wytrzymać długie oblężenie. A do tego potrzeba dużo jedzenia. Przed Państwem największy magazyn twierdzy – Magazyn Prowiantowy.
 
-Zbudowano go w latach 1830–1834, prawdopodobnie według projektu tego samego Stauberta. Ma dwadzieścia jeden sekcji z osobnymi wejściami. W środku mieściło się około sześciu tysięcy trzystu ton mąki, chleba, sera i solonego mięsa. Był nawet własny młyn. Sklepienia zrobiono z grubej cegły, żeby wytrzymały bomby. A pod podłogą biegły kanały wentylacyjne, żeby zboże nie gniło.
+Zbudowano go między 1827 a 1837 rokiem, prawdopodobnie według projektu tego samego Stauberta. Ma dwadzieścia jeden sekcji z osobnymi wejściami. W środku mieściło się około sześciu tysięcy trzystu ton mąki, chleba, sera i solonego mięsa. Był nawet własny młyn. Sklepienia zrobiono z grubej cegły, żeby wytrzymały bomby. A pod podłogą biegły kanały wentylacyjne, żeby zboże nie gniło.
 
 Minister wojny wymagał, by twierdza zawsze miała półroczny zapas żywności. W okresie łotewskim trzymała tu zapasy Dywizja Semigalska, w czasach radzieckich – szkoła wojskowa. Od 1994 roku budynek prawie nie jest używany. Tylko w jednej części działa galeria.
 
@@ -92,7 +92,7 @@ Proszę iść dalej ulicą Nikolaja do ulicy Komandanta. Proszę szukać dużego
 
 `Z tym domem wiąże się historia przyjaźni, której nie zniszczyło nawet więzienie.
 
-Przed Państwem dom komendanta twierdzy. Zbudowano go do 1818 roku według projektu Aleksandra Stauberta. Pracowała tu komendantura. A gdy przez twierdzę zaczęła biec szosa z Petersburga do Europy, na trzecim piętrze urządzono pałac podróżny – pokoje dla rodziny cesarskiej. Zatrzymywali się tu Aleksander Pierwszy, Mikołaj Pierwszy i Aleksander Drugi. Mikołaj Pierwszy przyjeżdżał do twierdzy bardzo często: w latach 1833–1852 ponad dziesięć razy kontrolował prace.
+Przed Państwem dom komendanta twierdzy. Zbudowano go w 1815 roku; projekt przypisuje się Aleksandrowi Staubertowi. Pracowała tu komendantura. A gdy przez twierdzę zaczęła biec szosa z Petersburga do Europy, na trzecim piętrze urządzono pałac podróżny – pokoje dla rodziny cesarskiej. Zatrzymywali się tu Aleksander Pierwszy, Mikołaj Pierwszy i Aleksander Drugi. Mikołaj Pierwszy przyjeżdżał do twierdzy bardzo często: w latach 1833–1852 ponad dziesięć razy kontrolował prace.
 
 Na ścianie wisi tablica pamiątkowa poety Wilhelma Küchelbeckera. Uczył się razem z Puszkinem w Liceum Carskosielskim i był jego bliskim przyjacielem. W grudniu 1825 roku Küchelbecker wyszedł z dekabrystami na plac Senacki. Skazano go na długie więzienie i w latach 1827–1831 przetrzymywano w twierdzy dyneburskiej. Gdzie dokładnie – nie wiadomo: tablicę umieszczono w 1975 roku umownie.
 
@@ -132,7 +132,7 @@ Arsenał Inżynieryjny powstał w latach 1840–1845. Jego fasada ciągnie się 
 
 W czasach radzieckich były tu warsztaty szkoleniowe szkoły lotniczej. A po 1993 roku budynek prawie trzydzieści lat stał pusty i niszczał.
 
-W latach 2019–2021 odrestaurowano zachodnie skrzydło. Teraz jest tu centrum technologii i wzornictwa przemysłowego – z eksponatami, których wolno dotykać.
+W latach 2021–2023 odrestaurowano zachodnie skrzydło. Teraz jest tu centrum technologii i wzornictwa przemysłowego – z eksponatami, których wolno dotykać.
 
 Brama Aleksandra jest bardzo blisko. Proszę iść w stronę wału.`,
 

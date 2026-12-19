@@ -76,7 +76,7 @@ Uvnitř brány je dnes výstava „Dveře do minulosti“ a centrum netopýrů. 
 Teď projděte branou do pevnosti a jděte rovně ulicí Nikolaja iela. Za pár minut uvidíte po pravé ruce velmi dlouhý sklad – Proviantní sklad.`,
 `Pevnost musela vydržet dlouhé obléhání. A k tomu je potřeba spousta jídla. Před vámi je největší sklad pevnosti – Proviantní sklad.
 
-Byl postaven v letech 1830 až 1834, pravděpodobně podle návrhu téhož Stauberta. Má jednadvacet oddílů se samostatnými vchody. Uvnitř se vešlo asi šest tisíc tři sta tun mouky, chleba, sýra a nasoleného masa. Byl tu dokonce i vlastní mlýn. Klenby byly z tlustých cihel, aby odolaly bombám. A pod podlahou vedly větrací kanály, aby obilí nehnilo.
+Byl postaven mezi lety 1827 a 1837, pravděpodobně podle návrhu téhož Stauberta. Má jednadvacet oddílů se samostatnými vchody. Uvnitř se vešlo asi šest tisíc tři sta tun mouky, chleba, sýra a nasoleného masa. Byl tu dokonce i vlastní mlýn. Klenby byly z tlustých cihel, aby odolaly bombám. A pod podlahou vedly větrací kanály, aby obilí nehnilo.
 
 Ministr války požadoval, aby pevnost měla vždy zásobu jídla na půl roku. V lotyšském období tu měla zásoby Zemgalská divize, v sovětských dobách vojenské učiliště. Od roku 1994 se budova téměř nepoužívá. Jen v jedné části je galerie.
 
@@ -85,7 +85,7 @@ Teď se podívejte na bílého koně mezi budovami. Říká se mu „pevnostní 
 Pokračujte ulicí Nikolaja iela k ulici Komandanta iela. Hledejte velký světlý třípatrový dům vedle zahrady. To je Velitelův dům.`,
 `S tímto domem je spojen příběh o přátelství, které nezničilo ani vězení.
 
-Před vámi je dům velitele pevnosti. Byl postaven do roku 1818 podle návrhu Alexandra Stauberta. Sídlila tu velitelská kancelář. A když pevností začala vést silnice z Petrohradu do Evropy, ve třetím patře byl zřízen cestovní palác – pokoje pro carskou rodinu. Pobývali tu Alexandr První, Mikuláš První a Alexandr Druhý. Mikuláš První přijížděl do pevnosti velmi často: mezi lety 1833 a 1852 kontroloval stavbu více než desetkrát.
+Před vámi je dům velitele pevnosti. Byl postaven v roce 1815; návrh se připisuje Alexandru Staubertovi. Sídlila tu velitelská kancelář. A když pevností začala vést silnice z Petrohradu do Evropy, ve třetím patře byl zřízen cestovní palác – pokoje pro carskou rodinu. Pobývali tu Alexandr První, Mikuláš První a Alexandr Druhý. Mikuláš První přijížděl do pevnosti velmi často: mezi lety 1833 a 1852 kontroloval stavbu více než desetkrát.
 
 Na zdi je pamětní deska básníkovi Vilhelmu Küchelbeckerovi. Studoval na carskoselském lyceu spolu s Puškinem a byl jeho blízkým přítelem. V prosinci 1825 vyšel Küchelbecker s děkabristy na Senátní náměstí. Byl odsouzen k dlouhému vězení a v letech 1827 až 1831 byl držen v Dinaburské pevnosti. Kde přesně, se neví: deska byla v roce 1975 umístěna jen symbolicky.
 
@@ -122,7 +122,7 @@ Teď jděte ulicí Imperatora iela na severovýchod k Ženijnímu arzenálu. Je 
 
 V sovětských dobách tu byly výcvikové dílny leteckého učiliště. A po roce 1993 budova téměř třicet let stála prázdná a chátrala.
 
-V letech 2019 až 2021 bylo obnoveno západní křídlo. Dnes je tu centrum techniky a průmyslového designu – s exponáty, na které si smíte sáhnout.
+V letech 2021 až 2023 bylo obnoveno západní křídlo. Dnes je tu centrum techniky a průmyslového designu – s exponáty, na které si smíte sáhnout.
 
 Alexandrova brána je velmi blízko. Jděte směrem k valu.`,
 `Tato brána nese jméno samotného císaře Alexandra Prvního, za jehož vlády stavba pevnosti začala.
