@@ -82,7 +82,7 @@ Nüüd minge läbi värava kindlusesse ja otse mööda Nikolaja tänavat. Mõne 
 
 `Kindlus pidi vastu pidama pikale piiramisele. Ja selleks on vaja palju toitu. Teie ees on kindluse suurim ladu — proviandiladu.
 
-See ehitati aastatel 1830–1834, tõenäoliselt sama Stauberti projekti järgi. Sellel on kakskümmend üks eraldi sissepääsuga sektsiooni. Sees oli ruumi umbes kuuele tuhandele kolmesajale tonnile jahule, leivale, juustule ja soolalihale. Oli isegi oma veski. Võlvid olid paksust tellisest, et pommidele vastu pidada. Ja põranda all kulgesid ventilatsioonikanalid, et vili ei mädaneks.
+See ehitati aastatel 1827–1837, tõenäoliselt sama Stauberti projekti järgi. Sellel on kakskümmend üks eraldi sissepääsuga sektsiooni. Sees oli ruumi umbes kuuele tuhandele kolmesajale tonnile jahule, leivale, juustule ja soolalihale. Oli isegi oma veski. Võlvid olid paksust tellisest, et pommidele vastu pidada. Ja põranda all kulgesid ventilatsioonikanalid, et vili ei mädaneks.
 
 Sõjaminister nõudis, et kindlusel oleks alati poole aasta toiduvaru. Läti ajal hoidis siin oma varusid Zemgale diviis, Nõukogude ajal sõjakool. Alates 1994. aastast on hoone peaaegu kasutuseta. Ainult ühes osas on galerii.
 
@@ -92,7 +92,7 @@ Jätkake mööda Nikolaja tänavat kuni Komandanta tänavani. Otsige suurt heled
 
 `Selle majaga on seotud lugu sõprusest, mida isegi vangla ei suutnud hävitada.
 
-Teie ees on kindluse komandandi maja. See valmis 1818. aastaks Aleksander Stauberti projekti järgi. Siin töötas komandantuur. Ja kui Peterburist Euroopasse viiv maantee hakkas läbi kindluse kulgema, sisustati kolmandale korrusele reisipalee — ruumid keiserlikule perele. Siin peatusid Aleksander Esimene, Nikolai Esimene ja Aleksander Teine. Nikolai Esimene käis kindluses väga sageli: aastatel 1833–1852 kontrollis ta töid üle kümne korra.
+Teie ees on kindluse komandandi maja. See ehitati 1815. aastal; projekti omistatakse Aleksander Staubertile. Siin töötas komandantuur. Ja kui Peterburist Euroopasse viiv maantee hakkas läbi kindluse kulgema, sisustati kolmandale korrusele reisipalee — ruumid keiserlikule perele. Siin peatusid Aleksander Esimene, Nikolai Esimene ja Aleksander Teine. Nikolai Esimene käis kindluses väga sageli: aastatel 1833–1852 kontrollis ta töid üle kümne korra.
 
 Seinal on luuletaja Wilhelm Küchelbeckeri mälestustahvel. Ta õppis koos Puškiniga Tsarskoje Selo lütseumis ja oli tema lähedane sõber. 1825. aasta detsembris läks Küchelbecker koos dekabristidega Senati väljakule. Ta mõisteti pikaks ajaks vangi ja aastatel 1827–1831 hoiti teda Dinaburgi kindluses. Kus täpselt, pole teada: tahvel pandi 1975. aastal sümboolselt.
 
@@ -132,7 +132,7 @@ Inseneriarsenal ehitati aastatel 1840–1845. Selle fassaad ulatub kakssada seit
 
 Nõukogude ajal olid siin lennukooli õppetöökojad. Ja pärast 1993. aastat seisis hoone peaaegu kolmkümmend aastat tühjana ja lagunes.
 
-Aastatel 2019–2021 restaureeriti läänetiib. Nüüd on siin tehnoloogia- ja tööstusdisaini keskus — eksponaatidega, mida tohib katsuda.
+Aastatel 2021–2023 restaureeriti läänetiib. Nüüd on siin tehnoloogia- ja tööstusdisaini keskus — eksponaatidega, mida tohib katsuda.
 
 Aleksandri värav on väga lähedal. Minge valli poole.`,
 

@@ -82,7 +82,7 @@ Dabar eikite pro vartus į tvirtovę ir tiesiai Nikolajos gatve. Po kelių minu�
 
 `Tvirtovė turėjo atlaikyti ilgą apgultį. O tam reikia daug maisto. Priešais jus – didžiausias tvirtovės sandėlis, Proviantų sandėlis.
 
-Jis pastatytas 1830–1834 metais, tikriausiai pagal to paties Štauberto projektą. Jame dvidešimt viena sekcija su atskirais įėjimais. Viduje tilpo apie šešis tūkstančius tris šimtus tonų miltų, duonos, sūrio ir sūdytos mėsos. Buvo net savas malūnas. Skliautai buvo iš storų plytų, kad atlaikytų bombas. O po grindimis ėjo vėdinimo kanalai, kad grūdai nesupūtų.
+Jis pastatytas 1827–1837 metais, tikriausiai pagal to paties Štauberto projektą. Jame dvidešimt viena sekcija su atskirais įėjimais. Viduje tilpo apie šešis tūkstančius tris šimtus tonų miltų, duonos, sūrio ir sūdytos mėsos. Buvo net savas malūnas. Skliautai buvo iš storų plytų, kad atlaikytų bombas. O po grindimis ėjo vėdinimo kanalai, kad grūdai nesupūtų.
 
 Karo ministras reikalavo, kad tvirtovėje visada būtų pusmečio maisto atsarga. Latvijos laikotarpiu čia savo atsargas laikė Žiemgalos divizija, sovietmečiu – karo mokykla. Nuo 1994 metų pastatas beveik nenaudojamas. Tik vienoje dalyje veikia galerija.
 
@@ -92,7 +92,7 @@ Eikite toliau Nikolajos gatve iki Komandanto gatvės. Ieškokite didelio šviesa
 
 `Su šiuo namu susijusi istorija apie draugystę, kurios nesugriovė net kalėjimas.
 
-Priešais jus – tvirtovės komendanto namas. Jis pastatytas iki 1818 metų pagal Aleksandro Štauberto projektą. Čia dirbo komendantūra. O kai per tvirtovę ėmė eiti plentas iš Sankt Peterburgo į Europą, trečiajame aukšte įrengti kelionių rūmai – kambariai imperatoriaus šeimai. Čia apsistodavo Aleksandras Pirmasis, Nikolajus Pirmasis ir Aleksandras Antrasis. Nikolajus Pirmasis į tvirtovę atvykdavo labai dažnai: 1833–1852 metais darbus jis apžiūrėjo daugiau nei dešimt kartų.
+Priešais jus – tvirtovės komendanto namas. Jis pastatytas 1815 metais; projektas priskiriamas Aleksandrui Štaubertui. Čia dirbo komendantūra. O kai per tvirtovę ėmė eiti plentas iš Sankt Peterburgo į Europą, trečiajame aukšte įrengti kelionių rūmai – kambariai imperatoriaus šeimai. Čia apsistodavo Aleksandras Pirmasis, Nikolajus Pirmasis ir Aleksandras Antrasis. Nikolajus Pirmasis į tvirtovę atvykdavo labai dažnai: 1833–1852 metais darbus jis apžiūrėjo daugiau nei dešimt kartų.
 
 Ant sienos – memorialinė lenta poetui Vilhelmui Kiuchelbekeriui. Jis kartu su Puškinu mokėsi Carskoje Selo licėjuje ir buvo artimas jo draugas. 1825 metų gruodį Kiuchelbekeris su dekabristais išėjo į Senato aikštę. Jis buvo nuteistas ilgam kalėjimui ir 1827–1831 metais kalėjo Dinaburgo tvirtovėje. Kur tiksliai – nežinoma: lenta 1975 metais pakabinta simboliškai.
 
@@ -132,7 +132,7 @@ Inžinerinis arsenalas pastatytas 1840–1845 metais. Jo fasadas driekiasi du š
 
 Sovietmečiu čia buvo aviacijos mokyklos mokomosios dirbtuvės. O po 1993 metų pastatas beveik trisdešimt metų stovėjo tuščias ir iro.
 
-2019–2021 metais restauruotas vakarinis sparnas. Dabar čia – technologijų ir pramoninio dizaino centras su eksponatais, kuriuos galima liesti.
+2021–2023 metais restauruotas vakarinis sparnas. Dabar čia – technologijų ir pramoninio dizaino centras su eksponatais, kuriuos galima liesti.
 
 Aleksandro vartai visai netoli. Eikite link pylimo.`,
 

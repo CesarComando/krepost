@@ -82,7 +82,7 @@ Ora attraversate la porta ed entrate nella fortezza, proseguendo dritto per via 
 
 `Una fortezza doveva resistere a un lungo assedio. E per questo serve molto cibo. Davanti a voi c'è il più grande magazzino della fortezza — il Magazzino viveri.
 
-Fu costruito tra il 1830 e il 1834, probabilmente su progetto dello stesso Staubert. Ha ventuno sezioni con ingressi separati. Dentro c'era spazio per circa seimilatrecento tonnellate di farina, pane, formaggio e carne salata. C'era perfino un mulino. Le volte erano di mattoni spessi per resistere alle bombe. E sotto il pavimento correvano condotti di aerazione perché il grano non marcisse.
+Fu costruito tra il 1827 e il 1837, probabilmente su progetto dello stesso Staubert. Ha ventuno sezioni con ingressi separati. Dentro c'era spazio per circa seimilatrecento tonnellate di farina, pane, formaggio e carne salata. C'era perfino un mulino. Le volte erano di mattoni spessi per resistere alle bombe. E sotto il pavimento correvano condotti di aerazione perché il grano non marcisse.
 
 Il ministro della Guerra esigeva che la fortezza avesse sempre una scorta di viveri per sei mesi. Nel periodo lettone qui teneva le sue provviste la Divisione di Zemgale, in epoca sovietica la scuola militare. Dal 1994 l'edificio è quasi inutilizzato. Solo una parte ospita una galleria.
 
@@ -92,7 +92,7 @@ Proseguite per via Nikolaja fino a via Komandanta. Cercate una grande casa chiar
 
 `A questa casa è legata la storia di un'amicizia che nemmeno la prigione riuscì a distruggere.
 
-Davanti a voi c'è la casa del comandante della fortezza. Fu costruita entro il 1818 su progetto di Alexander Staubert. Qui lavorava l'ufficio del comandante. E quando la strada maestra da San Pietroburgo all'Europa cominciò a passare per la fortezza, al terzo piano fu allestito un palazzo di viaggio — stanze per la famiglia imperiale. Vi soggiornarono Alessandro Primo, Nicola Primo e Alessandro Secondo. Nicola Primo veniva molto spesso: tra il 1833 e il 1852 ispezionò i lavori più di dieci volte.
+Davanti a voi c'è la casa del comandante della fortezza. Fu costruita nel 1815; il progetto è attribuito ad Alexander Staubert. Qui lavorava l'ufficio del comandante. E quando la strada maestra da San Pietroburgo all'Europa cominciò a passare per la fortezza, al terzo piano fu allestito un palazzo di viaggio — stanze per la famiglia imperiale. Vi soggiornarono Alessandro Primo, Nicola Primo e Alessandro Secondo. Nicola Primo veniva molto spesso: tra il 1833 e il 1852 ispezionò i lavori più di dieci volte.
 
 Sul muro c'è una targa commemorativa del poeta Wilhelm Küchelbecker. Studiò con Puškin al Liceo di Carskoe Selo e fu suo amico intimo. Nel dicembre 1825 Küchelbecker scese in piazza del Senato con i decabristi. Fu condannato a una lunga prigionia e dal 1827 al 1831 fu rinchiuso nella fortezza di Dinaburg. Dove esattamente, non si sa: la targa fu posta nel 1975 in modo simbolico.
 
@@ -132,7 +132,7 @@ L'Arsenale del genio fu costruito tra il 1840 e il 1845. La sua facciata si este
 
 In epoca sovietica qui c'erano le officine didattiche della scuola di aviazione. E dopo il 1993 l'edificio restò vuoto e in rovina per quasi trent'anni.
 
-Tra il 2019 e il 2021 fu restaurata l'ala ovest. Ora è un centro di tecnologia e design industriale — con oggetti che si possono toccare.
+Tra il 2021 e il 2023 fu restaurata l'ala ovest. Ora è un centro di tecnologia e design industriale — con oggetti che si possono toccare.
 
 La Porta di Alessandro è vicinissima. Andate verso il vallo.`,
 

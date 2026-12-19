@@ -275,10 +275,10 @@ Now walk through the gate into the fortress and go straight along Nikolaja Stree
     {
       n: 6, id: 'proviant', title: 'Провиантский магазин и «Призрак крепости»', caption: 'Nikolaja 9 · самый большой склад крепости · белый конь',
       pos: [55.884164, 26.494753], // примерно, по OSM (20.11.2026)
-      spot: null, group: 'Улицы и здания', audio: { ru: 'audio/ru/06.mp3', en: 'audio/en/06.mp3', lv: 'audio/lv/06.mp3' },
+      spot: null, group: 'Улицы и здания', audio: { ru: 'audio/ru/06.mp3', en: 'audio/en/06.mp3', lv: 'audio/lv/06.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
       text: `Крепость должна была выдержать долгую осаду. А для этого нужно много еды. Перед вами самый большой склад крепости — Провиантский магазин.
 
-Его построили в 1830–1834 годах, вероятно, по проекту того же Штауберта. Здесь двадцать одна секция с отдельными входами. Внутри помещалось около шести тысяч трёхсот тонн муки, хлеба, сыра и солонины. Была даже своя мукомольня. Своды делали кирпичными и толстыми — чтобы выдержали бомбы. А под полом шли вентиляционные каналы, чтобы зерно не гнило.
+Его построили между 1827 и 1837 годами, вероятно, по проекту того же Штауберта. Здесь двадцать одна секция с отдельными входами. Внутри помещалось около шести тысяч трёхсот тонн муки, хлеба, сыра и солонины. Была даже своя мукомольня. Своды делали кирпичными и толстыми — чтобы выдержали бомбы. А под полом шли вентиляционные каналы, чтобы зерно не гнило.
 
 Военный министр требовал, чтобы в крепости всегда был запас продовольствия на полгода. В латвийское время здесь хранила запасы Земгальская дивизия, в советское — училище. С 1994 года здание почти не используется. Только в одной части работает галерея.
 
@@ -288,7 +288,7 @@ Now walk through the gate into the fortress and go straight along Nikolaja Stree
       texts: {
         lv: `Cietoksnim bija jāiztur ilgs aplenkums. Un tam vajag daudz pārtikas. Jūsu priekšā ir lielākā cietokšņa noliktava — Proviantu noliktava.
 
-To uzcēla 1830.–1834. gadā, iespējams, pēc tā paša Štauberta projekta. Šeit ir divdesmit viena sekcija ar atsevišķām ieejām. Iekšā ietilpa ap sešiem tūkstošiem trīssimt tonnu miltu, maizes, siera un sālītas gaļas. Bija pat savas dzirnavas. Velves taisīja no bieza ķieģeļa — lai izturētu bumbas. Bet zem grīdas gāja ventilācijas kanāli, lai graudi nepūtu.
+To uzcēla laikā no 1827. līdz 1837. gadam, iespējams, pēc tā paša Štauberta projekta. Šeit ir divdesmit viena sekcija ar atsevišķām ieejām. Iekšā ietilpa ap sešiem tūkstošiem trīssimt tonnu miltu, maizes, siera un sālītas gaļas. Bija pat savas dzirnavas. Velves taisīja no bieza ķieģeļa — lai izturētu bumbas. Bet zem grīdas gāja ventilācijas kanāli, lai graudi nepūtu.
 
 Kara ministrs prasīja, lai cietoksnī vienmēr būtu pārtikas krājums pusgadam. Latvijas laikā šeit glabāja krājumus Zemgales divīzija, padomju laikā — kara skola. Kopš 1994. gada ēku gandrīz neizmanto. Tikai vienā daļā darbojas galerija.
 
@@ -297,7 +297,7 @@ Bet tagad paskatieties uz balto zirgu starp mājām. To sauc par «Cietokšņa s
 Turpiniet ceļu pa Nikolaja ielu līdz Komandanta ielai. Meklējiet lielu gaišu trīsstāvu namu blakus dārzam. Tas ir Komandanta nams.`,
         en: `A fortress had to withstand a long siege. And for that you need a lot of food. In front of you is the largest storehouse of the fortress — the Provision Magazine.
 
-It was built in 1830 to 1834, probably to a design by the same Staubert. It has twenty-one sections with separate entrances. Inside there was room for about six thousand three hundred tonnes of flour, bread, cheese and salt meat. There was even a mill of its own. The vaults were made of thick brick so that they would withstand bombs. And under the floor ran ventilation ducts so that the grain would not rot.
+It was built between 1827 and 1837, probably to a design by the same Staubert. It has twenty-one sections with separate entrances. Inside there was room for about six thousand three hundred tonnes of flour, bread, cheese and salt meat. There was even a mill of its own. The vaults were made of thick brick so that they would withstand bombs. And under the floor ran ventilation ducts so that the grain would not rot.
 
 The War Minister demanded that the fortress always have a six-month stock of food. In the Latvian period the Zemgale Division kept its supplies here, in Soviet times the military school. Since 1994 the building has hardly been used. Only one part houses a gallery.
 
@@ -309,10 +309,10 @@ Continue along Nikolaja Street to Komandanta Street. Look for a large, light thr
     {
       n: 7, id: 'komendant', title: 'Комендантский дом', caption: 'Komandanta 7 · путевой дворец · доска Кюхельбекеру',
       pos: [55.88577, 26.494324], // примерно, по OSM (20.11.2026)
-      spot: 's423', group: 'Комендантский дом', audio: { ru: 'audio/ru/07.mp3', en: 'audio/en/07.mp3', lv: 'audio/lv/07.mp3' },
+      spot: 's423', group: 'Комендантский дом', audio: { ru: 'audio/ru/07.mp3', en: 'audio/en/07.mp3', lv: 'audio/lv/07.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
       text: `У этого дома — история о дружбе, которую не смогла разрушить даже тюрьма.
 
-Перед вами дом коменданта крепости. Его построили к 1818 году по проекту Александра Штауберта. Здесь работало комендантское управление. А когда через крепость пошёл тракт из Петербурга в Европу, на третьем этаже устроили путевой дворец — комнаты для царской семьи. Здесь останавливались Александр Первый, Николай Первый, Александр Второй. Николай Первый бывал в крепости очень часто: с 1833 по 1852 год он осматривал стройку больше десяти раз.
+Перед вами дом коменданта крепости. Его построили в 1815 году; проект приписывают Александру Штауберту. Здесь работало комендантское управление. А когда через крепость пошёл тракт из Петербурга в Европу, на третьем этаже устроили путевой дворец — комнаты для царской семьи. Здесь останавливались Александр Первый, Николай Первый, Александр Второй. Николай Первый бывал в крепости очень часто: с 1833 по 1852 год он осматривал стройку больше десяти раз.
 
 На стене — мемориальная доска поэту Вильгельму Кюхельбекеру. Он учился в Царскосельском лицее вместе с Пушкиным и был его близким другом. В декабре 1825 года Кюхельбекер вышел на Сенатскую площадь вместе с декабристами. Его приговорили к долгому заключению, и с 1827 по 1831 год он сидел в Динабургской крепости. Где именно — неизвестно: доску повесили в 1975 году условно.
 
@@ -324,7 +324,7 @@ Continue along Nikolaja Street to Komandanta Street. Look for a large, light thr
       texts: {
         lv: `Šim namam ir stāsts par draudzību, ko nespēja sagraut pat cietums.
 
-Jūsu priekšā ir cietokšņa komandanta nams. To uzcēla līdz 1818. gadam pēc Aleksandra Štauberta projekta. Šeit strādāja komandantūra. Bet, kad caur cietoksni sāka iet lielceļš no Pēterburgas uz Eiropu, trešajā stāvā ierīkoja ceļa pili — istabas cara ģimenei. Šeit apmetās Aleksandrs Pirmais, Nikolajs Pirmais, Aleksandrs Otrais. Nikolajs Pirmais cietoksnī brauca ļoti bieži: no 1833. līdz 1852. gadam viņš būvdarbus apskatīja vairāk nekā desmit reizes.
+Jūsu priekšā ir cietokšņa komandanta nams. To uzcēla 1815. gadā; projektu piedēvē Aleksandram Štaubertam. Šeit strādāja komandantūra. Bet, kad caur cietoksni sāka iet lielceļš no Pēterburgas uz Eiropu, trešajā stāvā ierīkoja ceļa pili — istabas cara ģimenei. Šeit apmetās Aleksandrs Pirmais, Nikolajs Pirmais, Aleksandrs Otrais. Nikolajs Pirmais cietoksnī brauca ļoti bieži: no 1833. līdz 1852. gadam viņš būvdarbus apskatīja vairāk nekā desmit reizes.
 
 Pie sienas ir piemiņas plāksne dzejniekam Vilhelmam Kīhelbekeram. Viņš mācījās Carskoje Selo licejā kopā ar Puškinu un bija viņa tuvs draugs. 1825. gada decembrī Kīhelbekers kopā ar dekabristiem izgāja Senāta laukumā. Viņam piesprieda ilgu ieslodzījumu, un no 1827. līdz 1831. gadam viņš sēdēja Dinaburgas cietoksnī. Kur tieši — nav zināms: plāksni 1975. gadā piestiprināja nosacīti.
 
@@ -335,7 +335,7 @@ Padomju laikā šeit bija aviācijas skolas štābs. Tagad namā ir policija. 20
 Pāri ceļam ir Komandanta dārzs. Ejiet turp, uz dārza centru, pie pieminekļa no lielgabaliem.`,
         en: `This house has a story about a friendship that even prison could not destroy.
 
-In front of you is the house of the fortress commandant. It was built by 1818 to Alexander Staubert's design. The commandant's office worked here. And when the highway from St Petersburg to Europe began to run through the fortress, a travel palace — rooms for the imperial family — was set up on the third floor. Alexander the First, Nicholas the First and Alexander the Second stayed here. Nicholas the First came to the fortress very often: between 1833 and 1852 he inspected the works more than ten times.
+In front of you is the house of the fortress commandant. It was built in 1815; the design is attributed to Alexander Staubert. The commandant's office worked here. And when the highway from St Petersburg to Europe began to run through the fortress, a travel palace — rooms for the imperial family — was set up on the third floor. Alexander the First, Nicholas the First and Alexander the Second stayed here. Nicholas the First came to the fortress very often: between 1833 and 1852 he inspected the works more than ten times.
 
 On the wall is a memorial plaque to the poet Wilhelm Küchelbecker. He studied at the Tsarskoye Selo Lyceum together with Pushkin and was his close friend. In December 1825 Küchelbecker went out onto Senate Square with the Decembrists. He was sentenced to long imprisonment, and from 1827 to 1831 he was held in Dinaburg Fortress. Where exactly is unknown: the plaque was put up in 1975 notionally.
 
@@ -430,14 +430,14 @@ Now walk along Imperatora Street to the north-east, to the Engineering Arsenal. 
     {
       n: 10, id: 'inzhener', title: 'Инженерный арсенал', caption: 'Imperatora 8 · центр техники и промышленного дизайна',
       pos: [55.88568, 26.498723], // примерно, по OSM (20.11.2026)
-      spot: 's347', group: 'Инженерный арсенал', audio: { ru: 'audio/ru/10.mp3', en: 'audio/en/10.mp3', lv: 'audio/lv/10.mp3' },
+      spot: 's347', group: 'Инженерный арсенал', audio: { ru: 'audio/ru/10.mp3', en: 'audio/en/10.mp3', lv: 'audio/lv/10.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
       text: `Это последнее здание, которое построил в крепости архитектор Александр Штауберт.
 
 Инженерный арсенал возвели в 1840–1845 годах. Фасад тянется на двести семьдесят пять метров, а двор — около двух тысяч квадратных метров. Здесь были мастерские: малярная, столярная, колёсная, токарная, слесарная, литейная, чертёжная. Здесь делали и чинили оружие и шанцевый инструмент — лопаты, кирки, всё, чем копают окопы. Чтобы возы могли подниматься на второй этаж, построили пандусы.
 
 В советское время здесь были учебные мастерские авиационного училища. А после 1993 года здание почти тридцать лет стояло пустым и разрушалось.
 
-В 2019–2021 годах западное крыло отреставрировали. Теперь здесь центр техники и промышленного дизайна — с экспонатами, которые можно трогать.
+В 2021–2023 годах западное крыло отреставрировали. Теперь здесь центр техники и промышленного дизайна — с экспонатами, которые можно трогать.
 
 Совсем рядом — Александровские ворота. Идите к валу, на улицу Оду.`,
       texts: {
@@ -447,7 +447,7 @@ Inženieru arsenālu uzcēla 1840.–1845. gadā. Fasāde stiepjas divsimt septi
 
 Padomju laikā šeit bija aviācijas skolas mācību darbnīcas. Bet pēc 1993. gada ēka gandrīz trīsdesmit gadu stāvēja tukša un bruka.
 
-2019.–2021. gadā rietumu spārnu restaurēja. Tagad šeit ir tehnikas un industriālā dizaina centrs — ar eksponātiem, kurus drīkst aizskart.
+2021.–2023. gadā rietumu spārnu restaurēja. Tagad šeit ir tehnikas un industriālā dizaina centrs — ar eksponātiem, kurus drīkst aizskart.
 
 Pavisam tuvu ir Aleksandra vārti. Ejiet uz valņa pusi.`,
         en: `This is the last building that the architect Alexander Staubert built in the fortress.
@@ -456,7 +456,7 @@ The Engineering Arsenal was built in 1840 to 1845. Its facade stretches for two 
 
 In Soviet times the training workshops of the aviation school were here. And after 1993 the building stood empty and decaying for almost thirty years.
 
-In 2019 to 2021 the west wing was restored. Now it is a centre for technology and industrial design — with exhibits you are allowed to touch.
+In 2021 to 2023 the west wing was restored. Now it is a centre for technology and industrial design — with exhibits you are allowed to touch.
 
 The Alexander Gate is very close. Walk towards the rampart.`
       }

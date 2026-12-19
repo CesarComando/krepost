@@ -82,7 +82,7 @@ Gehen Sie nun durch das Tor in die Festung und geradeaus die Nikolaja-Straße en
 
 `Eine Festung musste einer langen Belagerung standhalten. Und dafür braucht man viel Essen. Vor Ihnen liegt das größte Lagerhaus der Festung – das Proviantmagazin.
 
-Gebaut wurde es 1830 bis 1834, wahrscheinlich nach einem Entwurf desselben Staubert. Es hat einundzwanzig Abschnitte mit eigenen Eingängen. Drinnen war Platz für etwa sechstausenddreihundert Tonnen Mehl, Brot, Käse und Pökelfleisch. Es gab sogar eine eigene Mühle. Die Gewölbe waren aus dickem Ziegel, damit sie Bomben standhielten. Und unter dem Boden liefen Lüftungskanäle, damit das Getreide nicht verdarb.
+Gebaut wurde es zwischen 1827 und 1837, wahrscheinlich nach einem Entwurf desselben Staubert. Es hat einundzwanzig Abschnitte mit eigenen Eingängen. Drinnen war Platz für etwa sechstausenddreihundert Tonnen Mehl, Brot, Käse und Pökelfleisch. Es gab sogar eine eigene Mühle. Die Gewölbe waren aus dickem Ziegel, damit sie Bomben standhielten. Und unter dem Boden liefen Lüftungskanäle, damit das Getreide nicht verdarb.
 
 Der Kriegsminister verlangte, dass die Festung immer einen Lebensmittelvorrat für ein halbes Jahr hatte. In der lettischen Zeit lagerte hier die Semgallen-Division ihre Vorräte, in sowjetischer Zeit die Militärschule. Seit 1994 wird das Gebäude kaum genutzt. Nur in einem Teil ist eine Galerie.
 
@@ -92,7 +92,7 @@ Gehen Sie die Nikolaja-Straße weiter bis zur Komandanta-Straße. Suchen Sie ein
 
 `Mit diesem Haus ist eine Geschichte über eine Freundschaft verbunden, die selbst das Gefängnis nicht zerstören konnte.
 
-Vor Ihnen liegt das Haus des Festungskommandanten. Es wurde bis 1818 nach dem Entwurf von Alexander Staubert gebaut. Hier arbeitete die Kommandantur. Und als die Chaussee von Sankt Petersburg nach Europa durch die Festung führte, richtete man im dritten Stock ein Reisepalais ein – Räume für die kaiserliche Familie. Hier wohnten Alexander der Erste, Nikolaus der Erste und Alexander der Zweite. Nikolaus der Erste kam sehr oft in die Festung: Zwischen 1833 und 1852 besichtigte er die Arbeiten mehr als zehnmal.
+Vor Ihnen liegt das Haus des Festungskommandanten. Es wurde 1815 gebaut; der Entwurf wird Alexander Staubert zugeschrieben. Hier arbeitete die Kommandantur. Und als die Chaussee von Sankt Petersburg nach Europa durch die Festung führte, richtete man im dritten Stock ein Reisepalais ein – Räume für die kaiserliche Familie. Hier wohnten Alexander der Erste, Nikolaus der Erste und Alexander der Zweite. Nikolaus der Erste kam sehr oft in die Festung: Zwischen 1833 und 1852 besichtigte er die Arbeiten mehr als zehnmal.
 
 An der Wand hängt eine Gedenktafel für den Dichter Wilhelm Küchelbecker. Er lernte zusammen mit Puschkin am Lyzeum von Zarskoje Selo und war sein enger Freund. Im Dezember 1825 ging Küchelbecker mit den Dekabristen auf den Senatsplatz. Er wurde zu langer Haft verurteilt und saß von 1827 bis 1831 in der Festung Dünaburg. Wo genau, ist unbekannt: Die Tafel wurde 1975 symbolisch angebracht.
 
@@ -132,7 +132,7 @@ Das Ingenieurarsenal entstand 1840 bis 1845. Seine Fassade ist zweihundertfünfu
 
 In sowjetischer Zeit lagen hier die Lehrwerkstätten der Fliegerschule. Und nach 1993 stand das Gebäude fast dreißig Jahre leer und verfiel.
 
-2019 bis 2021 wurde der Westflügel restauriert. Heute ist hier ein Zentrum für Technik und Industriedesign – mit Exponaten, die man anfassen darf.
+2021 bis 2023 wurde der Westflügel restauriert. Heute ist hier ein Zentrum für Technik und Industriedesign – mit Exponaten, die man anfassen darf.
 
 Das Alexandertor ist ganz nah. Gehen Sie in Richtung Wall.`,
 
