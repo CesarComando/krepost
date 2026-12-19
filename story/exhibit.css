@@ -1591,6 +1591,12 @@
       font-size: 0.9rem;
     }
 
+    /* 19.12.2026: на телефоне 390 px «1810» уходило под кнопку языка */
+    @media (max-width: 420px) {
+      .ledger-brand { gap: 0.45rem; }
+      .ledger-brand__name { font-size: 0.78rem; letter-spacing: 0.03em; }
+    }
+
     .era-dial {
       display: none;
     }
