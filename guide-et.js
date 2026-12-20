@@ -126,9 +126,9 @@ Täna seisab hoone tühjana. On mõte rajada siia sõjameditsiini muuseum, kuid 
 
 Nüüd minge mööda Imperatora tänavat kirdesse, inseneriarsenali juurde. See on hiiglaslik hoone peaaegu kolmesaja meetri pikkuse fassaadiga.`,
 
-`See on viimane hoone, mille arhitekt Aleksander Staubert kindlusesse ehitas.
+`Selle hoone projekti omistatakse arhitekt Aleksander Staubertile.
 
-Inseneriarsenal ehitati aastatel 1840–1845. Selle fassaad ulatub kakssada seitsekümmend viis meetrit ja hoov on umbes kahe tuhande ruutmeetri suurune. Siin olid töökojad: värvimis-, tisleri-, rattameistri-, treiali-, lukksepa-, valu- ja joonestustöökoda. Siin valmistati ja parandati relvi ja kaevetööriistu — labidaid, kirkaid, kõike, millega kaevikuid kaevatakse. Ehitati kaldteed, et vankrid saaksid teisele korrusele sõita.
+Inseneriarsenal ehitati 1840. aastatel, umbes 1844. aastal. Selle fassaad ulatub kakssada seitsekümmend viis meetrit ja hoov on umbes kahe tuhande ruutmeetri suurune. Siin olid töökojad: värvimis-, tisleri-, rattameistri-, treiali-, lukksepa-, valu- ja joonestustöökoda. Siin valmistati ja parandati relvi ja kaevetööriistu — labidaid, kirkaid, kõike, millega kaevikuid kaevatakse. Ehitati kaldteed, et vankrid saaksid teisele korrusele sõita.
 
 Nõukogude ajal olid siin lennukooli õppetöökojad. Ja pärast 1993. aastat seisis hoone peaaegu kolmkümmend aastat tühjana ja lagunes.
 

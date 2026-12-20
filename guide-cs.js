@@ -116,9 +116,9 @@ V lotyšském období to byla vojenská nemocnice lotyšské armády. V roce 192
 Dnes je budova prázdná. Existuje nápad zřídit tu muzeum vojenské medicíny, ale zatím je to jen plán.
 
 Teď jděte ulicí Imperatora iela na severovýchod k Ženijnímu arzenálu. Je to obrovská budova s dlouhým průčelím téměř tři sta metrů.`,
-`Toto je poslední budova, kterou architekt Alexandr Staubert v pevnosti postavil.
+`Návrh této budovy se připisuje architektu Alexandru Staubertovi.
 
-Ženijní arzenál byl postaven v letech 1840 až 1845. Jeho průčelí se táhne na dvě stě sedmdesát pět metrů a nádvoří má asi dva tisíce čtverečních metrů. Byly tu dílny: malířská, truhlářská, kolářská, soustružnická, zámečnická, slévárenská a rýsovna. Vyráběly a opravovaly se tu zbraně i zákopnické nářadí – lopaty, krumpáče, všechno, čím se kopou zákopy. Postavily se rampy, aby vozy mohly vyjet až do druhého patra.
+Ženijní arzenál byl postaven ve čtyřicátých letech 19. století, kolem roku 1844. Jeho průčelí se táhne na dvě stě sedmdesát pět metrů a nádvoří má asi dva tisíce čtverečních metrů. Byly tu dílny: malířská, truhlářská, kolářská, soustružnická, zámečnická, slévárenská a rýsovna. Vyráběly a opravovaly se tu zbraně i zákopnické nářadí – lopaty, krumpáče, všechno, čím se kopou zákopy. Postavily se rampy, aby vozy mohly vyjet až do druhého patra.
 
 V sovětských dobách tu byly výcvikové dílny leteckého učiliště. A po roce 1993 budova téměř třicet let stála prázdná a chátrala.
 

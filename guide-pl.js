@@ -126,9 +126,9 @@ Dziś budynek stoi pusty. Jest pomysł, by urządzić tu muzeum medycyny wojskow
 
 Teraz proszę iść ulicą Imperatora na północny wschód, do Arsenału Inżynieryjnego. To ogromny budynek z długą fasadą liczącą prawie trzysta metrów.`,
 
-`To ostatni budynek, który architekt Aleksander Staubert zbudował w twierdzy.
+`Projekt tego budynku przypisuje się architektowi Aleksandrowi Staubertowi.
 
-Arsenał Inżynieryjny powstał w latach 1840–1845. Jego fasada ciągnie się na dwieście siedemdziesiąt pięć metrów, a dziedziniec zajmuje około dwóch tysięcy metrów kwadratowych. Działały tu warsztaty: malarski, stolarski, kołodziejski, tokarski, ślusarski, odlewniczy i kreślarski. Wytwarzano i naprawiano tu broń i narzędzia saperskie – łopaty, kilofy, wszystko, czym kopie się okopy. Zbudowano rampy, żeby wozy mogły wjeżdżać na drugie piętro.
+Arsenał Inżynieryjny powstał w latach czterdziestych XIX wieku, około 1844 roku. Jego fasada ciągnie się na dwieście siedemdziesiąt pięć metrów, a dziedziniec zajmuje około dwóch tysięcy metrów kwadratowych. Działały tu warsztaty: malarski, stolarski, kołodziejski, tokarski, ślusarski, odlewniczy i kreślarski. Wytwarzano i naprawiano tu broń i narzędzia saperskie – łopaty, kilofy, wszystko, czym kopie się okopy. Zbudowano rampy, żeby wozy mogły wjeżdżać na drugie piętro.
 
 W czasach radzieckich były tu warsztaty szkoleniowe szkoły lotniczej. A po 1993 roku budynek prawie trzydzieści lat stał pusty i niszczał.
 
