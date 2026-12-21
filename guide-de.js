@@ -126,9 +126,9 @@ Heute steht das Gebäude leer. Es gibt die Idee, hier ein Museum der Militärmed
 
 Gehen Sie nun die Imperatora-Straße entlang nach Nordosten, zum Ingenieurarsenal. Es ist ein riesiges Gebäude mit einer langen Fassade von fast dreihundert Metern.`,
 
-`Dies ist das letzte Gebäude, das der Architekt Alexander Staubert in der Festung gebaut hat.
+`Der Entwurf dieses Gebäudes wird dem Architekten Alexander Staubert zugeschrieben.
 
-Das Ingenieurarsenal entstand 1840 bis 1845. Seine Fassade ist zweihundertfünfundsiebzig Meter lang, und der Hof misst etwa zweitausend Quadratmeter. Hier gab es Werkstätten: für Malerei, Tischlerei, Stellmacherei, Drechslerei, Schlosserei, Gießerei und Zeichnen. Hier wurden Waffen und Schanzwerkzeug hergestellt und repariert – Spaten, Hacken, alles, womit man Gräben aushebt. Rampen wurden gebaut, damit Wagen bis in den zweiten Stock fahren konnten.
+Das Ingenieurarsenal entstand in den 1840er-Jahren, um 1844. Seine Fassade ist zweihundertfünfundsiebzig Meter lang, und der Hof misst etwa zweitausend Quadratmeter. Hier gab es Werkstätten: für Malerei, Tischlerei, Stellmacherei, Drechslerei, Schlosserei, Gießerei und Zeichnen. Hier wurden Waffen und Schanzwerkzeug hergestellt und repariert – Spaten, Hacken, alles, womit man Gräben aushebt. Rampen wurden gebaut, damit Wagen bis in den zweiten Stock fahren konnten.
 
 In sowjetischer Zeit lagen hier die Lehrwerkstätten der Fliegerschule. Und nach 1993 stand das Gebäude fast dreißig Jahre leer und verfiel.
 

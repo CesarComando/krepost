@@ -275,7 +275,7 @@ Now walk through the gate into the fortress and go straight along Nikolaja Stree
     {
       n: 6, id: 'proviant', title: 'Провиантский магазин и «Призрак крепости»', caption: 'Nikolaja 9 · самый большой склад крепости · белый конь',
       pos: [55.884164, 26.494753], // примерно, по OSM (20.11.2026)
-      spot: null, group: 'Улицы и здания', audio: { ru: 'audio/ru/06.mp3', en: 'audio/en/06.mp3', lv: 'audio/lv/06.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
+      spot: null, group: 'Улицы и здания', audio: { ru: 'audio/ru/06.mp3', en: 'audio/en/06.mp3', lv: 'audio/lv/06.mp3' }, // 19.12.2026: даты поправлены по книге (аудит 18.12); 20.12.2026: запись обновлена
       text: `Крепость должна была выдержать долгую осаду. А для этого нужно много еды. Перед вами самый большой склад крепости — Провиантский магазин.
 
 Его построили между 1827 и 1837 годами, вероятно, по проекту того же Штауберта. Здесь двадцать одна секция с отдельными входами. Внутри помещалось около шести тысяч трёхсот тонн муки, хлеба, сыра и солонины. Была даже своя мукомольня. Своды делали кирпичными и толстыми — чтобы выдержали бомбы. А под полом шли вентиляционные каналы, чтобы зерно не гнило.
@@ -309,7 +309,7 @@ Continue along Nikolaja Street to Komandanta Street. Look for a large, light thr
     {
       n: 7, id: 'komendant', title: 'Комендантский дом', caption: 'Komandanta 7 · путевой дворец · доска Кюхельбекеру',
       pos: [55.88577, 26.494324], // примерно, по OSM (20.11.2026)
-      spot: 's423', group: 'Комендантский дом', audio: { ru: 'audio/ru/07.mp3', en: 'audio/en/07.mp3', lv: 'audio/lv/07.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
+      spot: 's423', group: 'Комендантский дом', audio: { ru: 'audio/ru/07.mp3', en: 'audio/en/07.mp3', lv: 'audio/lv/07.mp3' }, // 19.12.2026: даты поправлены по книге (аудит 18.12); 20.12.2026: запись обновлена
       text: `У этого дома — история о дружбе, которую не смогла разрушить даже тюрьма.
 
 Перед вами дом коменданта крепости. Его построили в 1815 году; проект приписывают Александру Штауберту. Здесь работало комендантское управление. А когда через крепость пошёл тракт из Петербурга в Европу, на третьем этаже устроили путевой дворец — комнаты для царской семьи. Здесь останавливались Александр Первый, Николай Первый, Александр Второй. Николай Первый бывал в крепости очень часто: с 1833 по 1852 год он осматривал стройку больше десяти раз.
@@ -324,7 +324,7 @@ Continue along Nikolaja Street to Komandanta Street. Look for a large, light thr
       texts: {
         lv: `Šim namam ir stāsts par draudzību, ko nespēja sagraut pat cietums.
 
-Jūsu priekšā ir cietokšņa komandanta nams. To uzcēla 1815. gadā; projektu piedēvē Aleksandram Štaubertam. Šeit strādāja komandantūra. Bet, kad caur cietoksni sāka iet lielceļš no Pēterburgas uz Eiropu, trešajā stāvā ierīkoja ceļa pili — istabas cara ģimenei. Šeit apmetās Aleksandrs Pirmais, Nikolajs Pirmais, Aleksandrs Otrais. Nikolajs Pirmais cietoksnī brauca ļoti bieži: no 1833. līdz 1852. gadam viņš būvdarbus apskatīja vairāk nekā desmit reizes.
+Jūsu priekšā ir cietokšņa komandanta nams. To uzcēla 1815. gadā; projekta autors, domājams, ir Aleksandrs Štauberts. Šeit strādāja komandantūra. Bet, kad caur cietoksni sāka iet lielceļš no Pēterburgas uz Eiropu, trešajā stāvā ierīkoja ceļa pili — istabas cara ģimenei. Šeit apmetās Aleksandrs Pirmais, Nikolajs Pirmais, Aleksandrs Otrais. Nikolajs Pirmais cietoksnī brauca ļoti bieži: no 1833. līdz 1852. gadam viņš būvdarbus apskatīja vairāk nekā desmit reizes.
 
 Pie sienas ir piemiņas plāksne dzejniekam Vilhelmam Kīhelbekeram. Viņš mācījās Carskoje Selo licejā kopā ar Puškinu un bija viņa tuvs draugs. 1825. gada decembrī Kīhelbekers kopā ar dekabristiem izgāja Senāta laukumā. Viņam piesprieda ilgu ieslodzījumu, un no 1827. līdz 1831. gadam viņš sēdēja Dinaburgas cietoksnī. Kur tieši — nav zināms: plāksni 1975. gadā piestiprināja nosacīti.
 
@@ -430,10 +430,10 @@ Now walk along Imperatora Street to the north-east, to the Engineering Arsenal. 
     {
       n: 10, id: 'inzhener', title: 'Инженерный арсенал', caption: 'Imperatora 8 · центр техники и промышленного дизайна',
       pos: [55.88568, 26.498723], // примерно, по OSM (20.11.2026)
-      spot: 's347', group: 'Инженерный арсенал', audio: { ru: 'audio/ru/10.mp3', en: 'audio/en/10.mp3', lv: 'audio/lv/10.mp3' }, audioOld: true, // 19.12.2026: даты поправлены по книге (аудит 18.12), запись старая
-      text: `Это последнее здание, которое построил в крепости архитектор Александр Штауберт.
+      spot: 's347', group: 'Инженерный арсенал', audio: { ru: 'audio/ru/10.mp3', en: 'audio/en/10.mp3', lv: 'audio/lv/10.mp3' }, // 19.12.2026: даты поправлены по книге (аудит 18.12); 20.12.2026: запись обновлена
+      text: `Проект этого здания приписывают архитектору Александру Штауберту.
 
-Инженерный арсенал возвели в 1840–1845 годах. Фасад тянется на двести семьдесят пять метров, а двор — около двух тысяч квадратных метров. Здесь были мастерские: малярная, столярная, колёсная, токарная, слесарная, литейная, чертёжная. Здесь делали и чинили оружие и шанцевый инструмент — лопаты, кирки, всё, чем копают окопы. Чтобы возы могли подниматься на второй этаж, построили пандусы.
+Инженерный арсенал построили в 1840-х годах, около 1844 года. Фасад тянется на двести семьдесят пять метров, а двор — около двух тысяч квадратных метров. Здесь были мастерские: малярная, столярная, колёсная, токарная, слесарная, литейная, чертёжная. Здесь делали и чинили оружие и шанцевый инструмент — лопаты, кирки, всё, чем копают окопы. Чтобы возы могли подниматься на второй этаж, построили пандусы.
 
 В советское время здесь были учебные мастерские авиационного училища. А после 1993 года здание почти тридцать лет стояло пустым и разрушалось.
 
@@ -441,18 +441,18 @@ Now walk along Imperatora Street to the north-east, to the Engineering Arsenal. 
 
 Совсем рядом — Александровские ворота. Идите к валу, на улицу Оду.`,
       texts: {
-        lv: `Šī ir pēdējā ēka, ko cietoksnī uzcēla arhitekts Aleksandrs Štauberts.
+        lv: `Šīs ēkas projekta autors, domājams, ir arhitekts Aleksandrs Štauberts.
 
-Inženieru arsenālu uzcēla 1840.–1845. gadā. Fasāde stiepjas divsimt septiņdesmit piecus metrus, bet pagalms ir ap divi tūkstoši kvadrātmetru. Šeit bija darbnīcas: krāsotāju, galdnieku, riteņu, virpotāju, atslēdznieku, lietuve un rasētava. Šeit izgatavoja un labo ieročus un ierakšanās rīkus — lāpstas, cērtes, visu, ar ko rok tranšejas. Lai rati varētu uzbraukt otrajā stāvā, izbūvēja uzbrauktuves.
+Inženieru arsenālu uzcēla 19. gadsimta četrdesmitajos gados, ap 1844. gadu. Fasāde stiepjas divsimt septiņdesmit piecus metrus, bet pagalms ir ap divi tūkstoši kvadrātmetru. Šeit bija darbnīcas: krāsotāju, galdnieku, riteņu, virpotāju, atslēdznieku, lietuve un rasētava. Šeit izgatavoja un laboja ieročus un ierakšanās rīkus — lāpstas, cērtes, visu, ar ko rok tranšejas. Lai rati varētu uzbraukt otrajā stāvā, izbūvēja uzbrauktuves.
 
 Padomju laikā šeit bija aviācijas skolas mācību darbnīcas. Bet pēc 1993. gada ēka gandrīz trīsdesmit gadu stāvēja tukša un bruka.
 
 2021.–2023. gadā rietumu spārnu restaurēja. Tagad šeit ir tehnikas un industriālā dizaina centrs — ar eksponātiem, kurus drīkst aizskart.
 
 Pavisam tuvu ir Aleksandra vārti. Ejiet uz valņa pusi.`,
-        en: `This is the last building that the architect Alexander Staubert built in the fortress.
+        en: `The design of this building is attributed to the architect Alexander Staubert.
 
-The Engineering Arsenal was built in 1840 to 1845. Its facade stretches for two hundred and seventy-five metres, and the courtyard covers about two thousand square metres. There were workshops here: for painting, joinery, wheel-making, turning, metalwork, casting and drafting. Weapons and entrenching tools were made and repaired here — spades, picks, everything used to dig trenches. Ramps were built so that carts could go up to the second floor.
+The Engineering Arsenal was built in the 1840s, around 1844. Its facade stretches for two hundred and seventy-five metres, and the courtyard covers about two thousand square metres. There were workshops here: for painting, joinery, wheel-making, turning, metalwork, casting and drafting. Weapons and entrenching tools were made and repaired here — spades, picks, everything used to dig trenches. Ramps were built so that carts could go up to the second floor.
 
 In Soviet times the training workshops of the aviation school were here. And after 1993 the building stood empty and decaying for almost thirty years.
 
@@ -547,7 +547,7 @@ Now go down along the rampart to the south, towards the river. After about four 
 
 1920. gada 9. aprīlī Daugavpilī ieradās dzejnieks Rainis un dzejniece Aspazija. Četrpadsmit gadus viņi bija nodzīvojuši trimdā Šveicē un tagad atgriezās brīvajā Latvijā. Pilsēta viņus sagaidīja svinīgi. Dienā viņi pastaigājās pa cietoksni, bet vakarā aizbrauca uz Rīgu, kur viņus gaidīja tūkstošiem cilvēku.
 
-Fotogrāfs Vilis Ridzenieks nofotografēja Raini atpūšamies zem veca koka pie vaļņa. Vairāk nekā simt gadu neviens nezināja, kur tieši tas bija. Bet 2026. gada novembrī cietokšņa iedzīvotājs — šī projekta autors — salīdzināja veco uzņēmumu ar apvidu — tālumā tas pats tērauda tilts pār Daugavu — un atrada šo vietu. No koka palicis tikai nozāģēts celms. Bet gar valni joprojām vijas taciņa. Iespējams, pa to staigāja arī pirms simt gadiem.
+Fotogrāfs Vilis Ridzenieks nofotografēja Raini atpūšamies zem veca koka pie vaļņa. Vairāk nekā simt gadu neviens nezināja, kur tieši tas bija. Bet 2026. gada novembrī cietokšņa iedzīvotājs — šī projekta autors — salīdzināja veco ainu ar apvidu — tālumā tas pats tērauda tilts pār Daugavu — un atrada šo vietu. No koka palicis tikai nozāģēts celms. Bet gar valni joprojām vijas taciņa. Iespējams, pa to staigāja arī pirms simt gadiem.
 
 Arī Raiņa bērnība saistīta ar šo novadu: netālu no Daugavpils, Berķenelē, stāv māja, kur dzīvoja viņa ģimene, — šodien tā ir piemiņas vieta. Tāpēc viņam šī pastaiga bija gandrīz atgriešanās mājās.
 

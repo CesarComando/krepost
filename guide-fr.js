@@ -126,9 +126,9 @@ Aujourd'hui, le bâtiment est vide. Il existe l'idée d'y créer un musée de la
 
 Marchez maintenant par la rue Imperatora vers le nord-est, jusqu'à l'Arsenal du génie. C'est un immense bâtiment dont la longue façade mesure près de trois cents mètres.`,
 
-`C'est le dernier bâtiment que l'architecte Alexandre Staubert a construit dans la forteresse.
+`Le projet de ce bâtiment est attribué à l'architecte Alexandre Staubert.
 
-L'Arsenal du génie fut construit de 1840 à 1845. Sa façade s'étend sur deux cent soixante-quinze mètres, et sa cour couvre environ deux mille mètres carrés. Il y avait des ateliers : peinture, menuiserie, charronnage, tournage, serrurerie, fonderie et dessin. On y fabriquait et réparait des armes et des outils de terrassement — pelles, pioches, tout ce qui sert à creuser des tranchées. Des rampes furent construites pour que les charrettes puissent monter au premier étage.
+L'Arsenal du génie fut construit dans les années 1840, vers 1844. Sa façade s'étend sur deux cent soixante-quinze mètres, et sa cour couvre environ deux mille mètres carrés. Il y avait des ateliers : peinture, menuiserie, charronnage, tournage, serrurerie, fonderie et dessin. On y fabriquait et réparait des armes et des outils de terrassement — pelles, pioches, tout ce qui sert à creuser des tranchées. Des rampes furent construites pour que les charrettes puissent monter au premier étage.
 
 À l'époque soviétique, il y avait ici les ateliers d'instruction de l'école d'aviation. Et après 1993, le bâtiment resta vide et se dégrada pendant près de trente ans.
 

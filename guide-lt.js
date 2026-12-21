@@ -126,9 +126,9 @@ Latvijos laikotarpiu tai buvo Latvijos kariuomenės karo ligoninė. 1928 metais 
 
 Dabar eikite Imperatoriaus gatve į šiaurės rytus, prie Inžinerinio arsenalo. Tai milžiniškas pastatas su beveik trijų šimtų metrų ilgio fasadu.`,
 
-`Tai paskutinis pastatas, kurį tvirtovėje pastatė architektas Aleksandras Štaubertas.
+`Šio pastato projektas priskiriamas architektui Aleksandrui Štaubertui.
 
-Inžinerinis arsenalas pastatytas 1840–1845 metais. Jo fasadas driekiasi du šimtus septyniasdešimt penkis metrus, o kiemas užima apie du tūkstančius kvadratinių metrų. Čia veikė dirbtuvės: dažymo, staliaus, ratų, tekinimo, šaltkalvių, liejimo ir braižymo. Čia gaminti ir taisyti ginklai bei įtvirtinimų įrankiai – kastuvai, kirtikliai, viskas, kuo kasami apkasai. Buvo įrengtos rampos, kad vežimai galėtų užvažiuoti į antrą aukštą.
+Inžinerinis arsenalas pastatytas XIX a. penktajame dešimtmetyje, apie 1844 metus. Jo fasadas driekiasi du šimtus septyniasdešimt penkis metrus, o kiemas užima apie du tūkstančius kvadratinių metrų. Čia veikė dirbtuvės: dažymo, staliaus, ratų, tekinimo, šaltkalvių, liejimo ir braižymo. Čia gaminti ir taisyti ginklai bei įtvirtinimų įrankiai – kastuvai, kirtikliai, viskas, kuo kasami apkasai. Buvo įrengtos rampos, kad vežimai galėtų užvažiuoti į antrą aukštą.
 
 Sovietmečiu čia buvo aviacijos mokyklos mokomosios dirbtuvės. O po 1993 metų pastatas beveik trisdešimt metų stovėjo tuščias ir iro.
 

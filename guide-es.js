@@ -126,9 +126,9 @@ Hoy el edificio está vacío. Existe la idea de crear aquí un museo de medicina
 
 Ahora camine por la calle Imperatora hacia el noreste, hasta el Arsenal de ingenieros. Es un edificio enorme con una larga fachada de casi trescientos metros.`,
 
-`Es el último edificio que el arquitecto Alexander Staubert construyó en la fortaleza.
+`El proyecto de este edificio se atribuye al arquitecto Alexander Staubert.
 
-El Arsenal de ingenieros se construyó entre 1840 y 1845. Su fachada se extiende doscientos setenta y cinco metros, y el patio ocupa unos dos mil metros cuadrados. Había talleres de pintura, carpintería, carretería, tornería, cerrajería, fundición y dibujo. Aquí se fabricaban y reparaban armas y herramientas de zapa: palas, picos, todo lo que sirve para cavar trincheras. Se construyeron rampas para que los carros pudieran subir a la planta superior.
+El Arsenal de ingenieros se construyó en la década de 1840, hacia 1844. Su fachada se extiende doscientos setenta y cinco metros, y el patio ocupa unos dos mil metros cuadrados. Había talleres de pintura, carpintería, carretería, tornería, cerrajería, fundición y dibujo. Aquí se fabricaban y reparaban armas y herramientas de zapa: palas, picos, todo lo que sirve para cavar trincheras. Se construyeron rampas para que los carros pudieran subir a la planta superior.
 
 En la época soviética aquí estaban los talleres de prácticas de la escuela de aviación. Y después de 1993 el edificio estuvo casi treinta años vacío y deteriorándose.
 

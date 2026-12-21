@@ -126,9 +126,9 @@ Oggi l'edificio è vuoto. C'è l'idea di farne un museo della medicina militare,
 
 Ora camminate per via Imperatora verso nord-est, fino all'Arsenale del genio. È un edificio enorme con una lunga facciata di quasi trecento metri.`,
 
-`È l'ultimo edificio che l'architetto Alexander Staubert costruì nella fortezza.
+`Il progetto di questo edificio è attribuito all'architetto Alexander Staubert.
 
-L'Arsenale del genio fu costruito tra il 1840 e il 1845. La sua facciata si estende per duecentosettantacinque metri e il cortile occupa circa duemila metri quadrati. C'erano officine: di verniciatura, falegnameria, carradoria, tornitura, fabbro, fonderia e disegno. Qui si fabbricavano e riparavano armi e attrezzi da trincea — vanghe, picconi, tutto ciò che serve a scavare trincee. Furono costruite rampe perché i carri potessero salire al piano superiore.
+L'Arsenale del genio fu costruito negli anni Quaranta dell'Ottocento, intorno al 1844. La sua facciata si estende per duecentosettantacinque metri e il cortile occupa circa duemila metri quadrati. C'erano officine: di verniciatura, falegnameria, carradoria, tornitura, fabbro, fonderia e disegno. Qui si fabbricavano e riparavano armi e attrezzi da trincea — vanghe, picconi, tutto ciò che serve a scavare trincee. Furono costruite rampe perché i carri potessero salire al piano superiore.
 
 In epoca sovietica qui c'erano le officine didattiche della scuola di aviazione. E dopo il 1993 l'edificio restò vuoto e in rovina per quasi trent'anni.
 
