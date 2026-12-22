@@ -17,12 +17,47 @@ const L13={
  objects:['Объекты и легенды','Objekti un leģendas','Sites and legends','Objekte und Legenden','Obiekty i legendy','Objektai ir legendos','Lieux et légendes','Lugares y leyendas','Objektid ja legendid','Objekty a legendy','Luoghi e leggende','建筑与传说','المعالم والأساطير'],
  themes:['Отдельные истории','Atsevišķi stāsti','Stories','Einzelne Geschichten','Osobne historie','Atskiros istorijos','Histoires','Historias','Lood','Samostatné příběhy','Storie','专题故事','قصص منفصلة']
 }
+// Качество видео. При медленной связи экономим трафик и не загружаем галерею обложек.
+const qualityMenu=document.createElement('select')
+qualityMenu.id='quality'
+qualityMenu.innerHTML='<option value="auto">Auto</option><option value="sd">288p</option><option value="hd">HD 720p</option>'
+$('meta').append(qualityMenu)
+const qualityLabels=['Качество видео','Video kvalitāte','Video quality','Videoqualität','Jakość wideo','Vaizdo kokybė','Qualité vidéo','Calidad del vídeo','Video kvaliteet','Kvalita videa','Qualità video','视频画质','جودة الفيديو']
+const autoLabels=['Авто','Auto','Auto','Auto','Auto','Auto','Auto','Auto','Auto','Auto','Auto','自动','تلقائي']
+let quality='auto',low=false,mobile=false,stallTimer=0,unavailable=-1
+try{const q=localStorage.getItem('krepost.quality');if(q==='sd'||q==='hd')quality=q}catch{}
+function slowNet(){
+ const c=navigator.connection
+ if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)||c.downlink>0&&c.downlink<6.5))return true
+ // Оценка по фактически загруженному каталогу, в том числе в браузерах без Network Information API.
+ const entry=performance.getEntriesByName(new URL('episodes.js',location.href).href)[0]
+ return !!entry&&entry.transferSize>100000&&entry.responseEnd-entry.responseStart>1800
+}
+function useMobile(j){return unavailable!==j&&(quality==='sd'||quality==='auto'&&(low||slowNet()))}
+function displayQuality(){
+ retryButton.textContent=['Повторить','Mēģināt vēlreiz','Retry','Erneut versuchen','Spróbuj ponownie','Bandyti dar kartą','Réessayer','Reintentar','Proovi uuesti','Zkusit znovu','Riprova','重试','إعادة المحاولة'][l]
+ qualityMenu.value=quality
+ qualityMenu.setAttribute('aria-label',qualityLabels[l])
+ qualityMenu.options[0].textContent=autoLabels[l]+' · '+(mobile?'288p':'HD')
+}
+function watch(){
+ if(stallTimer||quality!=='auto'||mobile||unavailable===i||!want)return
+ const id=requestId
+ stallTimer=setTimeout(()=>{
+  stallTimer=0
+  if(id!==requestId||v.paused||!want||v.ended||quality!=='auto'||mobile||v.readyState>=3&&!v.seeking)return
+  low=true;retry=0;load(i,true,pos,true)
+ },4500)
+}
+function stopWatch(){clearTimeout(stallTimer);stallTimer=0}
 const tr=k=>L13[k][l]
 const GROUPS=[['chron',1,10],['guide',11,12],['objects',13,14],['themes',15,19]]
 // Годы серии: только у хроники (1–10) и отдельных историй (15–19). У 11–14 номера остановок и объектов — это не годы
 function span(s){if(s.i>=11&&s.i<=14)return null;const m=String(s.years).match(/(\d{4})\s*[–-]\s*(\d{4})/);return m?[+m[1],+m[2]]:null}
 function byYear(y){const hit=series.filter(s=>{const r=span(s);return r&&y>=r[0]&&y<=r[1]});return hit.filter(s=>s.i<=10).concat(hit.filter(s=>s.i>10))}
 function ui(){
+ displayQuality()
+ const compact=useMobile(i)
  document.documentElement.lang=codes[l];$('lang').value=codes[l]
  txt('stat',t('19 СЕРИЙ','19 SĒRIJAS','19 EPISODES')+'   /   1:47:38')
  txt('cl',t('Субтитры','Subtitri','Subtitles'));txt('al',t('Автопереход','Automātiski','Autoplay'))
@@ -38,7 +73,7 @@ function ui(){
  $('list').replaceChildren()
  GROUPS.forEach(([key,a,b])=>{
   const h=document.createElement('h3');h.className='grp';h.textContent=tr(key)+'  ·  '+a+'–'+b;$('list').append(h)
-  series.filter(s=>s.i>=a&&s.i<=b).forEach(s=>{const j=series.indexOf(s);let btn=document.createElement('button');btn.innerHTML='<img alt="" src="'+s.i+'.jpg"><span><small>'+String(s.i).padStart(2,'0')+'　'+s.years+'　·　'+fmt(Math.round(s.duration))+'</small></span>';btn.lastChild.append(s.name[l]);btn.onclick=()=>load(j,true);$('list').append(btn)})
+  series.filter(s=>s.i>=a&&s.i<=b).forEach(s=>{const j=series.indexOf(s);let btn=document.createElement('button');btn.innerHTML=(compact?'':'<img alt="" loading="lazy" decoding="async" fetchpriority="low" src="'+s.i+'.jpg">')+'<span style="grid-column:span '+(compact?2:1)+'"><small>'+String(s.i).padStart(2,'0')+'　'+s.years+'　·　'+fmt(Math.round(s.duration))+'</small></span>';btn.lastChild.append(s.name[l]);btn.onclick=()=>load(j,true);$('list').append(btn)})
  })
  findYear()
  $('album').replaceChildren()
@@ -93,7 +128,7 @@ function language(){
  $('next').textContent=i===series.length-1?t('С начала','Sākt no jauna','Restart'):t('Далее ›','Tālāk ›','Next ›')
  $('prev').disabled=!i;$('list').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))
  $('script').replaceChildren()
- rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{pos=a+.15;if(v.readyState>=1)v.currentTime=pos;start();v.scrollIntoView({block:'center'})};$('script').append(btn)})
+ rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{cancelRecovery();recoveries=0;v.onseeked=null;pos=a+.15;if(v.readyState>=1)v.currentTime=pos;start();v.scrollIntoView({block:'center'})};$('script').append(btn)})
  if(!manual)manual=v.addTextTrack('subtitles','Dinaburga')
  manual.mode='hidden';for(let c of Array.from(manual.cues||[]))manual.removeCue(c)
  for(let [a,b,x] of s.tracks[l])manual.addCue(new VTTCue(a,b,x))
@@ -104,22 +139,96 @@ function language(){
 function start(){
  want=true
  const id=requestId
+ watch()
  v.play().catch(e=>{if(id===requestId&&e.name==='NotAllowedError')want=false})
+ checkTraffic()
 }
-let requestId=0
+// При зависшем запросе ждём именно отсутствия данных. Медленно идущую загрузку не прерываем.
+let requestId=0,recoveryTimer=0,recoveries=0
+const retryButton=document.createElement('button')
+retryButton.hidden=true
+$('meta').append(retryButton)
+function cancelRecovery(){
+ clearTimeout(recoveryTimer);recoveryTimer=0;retryButton.hidden=true
+}
+function waitingForData(){
+ return want&&!v.paused&&!v.ended&&(v.seeking||v.readyState<3)
+}
+function recover(){
+ cancelRecovery()
+ if(!waitingForData()||navigator.onLine===false)return
+ if(recoveries>=2){retryButton.hidden=false;return}
+ recoveries++
+ load(i,true,pos,true)
+}
+function checkTraffic(){
+ if(!waitingForData()||recoveryTimer||!retryButton.hidden)return
+ recoveryTimer=setTimeout(recover,recoveries?18000:11000)
+}
+retryButton.onclick=()=>{recoveries=0;recover()}
+v.addEventListener('progress',()=>{
+ if(recoveryTimer||!retryButton.hidden){cancelRecovery();checkTraffic()}
+})
+v.addEventListener('waiting',checkTraffic)
+v.addEventListener('stalled',checkTraffic)
+v.addEventListener('seeking',checkTraffic)
+v.addEventListener('play',checkTraffic)
+window.addEventListener('online',()=>{if(waitingForData())recover()})
 function load(j,play,time=0,again=false){
- requestId++;if(!again)retry=0
- i=j;pos=time;want=!!play;v.pause();v.poster=(i+1)+'.jpg';v.src=VIDEO_BASE+(i+1)+'.mp4'
- v.onloadedmetadata=()=>{if(pos>0&&pos<v.duration-1)v.currentTime=pos;language()}
+ // При клике по уже выбранной серии используем загружаемый файл и его буфер.
+ if(!again&&play&&i===j&&v.src&&!v.error&&mobile===useMobile(j)){
+  cancelRecovery();recoveries=0;v.onseeked=null;pos=0
+  if(v.readyState>=1&&v.currentTime>0)v.currentTime=0
+  start();window.scrollTo(0,0);return
+ }
+ requestId++;stopWatch();cancelRecovery()
+ if(!again){retry=0;unavailable=-1;recoveries=0}
+ i=j;pos=time;want=!!play;v.pause()
+ mobile=useMobile(i);displayQuality()
+ if(mobile){
+  v.removeAttribute('poster')
+  $('list').querySelectorAll('img').forEach(img=>{img.nextElementSibling.style.gridColumn='span 2';img.remove()})
+ }else v.poster=(i+1)+'.jpg'
+ v.src=VIDEO_BASE+(i+1)+(mobile?'-mobile':'')+'.mp4'
+ v.onseeked=null
+ v.onloadedmetadata=()=>{
+  const at=pos
+  if(at>0&&at<v.duration-1){
+   // WebKit иногда сообщает об успешном переходе, но оставляет видео в самом начале.
+   // Один раз повторяем переход с исходной позиции. Новый выбор сцены отменяет повтор.
+   v.onseeked=()=>{
+    v.onseeked=null
+    if(at>1&&v.currentTime<.2&&!v.error){pos=at;v.currentTime=at}
+   }
+   v.currentTime=at
+  }
+  language()
+ }
  language();if(play){start();if(!again)window.scrollTo(0,0)}
 }
 // Ссылка на видео в хранилище подписана на несколько минут: если она устарела во время долгой паузы
 // или перемотки, берём свежую и продолжаем с той же секунды и в том же состоянии (играет / пауза)
-v.addEventListener('play',()=>{if(!v.paused)want=true})
-v.addEventListener('playing',()=>{retry=0})
-v.addEventListener('pause',()=>{if(v.paused&&!v.error)want=false})
+v.addEventListener('play',()=>{if(!v.paused){want=true;watch()}})
+v.addEventListener('waiting',watch)
+v.addEventListener('seeking',watch)
+v.addEventListener('playing',()=>{retry=0;stopWatch();cancelRecovery();recoveries=0})
+v.addEventListener('pause',()=>{if(v.paused&&!v.error){want=false;stopWatch();cancelRecovery();recoveries=0}})
 v.addEventListener('seeking',()=>{if(v.readyState>=1&&!v.error)pos=v.currentTime})
-v.addEventListener('error',()=>{if(!v.error||retry++>=3)return;const go=want||!v.paused;load(i,go,pos,true)})
+v.addEventListener('error',()=>{
+ if(!v.error||retry++>=3)return
+ if(mobile&&retry>=2){
+  unavailable=i
+  if(quality==='sd')quality='auto'
+ }else if(!mobile&&quality==='auto'&&unavailable!==i)low=true
+ load(i,want||!v.paused,pos,true)
+})
+qualityMenu.onchange=()=>{
+ const go=!v.paused&&!v.ended,at=v.readyState>=1?v.currentTime:pos
+ recoveries=0;quality=qualityMenu.value;low=false;unavailable=-1
+ try{localStorage.setItem('krepost.quality',quality)}catch{}
+ if(useMobile(i)!==mobile){retry=0;load(i,go,at,true)}
+ else displayQuality()
+}
 $('lang').onchange=()=>{l=$('lang').selectedIndex;ui();language();if($('at').parentNode.open)gallery()}
 $('cc').onchange=()=>{$('caption').hidden=!$('cc').checked;fullscreen()}
 function fullscreen(){manual.mode=$('cc').checked&&(document.fullscreenElement||document.webkitFullscreenElement||v.webkitDisplayingFullscreen)?'showing':'hidden'}
