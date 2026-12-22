@@ -1,5 +1,7 @@
 const $=id=>document.getElementById(id),v=$('film'),codes=["ru", "lv", "en", "de", "pl", "lt", "fr", "es", "et", "cs", "it", "zh", "ar"],fmt=t=>Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2),params=new URLSearchParams(location.search)
-// Видео серий лежат в релизе GitHub (файлы больше 100 МБ не помещаются в GitHub Pages); заставка и обложки — рядом
+// Мобильное видео загружается с сайта. В релизе хранятся оригиналы и резервные копии 288p.
+const MOBILE_BASE=new URL('mobile-v1/',location.href).href
+let backup=false,receivedData=false
 const VIDEO_BASE='https://github.com/CesarComando/krepost/releases/download/film-19/'
 let pref,save={}
 try{pref=JSON.parse(localStorage.getItem('krepost.lang'));save=JSON.parse(localStorage.getItem('dinaburga-live-19'))||{}}catch{}
@@ -159,14 +161,19 @@ function recover(){
  if(!waitingForData()||navigator.onLine===false)return
  if(recoveries>=2){retryButton.hidden=false;return}
  recoveries++
+ if(mobile)backup=!backup
  load(i,true,pos,true)
 }
 function checkTraffic(){
  if(!waitingForData()||recoveryTimer||!retryButton.hidden)return
- recoveryTimer=setTimeout(recover,recoveries?18000:11000)
+ // На старте не ждём двух длинных тайм-аутов одного хоста.
+ // Пока байты поступают, progress продлевает ожидание.
+ const delay=mobile&&!backup ? (receivedData||v.readyState>0 ? 5000 : 3800) : 6500
+ recoveryTimer=setTimeout(recover,delay)
 }
 retryButton.onclick=()=>{recoveries=0;recover()}
 v.addEventListener('progress',()=>{
+ receivedData=true
  if(recoveryTimer||!retryButton.hidden){cancelRecovery();checkTraffic()}
 })
 v.addEventListener('waiting',checkTraffic)
@@ -181,15 +188,15 @@ function load(j,play,time=0,again=false){
   if(v.readyState>=1&&v.currentTime>0)v.currentTime=0
   start();window.scrollTo(0,0);return
  }
- requestId++;stopWatch();cancelRecovery()
- if(!again){retry=0;unavailable=-1;recoveries=0}
+ requestId++;stopWatch();cancelRecovery();receivedData=false
+ if(!again){retry=0;unavailable=-1;recoveries=0;backup=false}
  i=j;pos=time;want=!!play;v.pause()
  mobile=useMobile(i);displayQuality()
  if(mobile){
   v.removeAttribute('poster')
   $('list').querySelectorAll('img').forEach(img=>{img.nextElementSibling.style.gridColumn='span 2';img.remove()})
  }else v.poster=(i+1)+'.jpg'
- v.src=VIDEO_BASE+(i+1)+(mobile?'-mobile':'')+'.mp4'
+ v.src=(mobile&&!backup?MOBILE_BASE:VIDEO_BASE)+(i+1)+(mobile?'-mobile':'')+'.mp4'
  v.onseeked=null
  v.onloadedmetadata=()=>{
   const at=pos
@@ -216,7 +223,8 @@ v.addEventListener('pause',()=>{if(v.paused&&!v.error){want=false;stopWatch();ca
 v.addEventListener('seeking',()=>{if(v.readyState>=1&&!v.error)pos=v.currentTime})
 v.addEventListener('error',()=>{
  if(!v.error||retry++>=3)return
- if(mobile&&retry>=2){
+ if(mobile&&retry===1)backup=!backup
+ else if(mobile&&retry>=2){
   unavailable=i
   if(quality==='sd')quality='auto'
  }else if(!mobile&&quality==='auto'&&unavailable!==i)low=true
@@ -226,7 +234,7 @@ qualityMenu.onchange=()=>{
  const go=!v.paused&&!v.ended,at=v.readyState>=1?v.currentTime:pos
  recoveries=0;quality=qualityMenu.value;low=false;unavailable=-1
  try{localStorage.setItem('krepost.quality',quality)}catch{}
- if(useMobile(i)!==mobile){retry=0;load(i,go,at,true)}
+ if(useMobile(i)!==mobile){retry=0;backup=false;load(i,go,at,true)}
  else displayQuality()
 }
 $('lang').onchange=()=>{l=$('lang').selectedIndex;ui();language();if($('at').parentNode.open)gallery()}
