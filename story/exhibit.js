@@ -621,6 +621,7 @@ async function syncExhibit() {
   translateExhibit(root);
   labelExhibit(root);
   buildAppTiles(root);
+  window.dinaViews?.exhibit(root);
   portalIn(root);
   addLangPicker(root);
   // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
@@ -710,14 +711,6 @@ root.addEventListener('click', event => {
   scrollToChapter(true);
 });
 
-/* 17.12.2026, автор проекта: старой главной больше нет — приложение, вернувшись на «главную», открывает «Историю» (index.html queueStoryHome). */
-window.__storyHome = () => {
-  if (mounted || isExhibitUrl()) return;
-  const url = appUrl();
-  url.searchParams.set('view', 'story');
-  history.replaceState(null, '', url);
-  syncExhibit();
-};
 window.addEventListener('popstate', syncExhibit);
 syncExhibit();
 })();

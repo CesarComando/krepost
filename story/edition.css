@@ -229,3 +229,34 @@ html[dir="rtl"] #hero #langList {
   right: auto;
   left: 0;
 }
+/* New home and gallery reuse the native toolbar, tabs and dialogs. */
+#list.newEdition[data-page=home]{background:#121918}
+html[data-theme=light] #list.newEdition[data-page=home]{background:#f7f1e5}
+#list.newEdition #hero.edition-hero{display:block;min-height:0;height:auto;padding:env(safe-area-inset-top) 0 0;background:none;border:0;overflow:visible}
+#list.newEdition #hero[hidden]{display:none}
+.newEdition #hero::after,.newEdition #hero::before,.newEdition #heroTop .edition-brand,.newEdition #v2Showcase,.newEdition #dinSeries{display:none!important}
+#list.newEdition #heroTop{position:relative;inset:auto;margin:0;padding:0;border:0;gap:7px;flex-shrink:0}
+#list.newEdition #heroTop button{min-height:38px}
+#list.newEdition #heroTop #langList button{min-height:40px}
+#list.newEdition #heroTop #installTop{width:38px;padding:0;justify-content:center}
+#list.newEdition #installTop span{display:none}
+#list.newEdition[data-page=gal]{background:#f3eee1;color:#272d27}
+#list.newEdition[data-page=cinema]{background:#0e1010}
+#list.newEdition #gal{width:100%;margin:0;--muted:#525848;--accent:#953f2b;--panel:#fffaf1;--bg:#f3eee1;--text:#272d27;--line:#c8bfa9}
+#list.newEdition #gal>:not(:first-child){width:min(88%,1460px);margin-inline:auto}
+#list.newEdition #gal .galGrid{grid-template-columns:repeat(auto-fill,minmax(min(185px,42%),1fr));gap:16px}
+#list.newEdition #gal .galJump{background:#f3eee1}
+#list.newEdition #gal .chip,#list.newEdition #gal .galItem{background:#fffaf1;color:#272d27;border:1px solid #d5ccba;border-radius:5px}
+#list.newEdition #gal .galSec h3,#list.newEdition #gal .gi b{color:#272d27}
+#list.newEdition #gal .gy{color:#953f2b}
+#list.newEdition #home{padding-top:0}
+#list.newEdition[data-page=home] #botNav{background:#121918f5;border-top-color:#e4bb794d}
+html[data-theme=light] #list.newEdition[data-page=home] #botNav{background:#f7f1e5fa}
+@media(min-width:950px){#list.newEdition>#home{width:min(88%,1460px)}}
+@media(max-width:600px){
+ #list.newEdition #heroTop{gap:4px}
+ #list.newEdition #heroTop #langBtn{padding-inline:7px}
+ #list.newEdition #gal .galGrid{gap:10px}
+ #list.newEdition #gal>:not(:first-child){width:90%}
+}
+@media(max-width:374px){#list.newEdition #heroTop #installTop{display:none}}
