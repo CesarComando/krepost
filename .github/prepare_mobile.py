@@ -52,10 +52,21 @@ def prepare(episode):
                 def tracks(p):
                     info = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
                         'stream=codec_name,nb_frames,duration', '-of', 'json', str(p)], timeout=15)
-                    return [(v['codec_name'], v['nb_frames'], round(float(v['duration']), 2))
+                    return [(v['codec_name'], v['nb_frames'], float(v['duration']))
                             for v in json.loads(info)['streams']]
-                if tracks(packed) == tracks(source) and packed.stat().st_size < source.stat().st_size:
+                # Different FFmpeg versions can round the duration of the last AAC packet
+                # differently. Require the exact same compressed streams and frame counts.
+                def streams(p):
+                    return subprocess.check_output(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(p),
+                        '-map', '0:v:0', '-map', '0:a:0', '-c', 'copy', '-f', 'streamhash',
+                        '-hash', 'sha256', '-'], timeout=20)
+                before, after = tracks(source), tracks(packed)
+                valid = len(before) == len(after) == 2 and all(
+                    a[:2] == b[:2] and abs(a[2] - b[2]) < 0.04 for a,b in zip(before, after))
+                if valid and packed.stat().st_size < source.stat().st_size and streams(source) == streams(packed):
                     use = packed
+                else:
+                    print(f'::warning::Using verified source for {name}: {before} vs {after}')
             except (subprocess.SubprocessError, KeyError, ValueError) as e:
                 print(f'::warning::Using verified release bytes for {name}: {e}')
         shutil.copyfile(use, OUT / name)
