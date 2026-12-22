@@ -4,7 +4,8 @@ const VIDEO_BASE='https://github.com/CesarComando/krepost/releases/download/film
 let pref,save={}
 try{pref=JSON.parse(localStorage.getItem('krepost.lang'));save=JSON.parse(localStorage.getItem('dinaburga-live-19'))||{}}catch{}
 let lang=(params.get('lang')||pref||window.LANG||navigator.language||'en').slice(0,2).toLowerCase(),l=codes.includes(lang)?codes.indexOf(lang):2
-let i=0,scene=-1,cue=-1,manual=false,retry=0,playing=false
+// want — зритель хочет, чтобы видео шло; pos — последняя надёжная секунда для повтора после ошибки
+let i=0,scene=-1,cue=-1,manual=false,retry=0,want=false,pos=0
 const t=(...s)=>s[l]??s[2], txt=(id,x)=>$(id).textContent=x
 // Новые подписи — на всех 13 языках (порядок как в codes)
 const L13={
@@ -81,7 +82,9 @@ function sync(){
  $('zoom').onclick=()=>enlarge(...info(key))
  Array.from($('script').children).forEach((b,k)=>b.classList.toggle('on',j===k))
  }
- if(!v.paused&&v.readyState>=2){retry=0;try{localStorage.setItem('dinaburga-live-19',JSON.stringify({i,t:at}))}catch{}}
+ // Запоминаем секунду только когда у видео уже есть данные: во время смены ссылки currentTime временно равен 0
+ if(v.readyState>=1&&!v.error)pos=at
+ if(!v.paused&&v.readyState>=2){try{localStorage.setItem('dinaburga-live-19',JSON.stringify({i,t:at}))}catch{}}
 }
 function language(){
  $('caption').dir=l===12?'rtl':'ltr';scene=-1;cue=-2
@@ -90,22 +93,33 @@ function language(){
  $('next').textContent=i===series.length-1?t('С начала','Sākt no jauna','Restart'):t('Далее ›','Tālāk ›','Next ›')
  $('prev').disabled=!i;$('list').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))
  $('script').replaceChildren()
- rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{v.currentTime=a+.15;v.play().catch(()=>{});v.scrollIntoView({block:'center'})};$('script').append(btn)})
+ rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{pos=a+.15;if(v.readyState>=1)v.currentTime=pos;start();v.scrollIntoView({block:'center'})};$('script').append(btn)})
  if(!manual)manual=v.addTextTrack('subtitles','Dinaburga')
  manual.mode='hidden';for(let c of Array.from(manual.cues||[]))manual.removeCue(c)
  for(let [a,b,x] of s.tracks[l])manual.addCue(new VTTCue(a,b,x))
  fullscreen()
  sync()
 }
-function load(j,play,time=0){
- i=j;v.pause();v.poster=(i+1)+'.jpg';v.src=VIDEO_BASE+(i+1)+'.mp4'
- v.onloadedmetadata=()=>{if(time>0&&time<v.duration-1)v.currentTime=time;language()}
- language();if(play){v.play().catch(()=>{});window.scrollTo(0,0)}
+// Запоминаем нажатие до первого кадра. При ошибке загрузки повтором управляет обработчик error.
+function start(){
+ want=true
+ const id=requestId
+ v.play().catch(e=>{if(id===requestId&&e.name==='NotAllowedError')want=false})
+}
+let requestId=0
+function load(j,play,time=0,again=false){
+ requestId++;if(!again)retry=0
+ i=j;pos=time;want=!!play;v.pause();v.poster=(i+1)+'.jpg';v.src=VIDEO_BASE+(i+1)+'.mp4'
+ v.onloadedmetadata=()=>{if(pos>0&&pos<v.duration-1)v.currentTime=pos;language()}
+ language();if(play){start();if(!again)window.scrollTo(0,0)}
 }
 // Ссылка на видео в хранилище подписана на несколько минут: если она устарела во время долгой паузы
-// или перемотки, берём свежую и продолжаем с той же секунды
-v.addEventListener('playing',()=>playing=true);v.addEventListener('pause',()=>{if(!v.error)playing=false})
-v.addEventListener('error',()=>{if(retry++<3){const at=v.currentTime,go=playing;load(i,false,at);if(go)v.play().catch(()=>{})}})
+// или перемотки, берём свежую и продолжаем с той же секунды и в том же состоянии (играет / пауза)
+v.addEventListener('play',()=>{if(!v.paused)want=true})
+v.addEventListener('playing',()=>{retry=0})
+v.addEventListener('pause',()=>{if(v.paused&&!v.error)want=false})
+v.addEventListener('seeking',()=>{if(v.readyState>=1&&!v.error)pos=v.currentTime})
+v.addEventListener('error',()=>{if(!v.error||retry++>=3)return;const go=want||!v.paused;load(i,go,pos,true)})
 $('lang').onchange=()=>{l=$('lang').selectedIndex;ui();language();if($('at').parentNode.open)gallery()}
 $('cc').onchange=()=>{$('caption').hidden=!$('cc').checked;fullscreen()}
 function fullscreen(){manual.mode=$('cc').checked&&(document.fullscreenElement||document.webkitFullscreenElement||v.webkitDisplayingFullscreen)?'showing':'hidden'}
