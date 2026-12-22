@@ -1,5 +1,5 @@
 (() => {
- // 20.12.2026: сериал «Крепость» (19 серий) — заставка 6,25 с без звука (раз за сеанс) и постоянная кнопка «Смотреть сериал»
+ // Intro plays on demand. Share the existing language and resume logic with the new screens.
  if (window.__dinFilm) return; window.__dinFilm = 1
  const codes=["ru", "lv", "en", "de", "pl", "lt", "fr", "es", "et", "cs", "it", "zh", "ar"]
  const cur=()=>{let x=window.LANG;try{x=x||JSON.parse(localStorage.getItem('krepost.lang'))}catch{}x=String(x||document.documentElement.lang||'en').slice(0,2).toLowerCase();return codes.includes(x)?x:'en'}
@@ -44,21 +44,12 @@
  function storyLink(){
   const panel=document.querySelector('#fortressExhibit .hero-actions')
   if(!panel||panel.querySelector('[data-din-cinema]'))return
-  const a=document.createElement('a');a.className='btn-ghost';a.href=link();a.onclick=fresh;a.textContent='▷ '+tx('watch');a.dataset.dinCinema='1';panel.prepend(a)
+  const a=document.createElement('a');a.className='btn-ghost';a.href='?view=cinema';a.textContent='▷ '+tx('watch');a.dataset.dinCinema='1';panel.prepend(a)
  }
  drawBox()
  // вернулись из плеера кнопкой «Назад» — обновить «Продолжить»
  addEventListener('pageshow',drawBox)
  const exhibit=document.getElementById('fortressExhibit')
  if(exhibit){storyLink();new MutationObserver(storyLink).observe(exhibit,{childList:true,subtree:true})}
- let seen=false
- try{seen=sessionStorage.getItem('dinFilm01')==='1'}catch{}
- // Приложение убирает параметры из адреса раньше, чем запускается этот файл, поэтому смотрим исходный адрес перехода
- let start=location.href;try{start=performance.getEntriesByType('navigation')[0].name||start}catch{}
- const u=new URL(start),params=u.searchParams
- const direct=params.has('spot')||params.has('place')||params.has('obj')||params.has('move')||(params.get('view')&&params.get('view')!=='home')||u.hash||location.hash
- if(!seen&&!direct&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- try{sessionStorage.setItem('dinFilm01','1')}catch{}
- show()
- }
+ window.dinaFilm = {tx, saved, link, show, codes, cur};
 })()

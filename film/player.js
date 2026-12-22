@@ -11,6 +11,20 @@ let i=0,scene=-1,cue=-1,manual=false,retry=0,want=false,pos=0
 const t=(...s)=>s[l]??s[2], txt=(id,x)=>$(id).textContent=x
 // Новые подписи — на всех 13 языках (порядок как в codes)
 const L13={
+ stat:["19 СЕРИЙ","19 SĒRIJAS","19 EPISODES","19 FOLGEN","19 ODCINKÓW","19 SERIJŲ","19 ÉPISODES","19 EPISODIOS","19 OSA","19 DÍLŮ","19 EPISODI","19 集","19 حلقة"],
+ cc:["Субтитры","Subtitri","Subtitles","Untertitel","Napisy","Subtitrai","Sous-titres","Subtítulos","Subtiitrid","Titulky","Sottotitoli","字幕","الترجمة"],
+ auto:["Автопереход","Automātiski","Autoplay","Autoplay","Autoodtwarzanie","Automatinis paleidimas","Lecture auto","Reproducción automática","Automaatesitus","Přehrát automaticky","Riproduzione automatica","自动播放","تشغيل تلقائي"],
+ scene:["Читать и переходить по сценам","Lasīt un izvēlēties ainu","Read and jump to a scene","Lesen und Szene auswählen","Czytaj i wybierz scenę","Skaityti ir pasirinkti sceną","Lire et choisir une scène","Leer y elegir escena","Loe ja vali stseen","Číst a vybrat scénu","Leggi e scegli una scena","阅读并选择场景","اقرأ واختر مشهدًا"],
+ archive:["Фотоархив","Fotoarhīvs","Photo archive","Fotoarchiv","Archiwum zdjęć","Nuotraukų archyvas","Archives photo","Archivo fotográfico","Fotoarhiiv","Fotoarchiv","Archivio fotografico","照片档案","أرشيف الصور"],
+ prev:["Назад","Atpakaļ","Back","Zurück","Wstecz","Atgal","Retour","Atrás","Tagasi","Zpět","Indietro","返回","السابق"],
+ next:["Далее","Tālāk","Next","Weiter","Dalej","Toliau","Suivant","Siguiente","Edasi","Další","Avanti","下一集","التالي"],
+ restart:["С начала","Sākt no jauna","Restart","Von Anfang an","Od początku","Nuo pradžių","Recommencer","Volver al inicio","Algusest","Od začátku","Ricomincia","重新开始","من البداية"],
+ orig:["Оригинал","Oriģināls","Original","Original","Oryginał","Originalas","Original","Original","Originaal","Originál","Originale","原图","الأصل"],
+ zoom:["Рассмотреть","Aplūkot","Inspect","Vergrößern","Powiększ","Padidinti","Agrandir","Ampliar","Suurenda","Zvětšit","Ingrandisci","放大","تكبير"],
+ find:["Место или год","Vieta vai gads","Place or year","Ort oder Jahr","Miejsce lub rok","Vieta arba metai","Lieu ou année","Lugar o año","Koht või aasta","Místo nebo rok","Luogo o anno","地点或年份","المكان أو السنة"],
+ book:["Даугавпилсская крепость. Полная история","Daugavpils cietoksnis. Pilnīga vēsture","Daugavpils Fortress. Complete History","Festung Daugavpils. Die ganze Geschichte","Twierdza w Dyneburgu. Pełna historia","Daugpilio tvirtovė. Visa istorija","La forteresse de Daugavpils. Histoire complète","La fortaleza de Daugavpils. Historia completa","Daugavpilsi kindlus. Kogu ajalugu","Pevnost Daugavpils. Úplná historie","Fortezza di Daugavpils. Storia completa","陶格夫匹尔斯堡垒全史","قلعة داوغافبيلس. التاريخ الكامل"],
+ sample:["Прочитать начало","Lasīt sākumu","Read a sample","Leseprobe","Przeczytaj fragment","Skaityti ištrauką","Lire un extrait","Leer un fragmento","Loe katkendit","Číst ukázku","Leggi un estratto","试读","اقرأ مقتطفًا"],
+ buy:["Книга и покупка","Grāmata un iegāde","Book and purchase","Buch und Kauf","Książka i zakup","Knyga ir pirkimas","Livre et achat","Libro y compra","Raamat ja ostmine","Kniha a nákup","Libro e acquisto","图书及购买","الكتاب والشراء"],
  years:['Серии по году','Sērijas pēc gada','Episodes by year','Folgen nach Jahr','Odcinki według roku','Serijos pagal metus','Épisodes par année','Episodios por año','Osad aasta järgi','Díly podle roku','Episodi per anno','按年份查找','الحلقات حسب السنة'],
  year:['Год, например 1812','Gads, piemēram, 1812','Year, e.g. 1812','Jahr, z. B. 1812','Rok, np. 1812','Metai, pvz., 1812','Année, p. ex. 1812','Año, p. ej. 1812','Aasta, nt 1812','Rok, např. 1812','Anno, ad es. 1812','年份，例如 1812','السنة، مثلاً 1812'],
  none:['Нет серий об этом годе','Par šo gadu sēriju nav','No episodes cover this year','Keine Folge zu diesem Jahr','Brak odcinków o tym roku','Apie šiuos metus serijų nėra','Aucun épisode sur cette année','Ningún episodio trata este año','Selle aasta kohta osi pole','O tomto roce není žádný díl','Nessun episodio su questo anno','没有关于这一年的剧集','لا توجد حلقات عن هذه السنة'],
@@ -61,14 +75,12 @@ function ui(){
  displayQuality()
  const compact=useMobile(i)
  document.documentElement.lang=codes[l];$('lang').value=codes[l]
- txt('stat',t('19 СЕРИЙ','19 SĒRIJAS','19 EPISODES')+'   /   1:47:38')
- txt('cl',t('Субтитры','Subtitri','Subtitles'));txt('al',t('Автопереход','Automātiski','Autoplay'))
- txt('st',t('Читать и переходить по сценам','Lasīt un izvēlēties ainu','Read and jump to a scene'))
- txt('at',t('Фотоархив','Fotoarhīvs','Photo archive')+' · '+Object.keys(photos).length)
- txt('prev',t('‹ Назад','‹ Atpakaļ','‹ Back'));txt('orig',t('Оригинал ↗','Oriģināls ↗','Original ↗'))
- txt('zoom',t('Рассмотреть ⤢','Aplūkot ⤢','Inspect ⤢'));$('find').placeholder=t('Место или год','Vieta vai gads','Place or year')
- txt('booktitle',t('Даугавпилсская крепость. Полная история','Daugavpils cietoksnis. Pilnīga vēsture','Daugavpils Fortress. Complete History'))
- txt('preview',t('Прочитать начало','Lasīt sākumu','Read a sample'));txt('buy',t('Книга и покупка ↗','Grāmata un iegāde ↗','Book and purchase ↗'))
+ txt('stat',tr('stat')+'   /   1:47:38')
+ txt('cl',tr('cc'));txt('al',tr('auto'));$('lang').setAttribute('aria-label',tr('cc'))
+ txt('st',tr('scene'));txt('at',tr('archive')+' · '+Object.keys(photos).length)
+ txt('prev','‹ '+tr('prev'));txt('orig',tr('orig')+' ↗')
+ txt('zoom',tr('zoom')+' ⤢');$('find').placeholder=tr('find')
+ txt('booktitle',tr('book'));txt('preview',tr('sample'));txt('buy',tr('buy')+' ↗')
  $('preview').href='https://dinaburga1810.lv/books/preview/Dinaburga1810_'+t('book_RU','gramata_LV','book_EN')+'_preview.pdf'
  txt('note',t('По книге «Даугавпилсская крепость. Полная история». Игровая реконструкция с помощью ИИ. Среди героев есть собирательные персонажи. Бытовые сцены и облик зданий переданы приблизительно.','Pēc grāmatas «Daugavpils cietoksnis. Pilnīga vēsture». Ar MI veidota vēsturiska inscenizācija. Daļa tēlu ir izdomāti. Sadzīves ainas un ēku izskats atveidots aptuveni.','Based on the book “Daugavpils Fortress. Complete History”. This AI dramatisation includes fictional characters. Everyday scenes and buildings are artistic interpretations.'))
  txt('yt',tr('years'));$('year').placeholder=tr('year');$('year').setAttribute('aria-label',tr('years'))
@@ -127,7 +139,7 @@ function language(){
  $('caption').dir=l===12?'rtl':'ltr';scene=-1;cue=-2
  const s=series[i];scene=-1;cue=-2
  txt('title',s.name[l]);txt('date',String(i+1).padStart(2,'0')+'   /   '+s.years);document.title=s.name[l]+' · Dinaburga'
- $('next').textContent=i===series.length-1?t('С начала','Sākt no jauna','Restart'):t('Далее ›','Tālāk ›','Next ›')
+ $('next').textContent=i===series.length-1?tr('restart'):tr('next')+' ›'
  $('prev').disabled=!i;$('list').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))
  $('script').replaceChildren()
  rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{cancelRecovery();recoveries=0;v.onseeked=null;pos=a+.15;if(v.readyState>=1)v.currentTime=pos;start();v.scrollIntoView({block:'center'})};$('script').append(btn)})

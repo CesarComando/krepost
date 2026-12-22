@@ -2,29 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-/* 05.12.2026, просьба автора проекта: QR в инфоцентре (cesarcomando.github.io/krepost/ → dinaburga1810.lv/) должен открывать новую «Историческую выставку».
-   Голый адрес сайта в браузере → выставка (?view=story). Остальное как было: установленное приложение, ссылки ?spot= ?obj= ?lang= #move=,
-   а после «← Главная» в этой же вкладке (и при обновлении страницы) — обычное приложение. */
-(() => {
-  try {
-    // 10.12.2026: метка источника (?src=qr, utm_*) не мешает открыть выставку — её читает и убирает статистика ниже
-    // 17.12.2026, автор проекта: старой главной больше нет. «История» открывается всегда: и в установленном приложении,
-    // и по ссылкам с ?lang= / ?me=, и после обновления страницы. Сразу в приложение ведут только ссылки на точку,
-    // место, карту, перенос прогресса (?spot= ?obj= ?view=map|chronicle ?install=1 #move=) и возврат в камеру после перезагрузки.
-    const q = new URLSearchParams(location.search);
-    const keep = k => k === 'src' || k.startsWith('utm_') || k === 'lang' || k === 'me' || k === 'view';
-    if (/^#move=/.test(location.hash) || [...q.keys()].some(k => !keep(k))) return;
-    if (q.has('view') && q.get('view') !== 'story') return;
-    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
-    if (nav.type === 'reload' && sessionStorage.getItem('krepost.resume')) return; // камера была открыта — вернуть в неё
-    q.set('view', 'story');
-    history.replaceState(null, '', location.pathname + '?' + q);
-  } catch { /* */ }
-})();
-</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dinaburga 1810</title>
+<link rel="preload" href="story/views.css" as="style">
 <link rel="icon" href="icons/fort-48.png" sizes="48x48">
 <link rel="icon" href="icons/fort-192.png" sizes="192x192">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1741,7 +1721,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   <header id="hero" class="edition-hero">
     <img class="edition-plan" src="story/assets/guide_intro_plan.webp" alt="" aria-hidden="true" width="714" height="714">
     <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
-    <div id="heroTop">
+    <div id="heroTop" slot="tools">
       <span class="edition-brand" lang="lv">Dinaburga 1810</span>
       <button type="button" id="installTop" hidden aria-label="Скачать на телефон" title="Скачать на телефон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Скачать</span></button>
       <div id="langBox"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Valoda / Язык / Language">🌐 <b id="langCur">RU</b> ▾</button><div id="langList" role="listbox" hidden></div></div>
@@ -1839,6 +1819,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <p id="mapLegend"><i class="lg todo"></i> не посещено <i class="lg done"></i> посещено <i class="lg near"></i> рядом с вами <i class="lg stop">1</i> точка аудиогида</p>
   </div>
   <div id="lib" hidden></div>
+  <div id="cinema" hidden></div>
   <div id="gal" hidden></div>
   <div id="tn" hidden></div>
   <div id="quests" hidden></div>
@@ -2204,7 +2185,7 @@ translateDom(document.body); // язык: i18n.js
     o.onclick = () => {
       if (l === LANG) return close();
       // 17.12.2026: после перезагрузки на новом языке вернуться в ту же вкладку (камера возвращается сама — RESUME_KEY)
-      try { if (['map', 'quests', 'lib'].includes(view) && $('cam').hidden) sessionStorage.setItem('krepost.langView', view); } catch { /* нет хранилища */ }
+      try { if (['map', 'quests', 'lib', 'cinema', 'gal'].includes(view) && $('cam').hidden) sessionStorage.setItem('krepost.langView', view); } catch { /* нет хранилища */ }
       setLang(l);
     };
     list.append(o);
@@ -2598,20 +2579,6 @@ function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id;
   placeLang();
   if (id === 'list') requestAnimationFrame(() => { if (view === 'all' && listScroll) list.scrollTop = listScroll; });
-  if (id === 'list') queueStoryHome();
-}
-/* 17.12.2026, автор проекта: старой главной (hero + плитки) больше нет — её место заняла «История».
-   Как только приложение возвращается на «главную» (нижняя кнопка «Главная», «Назад» с камеры, места, раздела),
-   вместо старой главной открывается «История» (story/exhibit.js → window.__storyHome). */
-let storyHomeTimer = 0;
-function queueStoryHome() {
-  clearTimeout(storyHomeTimer);
-  storyHomeTimer = setTimeout(() => {
-    if (view !== 'home' || window.__exhibitReturn || document.body.classList.contains('exhibit-open')) return;
-    if (!$('list') || $('list').hidden || !$('cam').hidden || !$('result').hidden || !$('mosDlg').hidden) return;
-    if (document.querySelector('dialog[open]')) return;
-    if (typeof window.__storyHome === 'function') window.__storyHome();
-  }, 60);
 }
 
 /* ===== Кнопка «Назад» телефона: шаг назад внутри приложения, а не выход =====
@@ -2654,7 +2621,6 @@ addEventListener('popstate', e => {
   // 14.12.2026: раздел открыт из «Истории» (story/exhibit.js openFromExhibit) — «Назад» до главной возвращает в «Историю»
   if (window.__exhibitReturn && navDepth === 0 && view === 'home' && $('cam').hidden && $('result').hidden) {
     window.__exhibitReturn = false;
-    clearTimeout(storyHomeTimer); // «История» уже лежит в истории браузера шагом назад — открыть её, а не вторую копию
     history.back();
   }
 });
@@ -2835,7 +2801,7 @@ async function renderLib() {
 function setView(v) {
   if (v !== view) track('view', v);
   view = v;
-  const navOf = { home: 'home', all: 'home', obj: 'home', gal: 'home', tn: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
+  const navOf = { home: 'home', all: 'home', obj: 'home', cinema: 'home', gal: 'home', tn: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
   for (const b of document.querySelectorAll('#botNav .tab')) b.classList.toggle('on', b.dataset.view === navOf);
   const home = v === 'home', all = v === 'all';
   $('hero').hidden = !home; $('home').hidden = !home;
@@ -2845,6 +2811,8 @@ function setView(v) {
   $('objView').hidden = v !== 'obj';
   $('lib').hidden = v !== 'lib';
   $('gal').hidden = v !== 'gal';
+  $('cinema').hidden = v !== 'cinema';
+  $('list').dataset.page = v;
   $('tn').hidden = v !== 'tn';
   $('quests').hidden = v !== 'quests';
   $('list').classList.toggle('mapMode', v === 'map');
@@ -2853,7 +2821,6 @@ function setView(v) {
   if (v === 'quests') openQuest = null;
   renderList();
   placeLang();
-  if (home) queueStoryHome();
 }
 /* 17.12.2026, автор проекта: выбор языка во всех вкладках меню. Одна и та же кнопка 🌐 переезжает в шапку открытого экрана:
    главная — рядом с ⚙, карта / квесты / паспорт / разделы — справа в шапке, камера — справа вверху. */
@@ -3331,6 +3298,7 @@ function renderTn() {
 function renderGallery() {
   const box = $('gal'); box.replaceChildren();
   const list = gallerySpots();
+  window.dinaViews?.album(box,list);
   const secs = GAL_PERIODS.map(p => ({ ...p, items: [] }));
   for (const s of list) { const y = yearOfSpot(s); (secs.find(p => y <= p.to) || secs[secs.length - 1]).items.push(s); }
   const used = secs.filter(p => p.items.length);
@@ -4085,7 +4053,7 @@ function renderObj() {
 const PHOTO_CACHE = 'krepost-photos', OFF_CACHE = 'krepost-offline';
 const SHELL = ['./', 'index.html', 'spots.js', 'quests.js', 'mosaics.js', 'history.js', 'guide.js', 'i18n.js', ...(window.I18N_FILES || []),
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/qrcode/qrcode.js', 'vendor/fonts/fonts.css', 'manifest.webmanifest',
-  'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js', 'story/exhibit-i18n.js',
+  'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js', 'story/exhibit-i18n.js', 'film/intro.js', 'story/views.js', 'story/views.css',
   'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/edition.css', 'story/assets/fonts/fonts.css',
   'story/assets/hero.webp', 'story/assets/guide_intro_plan.webp', 'story/assets/nikolaja-zima-1to1.webp', 'story/assets/nikolaja-2026-aligned.webp',
   'story/assets/chronicle-thumbs/01-surveyor-river.webp',
@@ -5347,6 +5315,7 @@ function softRefresh() {
 }
 function renderList() {
   if (view === 'lib') { updateProgress(); $('subTitle').textContent = T('Паспорт исследователя'); renderLib(); return; }
+  if (view === 'cinema') { window.dinaViews?.cinema(); return; }
   if (view === 'gal') { $('subTitle').textContent = T('Галерея старых фото'); renderGallery(); return; }
   if (view === 'tn') { $('subTitle').textContent = T('Тогда и сейчас'); renderTn(); return; }
   if (view === 'quests') { updateProgress(); $('subTitle').textContent = T('Квесты'); renderQuests(); return; }
@@ -6353,12 +6322,11 @@ if (FROM_SPOT || FROM_PLACE) {
     if (c) requestAnimationFrame(() => c.scrollIntoView({ block: 'start' }));
   }
 })();
-if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
-setTimeout(queueStoryHome, 600); // 17.12.2026: если после всех ссылок приложение осталось на «главной» — открыть «Историю»
+if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle', 'cinema', 'gal'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
 (() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
   let v = null;
   try { v = sessionStorage.getItem('krepost.langView'); sessionStorage.removeItem('krepost.langView'); } catch { /* */ }
-  if (['map', 'quests', 'lib'].includes(v)) goView(v);
+  if (['map', 'quests', 'lib', 'cinema', 'gal'].includes(v)) goView(v);
 })();
 </script>
 <script>
@@ -6943,7 +6911,8 @@ if (document.documentElement.dir === 'rtl') {
 </template>
 <div id="fortressExhibit" lang="ru" dir="ltr" hidden></div>
 <script defer src="story/exhibit-i18n.js"></script>
-<script defer src="story/exhibit.js"></script>
 <script defer src="film/intro.js"></script>
+<script defer src="story/views.js"></script>
+<script defer src="story/exhibit.js"></script>
 </body>
 </html>

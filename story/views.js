@@ -1,0 +1,208 @@
+// Three presentation layers. Existing screens own navigation, permissions, progress and data.
+(() => {
+const film=window.dinaFilm;
+if(!film || !Element.prototype.attachShadow)return;
+const lang=film.cur(), col=film.codes.indexOf(lang);
+const label=line=>line.split('|')[col];
+const words={
+ first:label('Крепость|Cietoksnis|Fortress|Festung|Twierdza|Tvirtovė|La forteresse|La fortaleza|Kindlus|Pevnost|La fortezza|堡垒|القلعة'),
+ second:label('сквозь время|cauri laikiem|through time|im Wandel der Zeit|przez wieki|per amžius|au fil du temps|en el tiempo|läbi aegade|v čase|nel tempo|穿越时光|عبر الزمن'),
+ hint:label('Потяните за ползунок и сравните Николаевские ворота с фотографией столетней давности.|Pavelciet slīdni un apskatiet, kā simts gados mainījušies Nikolaja vārti.|Move the slider to compare the Nicholas Gate today with a photograph taken a century ago.|Vergleichen Sie mit dem Schieberegler das Nikolaustor heute und vor hundert Jahren.|Przesuń suwak i porównaj Bramę Mikołajską ze zdjęciem sprzed stu lat.|Slinkite ir palyginkite Nikolajaus vartus su nuotrauka prieš šimtą metų.|Faites glisser le curseur pour comparer la porte Nicolas à une photo prise il y a cent ans.|Mueve el control para comparar la puerta de Nicolás con una foto de hace cien años.|Liiguta liugurit ja võrdle Nikolai väravat sajanditaguse fotoga.|Posuňte jezdec a porovnejte Nikolajskou bránu s fotografií před sto lety.|Trascina il cursore per confrontare la porta di Nicola con una foto di un secolo fa.|拖动滑块，对比尼古拉门的今昔。|حرّك المؤشر لمقارنة بوابة نيكولاي اليوم بصورتها قبل قرن.'),
+ explore:label('Изучить крепость|Iepazīt cietoksni|Explore the fortress|Festung erkunden|Poznaj twierdzę|Pažinkite tvirtovę|Explorer la forteresse|Explorar la fortaleza|Avasta kindlus|Prozkoumat pevnost|Esplora la fortezza|探索堡垒|استكشف القلعة'),
+ series:label('Сериал|Seriāls|Series|Serie|Serial|Serialas|Série|Serie|Sari|Seriál|Serie|剧集|المسلسل'),
+ archive:label('Фотоархив|Fotoarhīvs|Photo archive|Fotoarchiv|Archiwum zdjęć|Nuotraukų archyvas|Archives photo|Archivo fotográfico|Fotoarhiiv|Fotoarchiv|Archivio fotografico|照片档案|أرشيف الصور'),
+ picks:label('Избранные снимки|Atlasītie attēli|Selected photographs|Ausgewählte Fotos|Wybrane zdjęcia|Atrinktos nuotraukos|Sélection de photos|Fotos destacadas|Valitud fotod|Vybrané fotografie|Foto scelte|精选照片|صور مختارة'),
+ album:label('в лицах и видах|attēlos|in photographs|in Bildern|na zdjęciach|nuotraukose|en images|en imágenes|piltidel|na fotografiích|in immagini|影像集|بالصور'),
+ chron:label('Хроника|Hronika|Chronicle|Chronik|Kronika|Kronika|Chronique|Crónica|Kroonika|Kronika|Cronaca|编年史|السجل التاريخي')+' 1810–1812',
+ next:label('Далее|Tālāk|Next|Weiter|Dalej|Toliau|Suivant|Siguiente|Edasi|Další|Avanti|下一步|التالي'),
+ prev:label('Назад|Atpakaļ|Back|Zurück|Wstecz|Atgal|Retour|Atrás|Tagasi|Zpět|Indietro|返回|السابق'),
+ map:label('Открыть карту|Atvērt karti|Open map|Karte öffnen|Otwórz mapę|Atverti žemėlapį|Ouvrir la carte|Abrir mapa|Ava kaart|Otevřít mapu|Apri mappa|打开地图|افتح الخريطة'),
+ stops:label('остановок|pieturas|stops|Stationen|przystanków|stotelių|étapes|paradas|peatust|zastávek|tappe|站|محطة'),
+ photos:label('снимков|attēli|photos|Fotos|zdjęć|nuotraukų|photos|fotos|fotot|fotografií|foto|张照片|صورة')
+};
+const audio=T('Аудиогид'), gate=T('Николаевские ворота'),compare=T('Тогда и сейчас');
+const two=n=>String(n).padStart(2,'0');
+const icons={
+map:'<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6 2V5"/>',
+ear:'<path d="M3 17v-5a9 9 0 0 1 18 0v5M3 13h4v8H5a2 2 0 0 1-2-2zm18 0h-4v8h2a2 2 0 0 0 2-2z"/>',
+arrow:'<path d="M3 12h18m-7-7 7 7-7 7"/>',
+up:'<path d="M5 19 19 5M6 5h13v13"/>',
+play:'<path d="M6 3l14 9-14 9z" fill="currentColor"/>',
+side:'<path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5"/>',
+menu:'<path d="M2 8h20M2 16h20"/>',close:'<path d="M5 5l14 14m0-14L5 19"/>',
+pic:'<rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="8" cy="9" r="1.8"/><path d="M3 18l6-5 3 2 5-6 5 5"/>',
+pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/>',
+zoom:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/>'
+};
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
+const star=`<svg class="star" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true"><defs><path id="fort" d="M0-24 7-16 17-17 16-7 24 0 16 7 17 17 7 16 0 24-7 16-17 17-16 7-24 0-16-7-17-17-7-16Z"/></defs><use href="#fort" stroke-width="1.8"/><use href="#fort" transform="scale(.78)" stroke-width="1.6"/><path d="M0-11 2-2 11 0 2 2 0 11-2 2-11 0-2-2Z" fill="currentColor"/></svg>`;
+
+const arrowButtons=()=>`<div class="arrows"><button data-dir="-1" aria-label="${words.prev}">${ico('arrow')}</button><button data-dir="1" aria-label="${words.next}">${ico('arrow')}</button></div>`;
+const mapBtn=`<button class="cta" data-go="map">${ico('map')}${words.map}</button>`;
+function mount(node,mode,content){
+ const root=node.shadowRoot||node.attachShadow({mode:'open'});
+ root.innerHTML=`<link rel="stylesheet" href="story/views.css"><div class="edition v${mode}"><main>${content}</main></div>`;
+ root.querySelector('main').onclick=e=>{
+  const action=e.target.closest('[data-go]')?.dataset.go;
+  if(!action)return;
+  if(action==='audio')$('guideRow').click();
+  else if(action==='story')$('exhibitEntry').click();
+  else if(action==='intro')film.show();
+  else if(action==='gal')$('galRow').click();
+  else goView(action);
+ };
+ return root;
+}
+function home(){
+ const cards=[
+  ['story/assets/hero.webp',words.archive,'total','pic','gal'],
+  ['story/assets/guide_intro_plan.webp',audio,'route','ear','audio'],
+  ['film/6.jpg',words.series,'film','play','cinema']
+ ];
+ const content=`<header><div class="wrap bar">
+ <button class="logo" data-go="home">${star}<span>Dinaburga <b>1810</b></span></button>
+ <nav><button data-go="home">${compare}</button><button data-go="gal">${words.archive}</button><button data-go="audio">${audio}</button><button data-go="cinema">${words.series}</button><button data-go="story">${$('exhibitEntryTitle').textContent}</button></nav>
+ <slot name="tools"></slot></div></header>
+ <section class="pair wrap"><div class="copy"><div class="eyebrow">Daugavpils · Latvija</div>
+ <h1>${words.first}<br><em>${words.second}</em></h1><p>${words.hint}</p>
+ <div class="actions">${mapBtn}<button data-go="audio">${ico('ear')}${audio}</button></div></div>
+ <figure><div class="split">
+ <img src="story/assets/nikolaja-2026-aligned.webp" alt="${gate}, 2026"><img class="old" src="story/assets/nikolaja-zima-1to1.webp" alt="${gate}, 1920">
+ <b>≈ 1920</b><b>2026</b><div class="line"><i>${ico('side')}</i></div>
+ <input type="range" min="0" max="100" value="50" aria-label="${compare}"></div>
+ <figcaption>${ico('pin')}${gate}<span dir="ltr">55°53′ N　26°29′ E</span></figcaption></figure></section>
+ <section class="wrap discover"><h2>${words.explore}</h2><div class="cards">
+ ${cards.map(([img,n,tag,icon,go])=>`<button data-go="${go}"><img loading="lazy" alt="" src="${img}"><i>${ico(icon)}</i><div><small id="${tag}"></small><strong>${n}</strong></div>${ico('up')}</button>`).join('')}</div></section>`;
+ const root=mount($('hero'),1,content);
+ const range=root.querySelector('input');
+ range.oninput=()=>root.querySelector('.split').style.setProperty('--pos',range.value+'%');
+ function update(){
+  const stats=window.getExhibitStats();
+  root.getElementById('total').textContent=stats.gallery+' '+words.photos;
+  root.getElementById('route').textContent=stats.stops+' '+words.stops;
+  root.getElementById('film').textContent=film.tx('eps');
+  root.querySelector('[data-go=story]').textContent=$('exhibitEntryTitle').textContent;
+ }
+ update();addEventListener('pageshow',update);
+ $('list').classList.add('newEdition');
+ $('list').dataset.page=view;
+}
+function album(box,list){
+ if(!list.length)return;
+ const chosen=['s047','s046','s103','s01','s02','s03'].map(id=>list.find(s=>s.id===id)).filter(Boolean);
+ const picks=Array.from(new Set([...chosen,...list])).slice(0,6);
+ const node=document.createElement('div');box.append(node);
+ const root=mount(node,2,`<section class="wrap album"><div class="copy">
+ <div class="eyebrow">${words.archive}</div>
+ <h1>Dinaburga<br><em>${words.album}</em></h1>
+ <p>${list.length} ${words.photos}</p>
+ <div class="actions">${mapBtn}<button data-go="home">${compare}${ico('arrow')}</button></div></div>
+ <figure class="print"><button aria-label="${words.archive}"><img id="photo" alt=""><i>${ico('zoom')}</i></button><figcaption><span id="caption"></span><span id="count"></span></figcaption></figure></section>
+ <section class="wrap reel"><div class="row"><h2>${words.picks}</h2>${arrowButtons()}</div><div class="thumbs"></div></section>
+ <div class="wrap search"><input id="finder" type="search"><span id="found" role="status"></span></div>`);
+ const $r=q=>root.querySelector(q);
+ let current=0;
+ const buttons=picks.map((s,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<img alt=""><span></span>';b.firstChild.src=s.thumb||s.src;b.lastChild.textContent=s.title;
+  b.onclick=()=>select(i);$r('.thumbs').append(b);return b;
+ });
+ function select(k){
+  current=(k+picks.length)%picks.length;
+  const s=picks[current];$r('#photo').src=s.src;
+  $r('#photo').alt=$r('#caption').textContent=s.title;
+  $r('#count').textContent=two(current+1)+' / '+two(picks.length);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+  $r('.thumbs').scrollLeft=buttons[current].offsetLeft-buttons[0].offsetLeft;
+ }
+ $r('.print button').onclick=()=>openIllus(picks[current],picks);
+ for(const b of root.querySelectorAll('[data-dir]'))b.onclick=()=>select(current+Number(b.dataset.dir));
+ select(0);
+ const input=$r('#finder');input.placeholder=$('q').placeholder;input.setAttribute('aria-label',input.placeholder);
+ input.oninput=()=>{
+  const keys=input.value.trim().toLowerCase().split(/\s+/);
+  let count=0;
+  box.querySelectorAll('.galSec').forEach((section,i)=>{
+   let found=0;
+   for(const b of section.querySelectorAll('.galItem')){
+    b.hidden=!keys.every(key=>b.textContent.toLowerCase().includes(key));
+    if(!b.hidden)found++;
+   }
+   count+=found;
+   section.hidden=!found;
+   box.querySelectorAll('.galJump .chip')[i].hidden=!found;
+  });
+  $r('#found').textContent=input.value?count+' / '+list.length:'';
+ };
+}
+
+ // Titles only, so opening the start screen never downloads subtitles or video.
+const episodes=[[1,"1275–1811",["Кирпич из старого замка","Ķieģelis no vecās pils","A brick from the old castle","Ein Ziegel aus der alten Burg","Cegła ze starego zamku","Senosios pilies plyta","Une brique du vieux château","Un ladrillo del viejo castillo","Tellis vanast linnusest","Cihla ze starého hradu","Un mattone del vecchio castello","古堡的砖","طوبة من القلعة القديمة"]],
+[2,"1812–1816",["Защитить переправу","Sargāt pārceltuvi","Defending the crossing","Die Verteidigung des Übergangs","Obrona przeprawy","Perkėlos gynyba","Défendre le passage","La defensa del paso","Ülekäigu kaitse","Obrana přechodu","La difesa del passaggio","保卫渡口","الدفاع عن المعبر"]],
+[3,"1816–1833",["Испытание стены","Mūra pārbaudījums","Testing the wall","Die Mauer auf dem Prüfstand","Próba muru","Sienos išbandymas","Le mur à l’épreuve","El muro a prueba","Müüri katse","Zkouška zdi","Il muro alla prova","城墙的考验","اختبار السور"]],
+[4,"1833–1864",["Пушка под фундаментом","Lielgabals zem pamatiem","The gun beneath the foundations","Die Kanone unter dem Fundament","Armata pod fundamentem","Patranka po pamatais","Le canon sous les fondations","El cañón bajo los cimientos","Kahur vundamendi all","Dělo pod základy","Il cannone sotto le fondamenta","地基下的大炮","المدفع تحت الأساسات"]],
+[5,"1865–1914",["Город за запертыми воротами","Pilsēta aiz slēgtiem vārtiem","The city behind locked gates","Die Stadt hinter verschlossenen Toren","Miasto za zamkniętymi bramami","Miestas už užvertų vartų","La ville aux portes closes","La ciudad a puerta cerrada","Linn suletud väravate taga","Město za zavřenými branami","La città dietro le porte chiuse","紧闭城门后的城市","المدينة خلف الأبواب المغلقة"]],
+[6,"1914–1920",["Пять гарнизонов","Pieci garnizoni","Five garrisons","Fünf Garnisonen","Pięć garnizonów","Penkios įgulos","Cinq garnisons","Cinco guarniciones","Viis garnisoni","Pět posádek","Cinque guarnigioni","五支驻军","خمس حاميات"]],
+[7,"1920–1940",["Липы гарнизона","Garnizona liepas","The garrison lindens","Die Linden der Garnison","Garnizonowe lipy","Įgulos liepos","Les tilleuls de la garnison","Los tilos de la guarnición","Garnisoni pärnad","Posádkové lípy","I tigli della guarnigione","驻军的椴树","أشجار الزيزفون في الحامية"]],
+[8,"1940–1944",["Два берега памяти","Divi atmiņu krasti","Two shores of memory","Zwei Ufer der Erinnerung","Dwa brzegi pamięci","Du atminties krantai","Les deux rives de la mémoire","Dos orillas de la memoria","Mälestused kahel kaldal","Dva břehy paměti","Le due rive della memoria","两岸的记忆","ضفتا الذاكرة"]],
+[9,"1944–1993",["За проходной","Aiz caurlaides punkta","Beyond the checkpoint","Hinter dem Kontrollposten","Za posterunkiem","Už kontrolės posto","Au-delà du poste de garde","Tras el puesto de control","Kontrollpunkti taga","Za kontrolním stanovištěm","Oltre il posto di guardia","哨卡之后","ما وراء نقطة التفتيش"]],
+[10,"1993–2026",["Снова течёт вода","Ūdens atkal plūst","Water flows again","Das Wasser fließt wieder","Woda znów płynie","Vanduo vėl teka","L’eau coule à nouveau","El agua vuelve a correr","Vesi voolab taas","Voda opět teče","L’acqua torna a scorrere","水又流起来了","الماء يجري من جديد"]],
+[11,"01 – 06",["От ворот до водокачки","No vārtiem līdz ūdens paceltuvei","From the gate to the pump house","Vom Tor zum Pumpenhaus","Od bramy do pompowni","Nuo vartų iki siurblinės","De la porte à la station de pompage","De la puerta a la estación de bombeo","Väravast pumbamajani","Od brány k čerpací stanici","Dalla porta alla stazione di pompaggio","从城门到泵房","من البوابة إلى محطة الضخ"]],
+[12,"07 – 13",["За стенами госпиталя","Aiz hospitāļa sienām","Beyond the hospital walls","Hinter den Mauern des Hospitals","Za murami szpitala","Už ligoninės sienų","Derrière les murs de l’hôpital","Tras los muros del hospital","Haigla müüride taga","Za zdmi nemocnice","Dietro le mura dell’ospedale","医院高墙内","خلف جدران المستشفى"]],
+[13,"Nº 01 – 155",["Город внутри вала","Pilsēta vaļņu iekšpusē","A town inside the ramparts","Die Stadt im Wallring","Miasto wewnątrz wałów","Miestas už pylimų","La ville dans les remparts","La ciudad intramuros","Linn vallide vahel","Město uvnitř hradeb","La città tra le mura","城墙内的城市","مدينة داخل الأسوار"]],
+[14,"I – XXIII",["Двадцать три легенды","Divdesmit trīs leģendas","Twenty-three legends","Dreiundzwanzig Legenden","Dwadzieścia trzy legendy","Dvidešimt trys legendos","Vingt-trois légendes","Veintitrés leyendas","Kakskümmend kolm legendi","Třiadvacet legend","Ventitré leggende","二十三个传说","ثلاث وعشرون أسطورة"]],
+[15,"1810 – 2026",["Имена на чертежах","Vārdi rasējumos","Names on the plans","Namen auf den Plänen","Nazwiska na planach","Vardai brėžiniuose","Des noms sur les plans","Nombres en los planos","Nimed joonistel","Jména na plánech","I nomi sui progetti","图纸上的名字","أسماء على المخططات"]],
+[16,"1313 – 1878",["Ключи от Динабурга","Dinaburgas atslēgas","The keys to Dinaburg","Die Schlüssel zu Dünaburg","Klucze do Dyneburga","Dinaburgo raktai","Les clés de Dinabourg","Las llaves de Dinaburg","Dinaburgi võtmed","Klíče od Dinaburgu","Le chiavi di Dinaburg","迪纳堡的钥匙","مفاتيح دينابورغ"]],
+[17,"1878 – 2026",["Шаги за дверью","Soļi aiz durvīm","Footsteps behind the door","Schritte hinter der Tür","Kroki za drzwiami","Žingsniai už durų","Des pas derrière la porte","Pasos tras la puerta","Sammud ukse taga","Kroky za dveřmi","Passi dietro la porta","门后的脚步声","خطوات خلف الباب"]],
+[18,"1854 – 2026",["Куда исчезли три пушки?","Kur pazuda trīs lielgabali?","Where did the three guns go?","Wo sind die drei Kanonen?","Gdzie zniknęły trzy armaty?","Kur dingo trys patrankos?","Où sont passés les trois canons ?","¿Dónde están los tres cañones?","Kuhu kadusid kolm suurtükki?","Kam zmizela tři děla?","Dove sono finiti i tre cannoni?","消失的三门炮","أين اختفت المدافع الثلاثة؟"]],
+[19,"1944 – 2026",["Что удалось сохранить","Kas saglabāts","What survives","Was erhalten blieb","Co ocalało","Kas išliko","Ce qui subsiste","Lo que se conserva","Mis säilis","Co se dochovalo","Cosa si è salvato","留存至今","ما بقي"]]];
+function cinema(){
+ $('subTitle').textContent=words.series;
+ const root=mount($('cinema'),3,`<section class="feature"><img class="scene" src="film/6.jpg" alt=""><div class="wrap"><div class="copy">
+ <div class="eyebrow">${film.tx('eps')} · 1275 – 2026</div>
+ <h1>${film.tx('label')}</h1>
+ <div class="actions"><a class="cta" id="watch" href="${film.link()}">${ico('play')}<span></span></a><button data-go="intro">${ico('play')}${film.tx('replay')}</button></div></div>
+ <button class="maplink" data-go="map">${ico('map')}${words.map}${ico('up')}</button></div></section>
+ <section class="wrap episodes"><div class="row"><h2>${film.tx('eps')}</h2>${arrowButtons()}</div>
+ <div class="strip">${episodes.map(([n,years,names])=>`<a href="${film.link()}&ep=${n}"><div><img loading="lazy" decoding="async" src="film/${n}.jpg" alt=""><b>${two(n)}</b><i>${ico('play')}</i></div><small>${years}</small><strong>${names[col]}</strong></a>`).join('')}</div></section>`);
+ resume();
+ const strip=root.querySelector('.strip');
+ for(const b of root.querySelectorAll('[data-dir]'))b.onclick=()=>strip.scrollBy({left:Number(b.dataset.dir)*(strip.firstChild.offsetWidth+18)*(innerWidth<760?1:3),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function resume(){
+ const watch=$('cinema').shadowRoot?.querySelector('#watch span'),s=film.saved();
+ if(watch)watch.textContent=s?film.tx('cont')+' · '+two(Number(s.i)+1):film.tx('watch');
+}
+function exhibit(root){
+ const brand=root.querySelector('.ledger-brand');
+ if(brand){
+  brand.href='./';brand.title=T('Главная');brand.dataset.exhibitExit='home';
+ }
+ const link=document.createElement('a');
+ link.href='?view=cinema';link.textContent=words.series;link.lang=lang;
+ const old=root.querySelector('.ledger-nav a[href="#chronicle"]');
+ if(old){
+  old.textContent=words.chron;old.setAttribute('aria-label',words.chron);old.before(link);
+ }
+ const tile=document.createElement('button');
+ tile.type='button';tile.className='app-tile';tile.dataset.appTool='cinema';
+ tile.innerHTML=`${ico('play')}<span>${words.series}</span><small>${film.tx('eps')} · 1275–2026</small>`;
+ tile.onclick=()=>location.assign('?view=cinema');
+ root.querySelector('.app-tools__grid').prepend(tile);
+ const cell=root.querySelectorAll('.hero-colophon__grid .colophon-cell')[2];
+ if(cell){
+  cell.innerHTML=`<dd><a href="?view=cinema">${film.tx('eps')}</a></dd><dt>${words.series} · 1275–2026</dt>`;
+  cell.lang=lang;
+ }
+}
+window.dinaViews={album,cinema,exhibit};
+addEventListener('pageshow',resume);
+home();
+if(view==='gal'||view==='cinema')renderList();
+const direct=new URL(location.href);
+if(['cinema','gal'].includes(direct.searchParams.get('view'))){
+ const dest=direct.searchParams.get('view');
+ direct.searchParams.delete('view');history.replaceState(history.state,'',direct);
+ goView(dest);
+}
+})();
