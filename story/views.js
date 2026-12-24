@@ -180,9 +180,27 @@ function exhibit(root){
  }
  const link=document.createElement('a');
  link.href='?view=cinema';link.textContent=words.series;link.lang=lang;
+ // 24.12.2026: старая хроника 1810–1812 (12 глав) заменена сериалом во всех входах; её видео остаются в videos/ и story/assets
  const old=root.querySelector('.ledger-nav a[href="#chronicle"]');
- if(old){
-  old.textContent=words.chron;old.setAttribute('aria-label',words.chron);old.before(link);
+ if(old){old.before(link);old.remove()}
+ const rail=root.querySelector('.roman-rail a[href="#chronicle"]');
+ if(rail){rail.href='?view=cinema';rail.setAttribute('aria-label',words.series);const f=rail.querySelector('.roman-rail__flyout span');if(f)f.textContent=words.series}
+ const act=root.querySelectorAll('#chronicle .peak-copy')[2];
+ if(act){
+  act.querySelector('.peak-date').textContent='[ '+(words.series+' · '+film.tx('eps')).toUpperCase()+' · 1275–2026 ]';
+  act.querySelector('.peak-headline').textContent=label('Крепость с 1275 года до наших дней|Cietoksnis no 1275. gada līdz mūsdienām|The fortress from 1275 to the present day|Die Festung von 1275 bis heute|Twierdza od 1275 roku do dziś|Tvirtovė nuo 1275 m. iki šių dienų|La forteresse de 1275 à nos jours|La fortaleza desde 1275 hasta hoy|Kindlus aastast 1275 tänapäevani|Pevnost od roku 1275 do současnosti|La fortezza dal 1275 a oggi|从1275年至今的要塞|القلعة من عام 1275 حتى اليوم');
+  act.querySelector('.peak-text').textContent=label('Девятнадцать серий, 1 ч 47 мин, субтитры на 13 языках.|Deviņpadsmit sērijas, 1 h 47 min, subtitri 13 valodās.|Nineteen episodes, 1 h 47 min, subtitles in 13 languages.|Neunzehn Folgen, 1 Std. 47 Min., Untertitel in 13 Sprachen.|Dziewiętnaście odcinków, 1 godz. 47 min, napisy w 13 językach.|Devyniolika serijų, 1 val. 47 min., subtitrai 13 kalbų.|Dix-neuf épisodes, 1 h 47 min, sous-titres en 13 langues.|Diecinueve episodios, 1 h 47 min, subtítulos en 13 idiomas.|Üheksateist osa, 1 h 47 min, subtiitrid 13 keeles.|Devatenáct dílů, 1 h 47 min, titulky ve 13 jazycích.|Diciannove episodi, 1 h 47 min, sottotitoli in 13 lingue.|共19集，1小时47分钟，13种语言字幕。|تسع عشرة حلقة، ساعة و47 دقيقة، ترجمة بـ13 لغة.');
+  for(const n of act.querySelectorAll('*'))n.lang=lang;
+ }
+ const slot=root.querySelector('[data-portal-slot="chronicle"]');
+ if(slot){
+  slot.removeAttribute('data-portal-slot');
+  const a=document.createElement('a');a.className='btn-primary btn-primary--lg';a.href='?view=cinema';a.lang=lang;a.textContent='▷ '+film.tx('watch');
+  slot.style.cssText='display:flex;justify-content:center;padding:28px 16px';slot.append(a);
+ }
+ for(const n of root.querySelectorAll('.fact-cell')){
+  const lbl=n.querySelector('.fact-cell__lbl');
+  if(lbl&&/1810/.test(lbl.textContent)&&n.querySelector('.fact-cell__num')?.textContent.trim()==='12'){n.querySelector('.fact-cell__num').textContent='19';lbl.textContent=words.series+' · 1275–2026';lbl.lang=lang}
  }
  const tile=document.createElement('button');
  tile.type='button';tile.className='app-tile';tile.dataset.appTool='cinema';
@@ -196,6 +214,7 @@ function exhibit(root){
  }
 }
 window.dinaViews={album,cinema,exhibit};
+{const c=document.getElementById('v2CinemaSec');if(c)c.style.setProperty('display','none','important')}
 addEventListener('pageshow',resume);
 home();
 if(view==='gal'||view==='cinema')renderList();

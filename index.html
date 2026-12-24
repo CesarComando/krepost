@@ -6317,10 +6317,8 @@ if (FROM_SPOT || FROM_PLACE) {
   q.delete('view');
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   if (v === 'map') goView('map');
-  else if (v === 'chronicle') {
-    const c = document.getElementById('v2CinemaSec');
-    if (c) requestAnimationFrame(() => c.scrollIntoView({ block: 'start' }));
-  }
+  // 24.12.2026: хроника заменена сериалом — старая ссылка ?view=chronicle открывает «Кинозал»
+  else if (v === 'chronicle') { q.set('view', 'cinema'); location.replace(location.pathname + '?' + q); }
 })();
 if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle', 'cinema', 'gal'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
 (() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
