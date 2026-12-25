@@ -242,11 +242,11 @@ function translateExhibit(root) {
 // Подписи с числами (их пересчитывает приложение)
 const statText = {
   ru: { dt: g => `Архивная галерея и ${g} точек съёмки`, outro: g => `Отмечай найденные точки (из ${g}), собирай штампы квеста, скачивай книгу о крепости в PDF и сохраняй весь архив на телефон.`,
-    inside: ['Внутри:', (a, g, s) => `${a} фото, ${g} точек, ${s} остановок гида, 12 видео-глав, книга PDF`] },
+    inside: ['Внутри:', (a, g, s) => `${a} фото, ${g} точек, ${s} остановок гида, 19 серий сериала, книга PDF`] },
   lv: { dt: g => `Arhīva galerija un ${g} uzņemšanas punkti`, outro: g => `Atzīmē atrastos punktus (no ${g}), krāj kvesta zīmogus, lejupielādē grāmatu par cietoksni PDF formātā un saglabā visu arhīvu tālrunī.`,
-    inside: ['Iekšā:', (a, g, s) => `${a} foto, ${g} punkti, ${s} gida pieturas, 12 video nodaļas, PDF grāmata`] },
+    inside: ['Iekšā:', (a, g, s) => `${a} foto, ${g} punkti, ${s} gida pieturas, 19 seriāla sērijas, PDF grāmata`] },
   en: { dt: g => `Archive gallery and ${g} photo spots`, outro: g => `Mark the spots you find (out of ${g}), collect quest stamps, download the PDF book about the fortress and save the whole archive to your phone.`,
-    inside: ['Inside:', (a, g, s) => `${a} photos, ${g} spots, ${s} guide stops, 12 video chapters, PDF book`] }
+    inside: ['Inside:', (a, g, s) => `${a} photos, ${g} spots, ${s} guide stops, 19 series episodes, PDF book`] }
 };
 // Пометка для языков без своего перевода выставки
 const englishNote = { lt: 'Parodos tekstas anglų kalba', pl: 'Tekst wystawy po angielsku', de: 'Ausstellungstext auf Englisch', cs: 'Text výstavy je v angličtině',

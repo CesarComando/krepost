@@ -6313,14 +6313,14 @@ if (FROM_SPOT || FROM_PLACE) {
 })();
 (() => {
   const q = new URLSearchParams(location.search), v = q.get('view');
-  if (v !== 'map' && v !== 'chronicle') return;
+  if (!['map', 'quests', 'lib', 'chronicle'].includes(v)) return;
   q.delete('view');
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-  if (v === 'map') goView('map');
+  if (v !== 'chronicle') goView(v);
   // 24.12.2026: хроника заменена сериалом — старая ссылка ?view=chronicle открывает «Кинозал»
   else if (v === 'chronicle') { q.set('view', 'cinema'); location.replace(location.pathname + '?' + q); }
 })();
-if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle', 'cinema', 'gal'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
+if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'quests', 'lib', 'chronicle', 'cinema', 'gal'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
 (() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
   let v = null;
   try { v = sessionStorage.getItem('krepost.langView'); sessionStorage.removeItem('krepost.langView'); } catch { /* */ }
