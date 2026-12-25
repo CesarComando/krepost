@@ -25,7 +25,7 @@ for (const it of S.items) {
 put('howT', t('howT')); li('how', [t('how1'), t('how2'), t('how3').replace('{d}', S.printDays)]);
 put('rulesT', t('rulesT')); li('rules', [t('r1'), t('r2'), t('r3'), t('r4')]);
 put('cancelT', t('cancelT')); put('cancelP', t('cancelP')); put('fName', t('fName')); put('fOrder', t('fOrder')); put('fMail', t('fMail')); put('cancelGo', t('next')); put('cancelS', t('check')); put('cancelM', t('confirm'));
-put('sellerT', t('sellerT')); put('seller', [S.seller.name, S.seller.regNo, S.seller.address, S.seller.phone, S.seller.email].join('\n'));
+put('sellerT', t('sellerT')); put('seller', [S.seller.name, S.seller.address, S.seller.phone, S.seller.email].join('\n'));
 $('cancelF').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target), body = [t('msg'), t('fName') + ': ' + f.get('name'), t('fOrder') + ': ' + f.get('order'), t('fMail') + ': ' + f.get('mail')].join('\n');

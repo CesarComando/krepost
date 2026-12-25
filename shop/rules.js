@@ -5,7 +5,7 @@
   const full = s => typeof s === 'string' && s.trim().length > 0;
   function problems(shop, allowTest) {
     const out = [], s = (shop && shop.seller) || {}, seen = new Set(), links = new Set();
-    for (const k of ['name', 'regNo', 'address', 'phone', 'email']) if (!full(s[k])) out.push('seller.' + k);
+    for (const k of ['name', 'address', 'phone', 'email']) if (!full(s[k])) out.push('seller.' + k);
     if (full(s.email) && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(s.email)) out.push('seller.email: формат');
     if (!full(shop.printDays)) out.push('printDays');
     if (shop.currency !== 'EUR') out.push('currency');

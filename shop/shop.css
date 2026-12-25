@@ -10,5 +10,5 @@ h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.2}h1{font-size:
 .cta{display:block;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:5px;background:#e4bb79;color:#151b18;font:600 16px/1.6 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 section{padding:24px 0;border-top:1px solid #e4c28d38}li{margin:6px 0}#paid{padding:14px 16px;border:1px solid #e4bb79;border-radius:5px}
 form{display:grid;gap:14px;max-width:460px}label span{display:block;margin-bottom:4px}input{width:100%;min-height:48px;padding:10px 12px;background:#1b2422;color:inherit;border:1px solid #8d8a79;border-radius:5px;font:inherit}
-pre{white-space:pre-wrap;background:#1b2422;padding:14px;border-radius:5px;font:inherit}#cancelR{max-width:460px}address{font-style:normal;white-space:pre-line}
+pre{white-space:pre-wrap;background:#1b2422;padding:14px;border-radius:5px;font:inherit}#cancelR{max-width:460px}address{font-style:normal;white-space:pre-line;unicode-bidi:plaintext}
 :focus-visible{outline:3px solid #e4bb79;outline-offset:3px}
