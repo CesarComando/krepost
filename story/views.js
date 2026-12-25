@@ -49,6 +49,7 @@ function mount(node,mode,content){
   else if(action==='story')$('exhibitEntry').click();
   else if(action==='intro')film.show();
   else if(action==='gal')$('galRow').click();
+  else if(action==='tn')$('tnRow').click();
   else goView(action);
  };
  return root;
@@ -61,7 +62,7 @@ function home(){
  ];
  const content=`<header><div class="wrap bar">
  <button class="logo" data-go="home">${star}<span>Dinaburga <b>1810</b></span></button>
- <nav><button data-go="home">${compare}</button><button data-go="gal">${words.archive}</button><button data-go="audio">${audio}</button><button data-go="cinema">${words.series}</button><button data-go="story">${$('exhibitEntryTitle').textContent}</button></nav>
+ <nav><button data-go="tn">${compare}</button><button data-go="gal">${words.archive}</button><button data-go="audio">${audio}</button><button data-go="cinema">${words.series}</button><button data-go="story">${$('exhibitEntryTitle').textContent}</button></nav>
  <slot name="tools"></slot></div></header>
  <section class="pair wrap"><div class="copy"><div class="eyebrow">Daugavpils · Latvija</div>
  <h1>${words.first}<br><em>${words.second}</em></h1><p>${words.hint}</p>
@@ -96,7 +97,7 @@ function album(box,list){
  <div class="eyebrow">${words.archive}</div>
  <h1>Dinaburga<br><em>${words.album}</em></h1>
  <p>${list.length} ${words.photos}</p>
- <div class="actions">${mapBtn}<button data-go="home">${compare}${ico('arrow')}</button></div></div>
+ <div class="actions">${mapBtn}<button data-go="tn">${compare}${ico('arrow')}</button></div></div>
  <figure class="print"><button aria-label="${words.archive}"><img id="photo" alt=""><i>${ico('zoom')}</i></button><figcaption><span id="caption"></span><span id="count"></span></figcaption></figure></section>
  <section class="wrap reel"><div class="row"><h2>${words.picks}</h2>${arrowButtons()}</div><div class="thumbs"></div></section>
  <div class="wrap search"><input id="finder" type="search"><span id="found" role="status"></span></div>`);
@@ -174,6 +175,9 @@ function resume(){
  if(watch)watch.textContent=s?film.tx('cont')+' · '+two(Number(s.i)+1):film.tx('watch');
 }
 function exhibit(root){
+ // 25.12.2026: главная тоже называется «Крепость сквозь время» — у выставки своё имя, чтобы экраны не путались
+ const title=root.querySelector('.hero-title');
+ if(title){title.textContent=$('exhibitEntryTitle').textContent;title.lang=lang}
  const brand=root.querySelector('.ledger-brand');
  if(brand){
   brand.href='./';brand.title=T('Главная');brand.dataset.exhibitExit='home';
