@@ -624,14 +624,15 @@ async function syncExhibit() {
   window.dinaViews?.exhibit(root);
   portalIn(root);
   addLangPicker(root);
-  // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026)
+  // Все языки — окно книги: промо, превью 7 страниц; вся книга — покупка на Amazon, номер заказа открывает любой язык (14.12.2026);
+  // русская — целиком бесплатно для всех (27.12.2026, BOOK_FREE в index.html)
   for (const download of root.querySelectorAll('[data-book-edition]')) {
     const L = download.dataset.bookEdition;
     download.removeAttribute('download');
     download.removeAttribute('target');
     download.href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
     const pages = download.querySelector('small');
-    if (pages) pages.textContent = '🔒 7 / ' + pages.textContent.replace(/\D+/g, '');
+    if (pages) pages.textContent = (BOOK_FREE.includes(L) ? '🔓 ' : '🔒 7 / ') + pages.textContent.replace(/\D+/g, '');
     download.addEventListener('click', e => {
       if (typeof window.openBook !== 'function') return;
       e.preventDefault();
