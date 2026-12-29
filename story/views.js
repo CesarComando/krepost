@@ -4,6 +4,10 @@ const film=window.dinaFilm;
 if(!film || !Element.prototype.attachShadow)return;
 const lang=film.cur(), col=film.codes.indexOf(lang);
 const label=line=>line.split('|')[col];
+const offline=label('Доступно без сети|Pieejams bezsaistē|Available offline|Offline verfügbar|Dostępne offline|Pasiekiama neprisijungus|Disponible hors connexion|Disponible sin conexión|Saadaval võrguühenduseta|Dostupné offline|Disponibile offline|离线可用|متاح دون اتصال');
+const allPairs=label('Все сравнения|Visi salīdzinājumi|All comparisons|Alle Vergleiche|Wszystkie porównania|Visi palyginimai|Toutes les comparaisons|Todas las comparaciones|Kõik võrdlused|Všechna srovnání|Tutti i confronti|全部对比|كل المقارنات');
+const fortress=label('Даугавпилсская крепость|Daugavpils cietoksnis|Daugavpils Fortress|Festung Daugavpils|Twierdza Dyneburg|Daugpilio tvirtovė|Forteresse de Daugavpils|Fortaleza de Daugavpils|Daugavpilsi kindlus|Daugavpilská pevnost|Fortezza di Daugavpils|陶格夫匹尔斯堡垒|قلعة داوغافبيلس');
+document.title=fortress+' · Dinaburga 1810';
 const words={
  first:label('Крепость|Cietoksnis|Fortress|Festung|Twierdza|Tvirtovė|La forteresse|La fortaleza|Kindlus|Pevnost|La fortezza|堡垒|القلعة'),
  second:label('сквозь время|cauri laikiem|through time|im Wandel der Zeit|przez wieki|per amžius|au fil du temps|en el tiempo|läbi aegade|v čase|nel tempo|穿越时光|عبر الزمن'),
@@ -49,6 +53,9 @@ function mount(node,mode,content){
   else if(action==='story')$('exhibitEntry').click();
   else if(action==='intro')film.show();
   else if(action==='gal')$('galRow').click();
+  else if(action==='book')$('bookRow').click();
+  else if(action==='guideInfo')$('guidesRow').click();
+  else if(action==='tn')$('tnRow').click();
   else goView(action);
  };
  return root;
@@ -56,12 +63,19 @@ function mount(node,mode,content){
 function home(){
  const cards=[
   ['story/assets/hero.webp',words.archive,'total','pic','gal'],
-  ['story/assets/guide_intro_plan.webp',audio,'route','ear','audio'],
+  ['photos/book_teaser_sobor.jpg',T('Книга о крепости'),'book','pic','book'],
   ['film/6.jpg',words.series,'film','play','cinema']
  ];
+ const walking=[
+  ['story/assets/guide_intro_plan.webp',audio,'route','ear','audio'],
+  ['story/assets/guide_mikhail_gate.webp',T('Квесты'),'walk','pin','quests'],
+  ['story/assets/nikolaja-2026-aligned.webp',T('Информация и как добраться'),'visit','map','guideInfo']
+ ];
+ const atHome=label('Из дома|No mājām|From home|Von zu Hause|Z domu|Iš namų|À la maison|Desde casa|Kodust|Z domova|Da casa|在家探索|من المنزل');
+ const onSite=label('В крепости|Cietoksnī|At the fortress|Vor Ort|W twierdzy|Tvirtovėje|Sur place|En la fortaleza|Kindluses|V pevnosti|In fortezza|在要塞|في القلعة');
  const content=`<header><div class="wrap bar">
  <button class="logo" data-go="home">${star}<span>Dinaburga <b>1810</b></span></button>
- <nav><button data-go="home">${compare}</button><button data-go="gal">${words.archive}</button><button data-go="audio">${audio}</button><button data-go="cinema">${words.series}</button><button data-go="story">${$('exhibitEntryTitle').textContent}</button></nav>
+ <nav><button data-go="tn">${compare}</button><button data-go="gal">${words.archive}</button><button data-go="audio">${audio}</button><button data-go="cinema">${words.series}</button><button data-go="story">${$('exhibitEntryTitle').textContent}</button></nav>
  <slot name="tools"></slot></div></header>
  <section class="pair wrap"><div class="copy"><div class="eyebrow">Daugavpils · Latvija</div>
  <h1>${words.first}<br><em>${words.second}</em></h1><p>${words.hint}</p>
@@ -70,10 +84,22 @@ function home(){
  <img src="story/assets/nikolaja-2026-aligned.webp" alt="${gate}, 2026"><img class="old" src="story/assets/nikolaja-zima-1to1.webp" alt="${gate}, 1920">
  <b>≈ 1920</b><b>2026</b><div class="line"><i>${ico('side')}</i></div>
  <input type="range" min="0" max="100" value="50" aria-label="${compare}"></div>
- <figcaption>${ico('pin')}${gate}<span dir="ltr">55°53′ N　26°29′ E</span></figcaption></figure></section>
- <section class="wrap discover"><h2>${words.explore}</h2><div class="cards">
- ${cards.map(([img,n,tag,icon,go])=>`<button data-go="${go}"><img loading="lazy" alt="" src="${img}"><i>${ico(icon)}</i><div><small id="${tag}"></small><strong>${n}</strong></div>${ico('up')}</button>`).join('')}</div></section>`;
+ <figcaption>${ico('pin')}${gate}<button data-go="tn" class="pairs">${allPairs} · ${tnPairs().length} ${ico('arrow')}</button></figcaption></figure></section>
+ <section class="wrap discover"><h2>${words.explore}</h2>
+ <div class="modes" role="group" aria-label="${words.explore}">
+  <button aria-pressed="true">${atHome}</button>
+  <button aria-pressed="false">${onSite}</button>
+ </div><div class="cards">
+ ${cards.concat(walking).map(([img,n,tag,icon,go],i)=>`<button data-go="${go}" ${i>=3?"hidden":""}><img loading="lazy" alt="" src="${img}"><i>${ico(icon)}</i><div><small id="${tag}"></small><strong>${n}</strong></div>${ico('up')}</button>`).join('')}</div></section>`;
  const root=mount($('hero'),1,content);
+ const modes=root.querySelectorAll('.modes button');
+ modes.forEach((mode,i)=>mode.onclick=()=>{
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(b===mode)));
+  root.querySelectorAll('.cards button').forEach((b,j)=>b.hidden=Math.floor(j/3)!==i);
+ });
+ root.getElementById('book').textContent='PDF';
+ root.getElementById('walk').textContent=words.explore;
+ root.getElementById('visit').textContent='Daugavpils';
  const range=root.querySelector('input');
  range.oninput=()=>root.querySelector('.split').style.setProperty('--pos',range.value+'%');
  function update(){
@@ -85,6 +111,12 @@ function home(){
  }
  update();addEventListener('pageshow',update);
  $('list').classList.add('newEdition');
+ const sheet=root.querySelector('link');
+ if(sheet.sheet) revealEdition();
+ else {
+  sheet.addEventListener('load',revealEdition,{once:true});
+  sheet.addEventListener('error',revealEdition,{once:true});
+ }
  $('list').dataset.page=view;
 }
 function album(box,list){
@@ -96,10 +128,10 @@ function album(box,list){
  <div class="eyebrow">${words.archive}</div>
  <h1>Dinaburga<br><em>${words.album}</em></h1>
  <p>${list.length} ${words.photos}</p>
- <div class="actions">${mapBtn}<button data-go="home">${compare}${ico('arrow')}</button></div></div>
+ <div class="actions">${mapBtn}<button data-go="tn">${compare}${ico('arrow')}</button></div></div>
  <figure class="print"><button aria-label="${words.archive}"><img id="photo" alt=""><i>${ico('zoom')}</i></button><figcaption><span id="caption"></span><span id="count"></span></figcaption></figure></section>
- <section class="wrap reel"><div class="row"><h2>${words.picks}</h2>${arrowButtons()}</div><div class="thumbs"></div></section>
- <div class="wrap search"><input id="finder" type="search"><span id="found" role="status"></span></div>`);
+ <div class="wrap search"><input id="finder" type="search"><span id="found" role="status"></span></div>
+ <section class="wrap reel"><div class="row"><h2>${words.picks}</h2>${arrowButtons()}</div><div class="thumbs"></div></section>`);
  const $r=q=>root.querySelector(q);
  let current=0;
  const buttons=picks.map((s,i)=>{
@@ -121,6 +153,12 @@ function album(box,list){
  const input=$r('#finder');input.placeholder=$('q').placeholder;input.setAttribute('aria-label',input.placeholder);
  input.oninput=()=>{
   const keys=input.value.trim().toLowerCase().split(/\s+/);
+  const term=input.value.trim(), url=new URL(location.href);
+  if(term) url.searchParams.set('find',term);
+  else url.searchParams.delete('find');
+  if(url.href!==location.href) history.replaceState(history.state,'',url);
+  box.classList.toggle('searching',!!term);
+  $r('.reel').hidden=!!term;
   let count=0;
   box.querySelectorAll('.galSec').forEach((section,i)=>{
    let found=0;
@@ -129,10 +167,19 @@ function album(box,list){
     if(!b.hidden)found++;
    }
    count+=found;
+   const h=section.querySelector('h3');
+   h.dataset.label ||= h.textContent.replace(/ · \d+$/,'');
+   h.textContent=h.dataset.label+' · '+found;
    section.hidden=!found;
    box.querySelectorAll('.galJump .chip')[i].hidden=!found;
   });
-  $r('#found').textContent=input.value?count+' / '+list.length:'';
+  $r('#found').textContent=term?count+' / '+list.length:'';
+  box.querySelector('.galJump').hidden=!count;
+  box.querySelector('.galIntro').hidden=!!term;
+ };
+ return ()=>{
+  input.value=new URL(location.href).searchParams.get('find')||'';
+  input.oninput();
  };
 }
 
@@ -167,6 +214,17 @@ function cinema(){
  <div class="strip">${episodes.map(([n,years,names])=>`<a href="${film.link()}&ep=${n}"><div><img loading="lazy" decoding="async" src="film/${n}.jpg" alt=""><b>${two(n)}</b><i>${ico('play')}</i></div><small>${years}</small><strong>${names[col]}</strong></a>`).join('')}</div></section>`);
  resume();
  const strip=root.querySelector('.strip');
+ strip.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  const url=new URL(location.href);
+  url.searchParams.set('episode',new URL(a.href).searchParams.get('ep'));
+  history.replaceState(history.state,'',url);
+ });
+ const ep=Number(new URL(location.href).searchParams.get('episode'));
+ if(ep>0&&strip.children[ep-1])requestAnimationFrame(()=>{
+  const a=strip.children[ep-1];a.classList.add('returnEpisode');
+  a.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+ });
  for(const b of root.querySelectorAll('[data-dir]'))b.onclick=()=>strip.scrollBy({left:Number(b.dataset.dir)*(strip.firstChild.offsetWidth+18)*(innerWidth<760?1:3),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function resume(){
@@ -213,15 +271,34 @@ function exhibit(root){
   cell.lang=lang;
  }
 }
-window.dinaViews={album,cinema,exhibit};
+const layers=[
+ label('Фотографии на карте|Fotoattēli kartē|Photos on the map|Fotos auf der Karte|Zdjęcia na mapie|Nuotraukos žemėlapyje|Photos sur la carte|Fotos en el mapa|Fotod kaardil|Fotografie na mapě|Foto sulla mappa|地图上的照片|الصور على الخريطة'),
+ audio,
+ label('Ворота крепости|Cietokšņa vārti|Fortress gates|Festungstore|Bramy twierdzy|Tvirtovės vartai|Portes de la forteresse|Puertas de la fortaleza|Kindluse väravad|Brány pevnosti|Porte della fortezza|要塞城门|بوابات القلعة'),
+ label('Рядом со мной|Man tuvumā|Near me|In meiner Nähe|W pobliżu|Šalia manęs|À proximité|Cerca de mí|Minu lähedal|V mém okolí|Vicino a me|附近|بالقرب مني'),
+ label('Уже посещённые|Apmeklētās vietas|Visited places|Besuchte Orte|Odwiedzone miejsca|Aplankytos vietos|Lieux visités|Lugares visitados|Külastatud kohad|Navštívená místa|Luoghi visitati|已到访地点|الأماكن التي زرتها')
+];
+
+window.dinaViews={album,cinema,exhibit,layers,offline};
 {const c=document.getElementById('v2CinemaSec');if(c)c.style.setProperty('display','none','important')}
 addEventListener('pageshow',resume);
 home();
 if(view==='gal'||view==='cinema')renderList();
 const direct=new URL(location.href);
-if(['cinema','gal'].includes(direct.searchParams.get('view'))){
- const dest=direct.searchParams.get('view');
- direct.searchParams.delete('view');history.replaceState(history.state,'',direct);
- goView(dest);
+if(view==='map')renderMap();
+const dest=direct.searchParams.get('view');
+if(['cinema','gal','tn','book','guide','quests','lib'].includes(dest)&&view==='home'){
+ // Keep a clean home entry underneath direct links, including after reload.
+ const route=new URL(direct);
+ for(const key of ['view','find','episode'])direct.searchParams.delete(key);
+ history.replaceState(history.state,'',direct);
+ if(dest==='book'||dest==='guide'){
+  if(dest==='book')openBook();else openGuide();
+  history.replaceState(history.state,'',route);
+ }else{
+  pushView();
+  history.replaceState(history.state,'',route);
+  setView(dest);
+ }
 }
 })();

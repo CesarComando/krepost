@@ -152,7 +152,16 @@ h2{font-size:26px}.discover h2{gap:16px}.cards{grid-template-columns:1fr;margin-
 .episodes .strip{padding-bottom:18px;scrollbar-width:thin}
 #finder{font:400 16px Inter,sans-serif;color:var(--ink);border:1px solid var(--rule);padding:13px;width:min(400px,100%);background:var(--paper);border-radius:4px}
 #found{margin-inline:12px}
-.search{margin-top:30px}
+.search{margin:0 auto 26px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search #finder{flex:1;min-width:170px}
+#found{margin:0;white-space:nowrap;font-weight:600}
+.reel[hidden]{display:none}
+.pair figcaption{flex-wrap:wrap;padding-top:6px}
+.pair .pairs{display:flex;align-items:center;gap:6px;margin-inline-start:auto;min-height:44px;font-weight:600;color:var(--metal);text-align:end}
+.pair .pairs svg{width:18px}
+.strip a.returnEpisode{outline:2px solid var(--metal);outline-offset:-2px}
+@media(max-width:760px){.pair figcaption{font-size:12px}.v1 .pair{row-gap:22px}}
+:host-context([dir=rtl]) .pairs svg{transform:rotate(180deg)}
 :host-context([dir=rtl]) .feature:after{transform:scaleX(-1)}
 :host-context([data-theme=light]) .v1{--paper:#f7f1e5;--ink:#252c26;--metal:#89371e;--faint:#414944;--on:#fff;--rule:#63564155}
 :host-context([data-theme=light]) .v1 main:before{mix-blend-mode:multiply}
@@ -193,3 +202,11 @@ h2{font-size:26px}.discover h2{gap:16px}.cards{grid-template-columns:1fr;margin-
 .v2 .album .copy h1{overflow-wrap:normal}
 .v3 .feature h1{max-width:13em}
 .v3 .actions .cta{height:auto;min-height:52px;padding-block:10px}
+
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.modes button{min-height:44px;padding:8px 20px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--rule);border-radius:24px}
+.modes button[aria-pressed=true]{color:var(--on);background:var(--metal);border-color:var(--metal)}
+.cards button[hidden]{display:none}
+.cards button strong{overflow-wrap:anywhere}
+.cards button div{min-width:0}
+@media(min-width:1120px){.discover{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 24px}.discover .cards{grid-column:1/-1}.modes{margin:0}}
