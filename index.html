@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dinaburga 1810</title>
+<title>Daugavpils cietoksnis • Dinaburga 1810</title>
+<link rel="preload" href="story/views.js" as="script">
+<link rel="preload" href="film/intro.js" as="script">
+<link rel="preload" href="story/assets/nikolaja-zima-1to1.webp" as="image">
+<link rel="preload" href="story/assets/nikolaja-2026-aligned.webp" as="image">
+<style>
+html.editionPending #list { visibility:hidden }
+html.editionPending body:before { content:"Dinaburga 1810"; position:fixed; inset:0; display:grid; place-items:center; background:#121918; color:#e4bb79; font:26px Georgia,serif }
+</style>
+<script>
+function revealEdition(){document.documentElement.classList.remove('editionPending')}
+if(Element.prototype.attachShadow){
+  document.documentElement.classList.add('editionPending');
+  // If a script fails, keep the original interface usable.
+  addEventListener('DOMContentLoaded',()=>{if(!window.dinaViews) revealEdition()},{once:true});
+  setTimeout(revealEdition,10000);
+}
+</script>
 <link rel="preload" href="story/views.css" as="style">
 <link rel="icon" href="icons/fort-48.png" sizes="48x48">
 <link rel="icon" href="icons/fort-192.png" sizes="192x192">
@@ -1005,7 +1022,14 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #botNav .tab.on::after { content:""; position:absolute; bottom:-2px; left:28%; right:28%; height:3px; border-radius:2px; background:#f3c650; }
 
   #mapView { margin:0; }
-  #map { height:calc(100dvh - 250px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); min-height:280px; background:#2a231b; }
+  #map { height:calc(100dvh - 294px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); min-height:280px; background:#2a231b; }
+  #pinMode { display:block;margin:4px auto 8px;padding:8px 14px;width:calc(100% - 32px);max-width:550px;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:8px;font:600 14px/1.35 Inter,system-ui,sans-serif }
+  #mapLegend[hidden],#tn .tnCard[hidden],#gal .galItem[hidden],#gal .galJump .chip[hidden],#gal .galSec[hidden],#gal .galJump[hidden],#gal .galIntro[hidden],#gal.searching #galEraBtn,#v2CinemaSec[hidden] {display:none!important}
+  #list.newEdition #gal #galEraBtn {background:#29231b}
+  #list.newEdition #gal #galEraBtn .gT {color:#fff3dd}
+  #list.newEdition #gal #galEraBtn .gN {color:#eed6b1}
+  #tn .tnSave {min-height:44px;padding:8px 16px}
+  .leaflet-marker-icon.pin:focus-visible {outline:3px solid #0861ac;outline-offset:3px}
   #mapBar { display:flex; align-items:center; gap:10px; padding:10px 16px 4px; }
   #locBtn { flex:none; min-height:0; padding:9px 14px; border-radius:12px; background:linear-gradient(#f4c64b,#d9a52c); color:#2b1d08; font:700 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
   #mapInfo { color:var(--muted); font-size:13px; }
@@ -1720,7 +1744,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <section id="list" class="screen">
   <header id="hero" class="edition-hero">
     <img class="edition-plan" src="story/assets/guide_intro_plan.webp" alt="" aria-hidden="true" width="714" height="714">
-    <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="high">
+    <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="low">
     <div id="heroTop" slot="tools">
       <span class="edition-brand" lang="lv">Dinaburga 1810</span>
       <button type="button" id="installTop" hidden aria-label="Скачать на телефон" title="Скачать на телефон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span>Скачать</span></button>
@@ -1772,7 +1796,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
       <button type="button" id="bookRow"><b><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
       <button type="button" id="eraRow"><b><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></b><span class="gT"></span><small class="gN"></small></button>
     </div>
-    <section class="v2-csec" id="v2CinemaSec" aria-label="Ожившая хроника 1810–1812">
+    <section hidden class="v2-csec" id="v2CinemaSec" aria-label="Ожившая хроника 1810–1812">
       <div class="v2-chead"><h2>Ожившая хроника 1810–1812</h2><small>12 видео-глав</small></div>
       <div class="v2-rail" id="v2Rail"></div>
     </section>
@@ -1813,10 +1837,11 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
   <div id="chips" hidden></div>
   <div id="cards" hidden></div>
   <div id="mapView" hidden>
+    <select id="pinMode" aria-label="Map"></select>
     <div id="map"></div>
     <div id="tipBar" hidden></div>
     <div id="mapBar"><button type="button" id="locBtn">📍 Где я</button><span id="mapInfo"></span></div>
-    <p id="mapLegend"><i class="lg todo"></i> не посещено <i class="lg done"></i> посещено <i class="lg near"></i> рядом с вами <i class="lg stop">1</i> точка аудиогида</p>
+    <p id="mapLegend"><i class="lg todo"></i> не посещено <i class="lg done"></i> посещено <i class="lg near"></i> рядом с вами</p>
   </div>
   <div id="lib" hidden></div>
   <div id="cinema" hidden></div>
@@ -2186,6 +2211,9 @@ translateDom(document.body); // язык: i18n.js
       if (l === LANG) return close();
       // 17.12.2026: после перезагрузки на новом языке вернуться в ту же вкладку (камера возвращается сама — RESUME_KEY)
       try { if (['map', 'quests', 'lib', 'cinema', 'gal'].includes(view) && $('cam').hidden) sessionStorage.setItem('krepost.langView', view); } catch { /* нет хранилища */ }
+      const url = new URL(location.href);
+      url.searchParams.set('lang', l);
+      history.replaceState(history.state, '', url);
       setLang(l);
     };
     list.append(o);
@@ -2801,6 +2829,12 @@ async function renderLib() {
 function setView(v) {
   if (v !== view) track('view', v);
   view = v;
+  const url = new URL(location.href);
+  if (['gal','cinema','map','tn','quests','lib'].includes(v)) url.searchParams.set('view',v);
+  else url.searchParams.delete('view');
+  if (v !== 'gal') url.searchParams.delete('find');
+  if (v !== 'cinema') url.searchParams.delete('episode');
+  if (url.href !== location.href) history.replaceState(history.state,'',url);
   const navOf = { home: 'home', all: 'home', obj: 'home', cinema: 'home', gal: 'home', tn: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
   for (const b of document.querySelectorAll('#botNav .tab')) b.classList.toggle('on', b.dataset.view === navOf);
   const home = v === 'home', all = v === 'all';
@@ -3251,12 +3285,36 @@ function tnSlider(p) {
   st.append(o, af, tl, tr, dv, r);
   return st;
 }
+for (const event of ['online','offline']) addEventListener(event,()=>{ if(view==='tn') $('tn').refreshPairs?.(); });
 function renderTn() {
   const box = $('tn'); box.replaceChildren();
   const pairs = tnPairs(), rest = tnOldOnly();
   const intro = document.createElement('p'); intro.className = 'galIntro';
   intro.textContent = Tf('Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.', { n: pairs.length });
   box.append(intro);
+  const save = document.createElement('button'), status = document.createElement('p');
+  save.className = 'tnSave'; status.className = 'galIntro'; status.setAttribute('role','status');
+  const files = p => [p.then || p.old.src, p.now];
+  async function availability() {
+    const have = await cachedPaths();
+    const available = pairs.filter(p => files(p).every(u => have.has(pathOf(u))));
+    const complete = available.length === pairs.length;
+    status.textContent = window.dinaViews.offline + ' · ' + available.length + ' / ' + pairs.length;
+    save.textContent = complete ? T('✓ Сохранено для прогулки') : '↓ ' + T('Тогда и сейчас') + ' · ' + pairs.length;
+    save.disabled = complete || !navigator.onLine;
+    for (const [i,card] of [...box.querySelectorAll('.tnCard')].entries())
+      card.hidden = !navigator.onLine && !available.includes(pairs[i]);
+  }
+  save.onclick = async () => {
+    save.disabled = true;
+    try { await saveOffline([...new Set(pairs.flatMap(files))],save); }
+    finally { await availability(); }
+  };
+  if (window.dinaViews && pairs.length && 'caches' in window) {
+    box.append(save,status);
+    box.refreshPairs = availability;
+    availability();
+  }
   for (const p of pairs) {
     const c = document.createElement('div'); c.className = 'tnCard';
     const inf = document.createElement('div'); inf.className = 'tnInfo';
@@ -3274,7 +3332,7 @@ function renderTn() {
     inf.append(b, where, cr1, cr2);
     c.append(tnSlider(p), inf); box.append(c);
   }
-  if (rest.length) {
+  if (rest.length && navigator.onLine) {
     const h = document.createElement('h3'); h.textContent = T('Пока только старое фото') + ' · ' + rest.length; box.append(h);
     const d = document.createElement('p'); d.className = 'galIntro'; d.textContent = T('Современного снимка с той же точки пока нет. Можно найти это место и снять его самому — в игре с камерой.'); box.append(d);
     for (const g of GROUPS) {
@@ -3298,7 +3356,7 @@ function renderTn() {
 function renderGallery() {
   const box = $('gal'); box.replaceChildren();
   const list = gallerySpots();
-  window.dinaViews?.album(box,list);
+  const search = window.dinaViews?.album(box,list);
   const secs = GAL_PERIODS.map(p => ({ ...p, items: [] }));
   for (const s of list) { const y = yearOfSpot(s); (secs.find(p => y <= p.to) || secs[secs.length - 1]).items.push(s); }
   const used = secs.filter(p => p.items.length);
@@ -3326,7 +3384,13 @@ function renderGallery() {
       const g = groupOf(s);
       if (g && g !== 'Другое' && g !== 'Солдаты и люди') { const pl = document.createElement('small'); pl.textContent = '📍 ' + T(g); gi.append(pl); }
       b.append(img, gi);
-      b.onclick = () => { track('feature', 'gallery_photo'); openIllus(s, p.items); };
+      b.galleryPhoto = s;
+      b.onclick = () => {
+        track('feature', 'gallery_photo');
+        const matches = box.classList.contains('searching')
+          ? Array.from(box.querySelectorAll('.galItem:not([hidden])'), el => el.galleryPhoto) : p.items;
+        openIllus(s, matches);
+      };
       grid.append(b);
     }
     sec.append(grid); box.append(sec);
@@ -3340,6 +3404,7 @@ function renderGallery() {
     er.onclick = () => $('eraRow').onclick();
     box.append(er);
   }
+  if (search) search();
 }
 function renderEraRow() {
   const n = allSpots().filter(s => s.era && !s.hidden && !hiddenIds.includes(s.id)).length;
@@ -3403,7 +3468,8 @@ function renderBookDlg() {
   $('bookQs').replaceChildren(...['Есть ли под крепостью подземный ход — и куда он ведёт по легенде?', 'Куда исчез бронзовый орёл с фонтана 1912 года?', 'Где на самом деле сидел Кюхельбекер, друг Пушкина?', 'Кто из узников острога нарисовал свою камеру?'].map(q => {
     const li = document.createElement('li'); li.textContent = T(q); return li;
   }));
-  $('bookIntro').textContent = open && !bookFree() ? T('Спасибо за поддержку! Вся книга открыта.') : T('Полная история Даугавпилсской крепости: от иезуитов XVIII века до наших дней. Около 230 страниц, архивные планы и снимки. У фактов — источники, у легенд — пометки.') + ' ' + (open ? T('Вся книга на русском — бесплатно.') : T('Ответы — в книге. Первые 7 страниц бесплатно.'));
+  const pages = {ru:254,lv:241,en:248,lt:239,pl:249,de:256,cs:234,et:235,fr:249,it:249,es:254,zh:223,ar:232};
+  $('bookIntro').textContent = open && !bookFree() ? T('Спасибо за поддержку! Вся книга открыта.') : T('Полная история Даугавпилсской крепости: от иезуитов XVIII века до наших дней. Около 230 страниц, архивные планы и снимки. У фактов — источники, у легенд — пометки.').replace('230', String(pages[L] || 230)) + ' ' + (open ? T('Вся книга на русском — бесплатно.') : T('Ответы — в книге. Первые 7 страниц бесплатно.'));
   $('bookSrc').textContent = T("Автор — житель крепости: живёт в ней 31 год, знал многих её жителей 1920–30-х годов рождения и застал многие здания, валы, редюиты и казематы до их разрушения, когда там ещё было безопасно.") + ' ' + T("Своими глазами видел капитальный ремонт труб и дорог в крепости до укладки брусчатки и те самые старые трубы, спускался под мост, видел, как в 2003 году закрывали школу. Бывал во всех зданиях, которые сегодня закрыты, — в госпитале, школе, Инженерном арсенале до реконструкции. Работал строителем в Ditton Būve и строил Центр Марка Ротко.") + ' ' + T("Автор работал с гидами крепости и по одобренным ими источникам. Консультировался с: Виталий Петкун (главный консультант), Галина Верёвочникова, mantojums.lv, Даугавпилсский краеведческий и художественный музей, музей «Pie komandanta».");
   $('bookPrev').href = 'books/preview/' + BOOK_FILES[L] + '_preview.pdf';
   $('bookPrev').textContent = T('📄 Читать первые 7 страниц');
@@ -3418,7 +3484,7 @@ function renderBookDlg() {
   $('bookTxErr').hidden = true;
   $('bookTxErr').textContent = T('Введите номер заказа Amazon, например 123-1234567-1234567.');
   $('bookPaid').textContent = T('✅ Я купил(а) — открыть книгу');
-  $('bookFull').textContent = T('⬇ Скачать всю книгу (PDF)');
+  $('bookFull').textContent = L === 'ru' ? '↓ Скачать бесплатно · PDF · 254 стр. · 13,7 МБ' : T('⬇ Скачать всю книгу (PDF)');
   $('bookFull').hidden = !open;
   $('bookBack').textContent = T('Назад');
 }
@@ -4054,7 +4120,7 @@ function renderObj() {
 
 /* ===== Без интернета: заранее сохранить снимки (и саму страницу) в памяти телефона ===== */
 const PHOTO_CACHE = 'krepost-photos', OFF_CACHE = 'krepost-offline';
-const SHELL = ['./', 'index.html', 'spots.js', 'quests.js', 'mosaics.js', 'history.js', 'guide.js', 'i18n.js', ...(window.I18N_FILES || []),
+const SHELL = ['./', 'index.html', 'tn.js', 'spots.js', 'quests.js', 'mosaics.js', 'history.js', 'guide.js', 'i18n.js', ...(window.I18N_FILES || []),
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/qrcode/qrcode.js', 'vendor/fonts/fonts.css', 'manifest.webmanifest',
   'icons/fort-48.png', 'icons/fort-192.png', 'icons/fort-apple-180.png', 'story/exhibit.js', 'story/exhibit-i18n.js', 'film/intro.js', 'story/views.js', 'story/views.css',
   'story/scrollcraft.js', 'story/scrollcraft.css', 'story/exhibit.css', 'story/edition.css', 'story/assets/fonts/fonts.css',
@@ -4136,7 +4202,7 @@ async function paintOffInfo() {
   fb.textContent = Tf('⬇ Скачать все снимки для прогулки · ≈ {mb} МБ', { mb: Math.round(spots.length * 0.22) });
   tb.textContent = Tf('⬇ Только миниатюры (быстрее) · ≈ {mb} МБ', { mb: Math.round(spots.length * 0.035) });
 }
-document.querySelector('[data-off=full]').onclick = e => saveOffline(photoUrls(visibleSpots(), true), e.currentTarget);
+document.querySelector('[data-off=full]').onclick = e => saveOffline([...new Set([...photoUrls(visibleSpots(), true), ...tnPairs().flatMap(p => [p.then || p.old.src, p.now])])], e.currentTarget);
 document.querySelector('[data-off=thumbs]').onclick = e => saveOffline(photoUrls(visibleSpots(), false), e.currentTarget);
 
 /* ===== Поиск и фильтры ===== */
@@ -4191,6 +4257,19 @@ function distM(a, b) {
 }
 async function renderMap() {
   $('subTitle').textContent = T('Карта крепости');
+  const picker = $('pinMode');
+  picker.setAttribute('aria-label', T('Карта крепости'));
+  if (!picker.options.length || (picker.options.length===2 && window.dinaViews)) {
+    picker.replaceChildren();
+    const labels = window.dinaViews?.layers || [T('Галерея старых фото'),T('Аудиогид')];
+    labels.forEach((text,i) => picker.add(new Option(text,['photos','guide','gates','near','done'][i])));
+    picker.onchange = () => {
+      if(picker.value==='near' && !mePos) { drawPins(); $('locBtn').click(); return; }
+      if(picker.value==='guide' && lmap) lmap.fitBounds(GD.stops.filter(s=>s.pos).map(s=>s.pos),{padding:[36,36],maxZoom:17});
+      drawPins();
+    };
+  }
+  if (mapFocus) picker.value='photos';
   try { await loadLeaflet(); } catch { $('mapInfo').textContent = T('Карта не загрузилась. Проверьте интернет.'); return; }
   if (view !== 'map') return;
   if (!lmap) {
@@ -4248,7 +4327,7 @@ async function renderMap() {
     } else if (lmap._fitFirst) {
       lmap._fitFirst = false;
       const all = visibleSpots().map(coordsOf).filter(Boolean).map(p => [p.lat, p.lng]);
-      if (all.length) lmap.fitBounds(L.latLngBounds(all), { padding: [24, 24], maxZoom: 16 });
+      if (all.length) lmap.fitBounds(L.latLngBounds(all), { padding: [24, 24], maxZoom: 16, animate: false });
     }
     drawPins();
   }, 60);
@@ -4269,44 +4348,50 @@ function drawPins() {
   if (!lmap || view !== 'map') return;
   markLayer.clearLayers();
   if (tip) return; // идёт «точка стоит не там»: на карте только передвигаемая метка
-  const z = lmap.getZoom(), CELL = 40;
-  const cells = new Map();
-  let n = 0;
-  for (const s of visibleSpots()) {
-    const p = coordsOf(s);
-    if (!p) continue;
-    n++;
-    const pt = lmap.project([p.lat, p.lng], z);
-    const no = stopNoOf(s);
-    // Издалека (масштаб < 18) все снимки одной точки гида — один кружок с её номером, на месте точки. Ближе — каждый снимок отдельно, с тем же номером.
-    const k = no && z < 18 ? 'stop:' + no : Math.floor(pt.x / CELL) + ':' + Math.floor(pt.y / CELL) + ':' + no;
-    if (!cells.has(k)) cells.set(k, []);
-    cells.get(k).push([s, p]);
+  const mode = $('pinMode').value, z = lmap.getZoom(), groups = [];
+  const guide = mode === 'guide', spots = visibleSpots(), stops = GD.stops.filter(s=>s.pos);
+  $('mapLegend').hidden = guide;
+  // Anchor clusters at a verified point. A cell grid can overlap at cell boundaries.
+  for(const s of guide ? stops : spots) {
+    const p = guide ? {lat:s.pos[0],lng:s.pos[1]} : coordsOf(s);
+    if(!p || (mode==='done' && !found.includes(s.id)) ||
+       (mode==='gates' && !/ворота/i.test(groupOf(s))) ||
+       (mode==='near' && (!mePos || distM(mePos,p)>NEAR_M))) continue;
+    const pos = [p.lat,p.lng], pt = lmap.project(pos,z);
+    let cluster = groups.find(c=>Math.abs(c.pt.x-pt.x)<38 && Math.abs(c.pt.y-pt.y)<38);
+    if(!cluster) { cluster={pt,pos,items:[]}; groups.push(cluster); }
+    cluster.items.push({s,p});
   }
-  for (const [key, group] of cells) {
-    const list = group.map(g => g[0]);
-    const st = key.startsWith('stop:') && GD.stops.find(x => x.n === +key.slice(5));
-    const lat = st && st.pos ? st.pos[0] : group.reduce((a, g) => a + g[1].lat, 0) / group.length;
-    const lng = st && st.pos ? st.pos[1] : group.reduce((a, g) => a + g[1].lng, 0) / group.length;
-    const done = list.filter(s => found.includes(s.id)).length;
-    const near = mePos && group.some(g => distM(mePos, g[1]) < NEAR_M);
-    const cls = done === list.length ? 'done' : near ? 'near' : 'todo';
-    const big = list.length > 1 ? ' many' : '';
-    const nos = [...new Set(list.map(stopNoOf))];
-    const stopNo = nos.length === 1 && nos[0] ? nos[0] : 0;
-    const label = stopNo || ''; // на карте цифра — только номер точки аудиогида; сколько снимков рядом — не пишем, чтобы не путать
-    const icon = L.divIcon({ className: 'pin ' + cls + big + (stopNo ? ' stopNo' : ''), html: `<span>${label}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] });
-    const m = L.marker([lat, lng], { icon }).addTo(markLayer);
-    const samePlace = group.every(g => distM(g[1], group[0][1]) < 15);
-    if (st && st.pos && list.length > 1) {
-      m.on('click', () => lmap.flyTo(st.pos, 18)); // точка гида: приблизить к ней — видны её снимки по отдельности, с тем же номером
-    } else if (list.length > 1 && !samePlace && z < 18) {
-      m.on('click', () => lmap.fitBounds(L.latLngBounds(group.map(g => [g[1].lat, g[1].lng])).pad(0.4), { maxZoom: 19 }));
-    } else {
-      m.bindPopup(() => mapPopup(byYear(list), near), { maxWidth: 260, minWidth: 220 });
-    }
+
+  const layer = $('pinMode').selectedOptions[0].textContent;
+  for(const {pos,items} of groups) {
+    const list=items.map(x=>x.s), many=list.length>1;
+    const near = mePos && items.some(x=>distM(mePos,x.p)<NEAR_M);
+    const cls = guide ? 'todo stopNo' : list.every(s=>found.includes(s.id)) ? 'done' : near ? 'near' : 'todo';
+    const label = guide ? (many ? '+' : list[0].n) : many ? list.length : '';
+    const icon = L.divIcon({className:'pin '+cls+(many?' many':''),html:'<span>'+label+'</span>',iconSize:[30,30],iconAnchor:[15,15]});
+    const title = layer+' · '+(many ? list.length+' · ' : '')+(T(list[0].title || groupOf(list[0]))||'');
+    const m = L.marker(pos,{icon,title}).addTo(markLayer);
+    m.getElement().setAttribute('aria-label',title);
+    if(many && z<19 && items.some(x=>distM(x.p,items[0].p)>15)){
+      m.on('click',()=>lmap.fitBounds(items.map(x=>[x.p.lat,x.p.lng]),{padding:[48,48],maxZoom:19}));
+    }else if(guide){
+      const start = s => { guideRouteSel='full'; openGuide(); guideBuild(s.n,GD.intro ? 1 : 0,'full'); };
+      if(!many) m.on('click',()=>start(list[0]));
+      else {
+        const panel=document.createElement('div');
+        for(const stop of list){
+          const btn=document.createElement('button');btn.textContent=stop.n+' · '+T(stop.title);
+          btn.onclick=()=>start(stop);panel.append(btn);
+        }
+        m.bindPopup(panel);
+      }
+    }else m.bindPopup(()=>mapPopup(byYear(list),near),{maxWidth:260,minWidth:220});
   }
-  $('mapInfo').textContent = Tf('Снимков с известной точкой съёмки: {a} из {b}', { a: n, b: visibleSpots().length });
+  const count=groups.reduce((sum,c)=>sum+c.items.length,0);
+  $('mapInfo').textContent = mode==='photos'
+    ? Tf('Снимков с известной точкой съёмки: {a} из {b}', {a:count,b:spots.length})
+    : layer+' · '+count+(mode==='near'?' · '+NEAR_M+' m':'');
 }
 function mapPopup(list, near) {
   const box = document.createElement('div');
@@ -6271,6 +6356,7 @@ if ('serviceWorker' in navigator) {
 window.getExhibitStats = () => ({
   gallery: gallerySpots().length,
   game: visibleSpots().length,
+  located: visibleSpots().filter(coordsOf).length,
   categories: GROUPS.filter(g => visibleSpots().some(s => groupOf(s) === g)).length,
   stops: GD.stops ? GD.stops.length : 13
 });
@@ -6310,7 +6396,7 @@ if (FROM_SPOT || FROM_PLACE) {
 (() => {
   const q = new URLSearchParams(location.search), g = q.get('obj');
   if (!q.has('obj') && !q.has('lang')) return;
-  q.delete('obj'); q.delete('lang');
+  q.delete('obj');
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   if (g && HIST.groups[g] && g !== 'Солдаты и люди') { track('feature', 'seo_obj'); openObj(g); }
 })();
@@ -6323,11 +6409,11 @@ if (FROM_SPOT || FROM_PLACE) {
   // 24.12.2026: хроника заменена сериалом — старая ссылка ?view=chronicle открывает «Кинозал»
   else if (v === 'chronicle') { q.set('view', 'cinema'); location.replace(location.pathname + '?' + q); }
 })();
-if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle', 'cinema', 'gal'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
+if (!FROM_SPOT && !FROM_PLACE && !['story', 'map', 'chronicle', 'cinema', 'gal', 'tn', 'guide', 'book', 'quests', 'lib'].includes(INITIAL_VIEW)) setTimeout(resumeAfterReload, 300);
 (() => { // 17.12.2026: язык сменили на карте / в квестах / в паспорте — открыть ту же вкладку
   let v = null;
   try { v = sessionStorage.getItem('krepost.langView'); sessionStorage.removeItem('krepost.langView'); } catch { /* */ }
-  if (['map', 'quests', 'lib', 'cinema', 'gal'].includes(v)) goView(v);
+  if (!INITIAL_VIEW && ['map', 'quests', 'lib', 'cinema', 'gal'].includes(v)) goView(v);
 })();
 </script>
 <script>
@@ -6405,7 +6491,7 @@ if (document.documentElement.dir === 'rtl') {
     vid.play().catch(() => {});
   }
   function closeCh() { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.open) dlg.close(); }
-  if (rail) {
+  if (rail && !$('v2CinemaSec').hidden) {
     CH.forEach((ch, idx) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'v2-ccard';
       b.innerHTML = '<div class="v2-cthumb"><img src="story/assets/chronicle-thumbs/' + ch.f.replace(/\.mp4$/, '.webp') + '" width="320" height="180" alt="" loading="lazy" decoding="async"><span class="v2-cep">' + ch.no + ' · ' + T(ch.y) + '</span><span class="v2-cplay">▶</span></div><div class="v2-cmeta"><b>' + T(ch.t) + '</b><small>' + T('Смотреть эпизод') + '</small></div>';
@@ -6794,7 +6880,7 @@ if (document.documentElement.dir === 'rtl') {
           <span class="visitor-roman">IV.</span>
           <div class="visitor-block__body">
             <h4>Книга, офлайн-режим и поддержка</h4>
-            <p><strong>Внутри приложения:</strong> полная книга о крепости (~230 стр., 89 иллюстраций) на 13 языках в PDF (на русском — вся книга бесплатно; на других языках первые 7 страниц — бесплатно, вся книга — покупка на Amazon, номер заказа открывает PDF на любом из 13 языков), квест «Ворота крепости» и работа без интернета.</p>
+            <p><strong>Внутри приложения:</strong> полная книга о крепости (254 стр. на русском, 89 иллюстраций) на 13 языках в PDF (на русском — вся книга бесплатно; на других языках первые 7 страниц — бесплатно, вся книга — покупка на Amazon, номер заказа открывает PDF на любом из 13 языков), квест «Ворота крепости» и работа без интернета.</p>
             <p><strong>Проект бесплатный:</strong> без рекламы и регистрации. <a href="https://revolut.me/dainis9d0x" target="_blank" rel="noopener">Поддержать разработчика (Revolut)</a></p>
           </div>
         </div>
@@ -6911,9 +6997,9 @@ if (document.documentElement.dir === 'rtl') {
 </main>
 </template>
 <div id="fortressExhibit" lang="ru" dir="ltr" hidden></div>
-<script defer src="story/exhibit-i18n.js"></script>
 <script defer src="film/intro.js"></script>
 <script defer src="story/views.js"></script>
+<script defer src="story/exhibit-i18n.js"></script>
 <script defer src="story/exhibit.js"></script>
 </body>
 </html>

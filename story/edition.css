@@ -260,3 +260,10 @@ html[data-theme=light] #list.newEdition[data-page=home] #botNav{background:#f7f1
  #list.newEdition #gal>:not(:first-child){width:90%}
 }
 @media(max-width:374px){#list.newEdition #heroTop #installTop{display:none}}
+
+/* The first screen already links to the archive and all comparisons. */
+#list.newEdition #home #galRow,#list.newEdition #home #tnRow{display:none}
+@media(min-width:1100px){
+  #list.newEdition #botNav .tab.shoot .sBall{width:34px;height:34px;margin:-8px 0 0;box-shadow:none}
+  #list.newEdition #botNav .tab.shoot .sBall svg{width:21px;height:21px}
+}
