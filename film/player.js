@@ -6,6 +6,41 @@ const VIDEO_BASE='https://github.com/CesarComando/krepost/releases/download/film
 let pref,save={}
 try{pref=JSON.parse(localStorage.getItem('krepost.lang'));save=JSON.parse(localStorage.getItem('dinaburga-live-19'))||{}}catch{}
 let lang=(params.get('lang')||pref||window.LANG||navigator.language||'en').slice(0,2).toLowerCase(),l=codes.includes(lang)?codes.indexOf(lang):2
+const textPath = n=>'texts/'+codes[n]+'.json'
+let catalogue=[],illustrations={},textRequest=0,backupData
+const fullData=()=>backupData ||= new Promise((ok,fail)=>{
+ const script=document.createElement('script')
+ script.src='episodes.js'
+ script.onload=()=>ok({episodes:series,art})
+ script.onerror=fail
+ document.head.append(script)
+})
+async function switchText(n,first=false){
+ const id=++textRequest
+ let data
+ try{
+  const res=await fetch(textPath(n))
+  if(!res.ok)throw Error(res.status)
+  data=await res.json()
+  if(data.episodes.length!==19||data.episodes.some(s=>!s.tracks[n]?.length))throw Error('catalogue')
+ }catch{
+  try{data=await fullData()}catch{
+   if(id!==textRequest)return
+   $('lang').value=codes[l]
+   const retry=document.createElement('button')
+   retry.textContent=retryButton.textContent || '↻'
+   retry.onclick=()=>{retry.remove();switchText(n,first)}
+   $('caption').replaceChildren(retry)
+   return
+  }
+ }
+ if(id!==textRequest)return
+ for(const el of loadingControls)el.disabled=false
+ l=n;catalogue=data.episodes;illustrations=data.art
+ ui()
+ if(first)load(catalogue[target]?target:catalogue[save.i]?save.i:0,false,catalogue[target]?0:save.t)
+ else{language();if($('at').parentNode.open)gallery()}
+}
 // want — зритель хочет, чтобы видео шло; pos — последняя надёжная секунда для повтора после ошибки
 let i=0,scene=-1,cue=-1,manual=false,retry=0,want=false,pos=0
 const t=(...s)=>s[l]??s[2], txt=(id,x)=>$(id).textContent=x
@@ -15,7 +50,7 @@ const L13={
  cc:["Субтитры","Subtitri","Subtitles","Untertitel","Napisy","Subtitrai","Sous-titres","Subtítulos","Subtiitrid","Titulky","Sottotitoli","字幕","الترجمة"],
  auto:["Автопереход","Automātiski","Autoplay","Autoplay","Autoodtwarzanie","Automatinis paleidimas","Lecture auto","Reproducción automática","Automaatesitus","Přehrát automaticky","Riproduzione automatica","自动播放","تشغيل تلقائي"],
  scene:["Читать и переходить по сценам","Lasīt un izvēlēties ainu","Read and jump to a scene","Lesen und Szene auswählen","Czytaj i wybierz scenę","Skaityti ir pasirinkti sceną","Lire et choisir une scène","Leer y elegir escena","Loe ja vali stseen","Číst a vybrat scénu","Leggi e scegli una scena","阅读并选择场景","اقرأ واختر مشهدًا"],
- archive:["Фотоархив","Fotoarhīvs","Photo archive","Fotoarchiv","Archiwum zdjęć","Nuotraukų archyvas","Archives photo","Archivo fotográfico","Fotoarhiiv","Fotoarchiv","Archivio fotografico","照片档案","أرشيف الصور"],
+ archive:["Фотографии сериала","Seriāla fotogrāfijas","Series photos","Fotos zur Serie","Zdjęcia z serialu","Serialo nuotraukos","Photos de la série","Fotos de la serie","Sarja fotod","Fotografie seriálu","Foto della serie","剧集照片","صور المسلسل"],
  prev:["Назад","Atpakaļ","Back","Zurück","Wstecz","Atgal","Retour","Atrás","Tagasi","Zpět","Indietro","返回","السابق"],
  next:["Далее","Tālāk","Next","Weiter","Dalej","Toliau","Suivant","Siguiente","Edasi","Další","Avanti","下一集","التالي"],
  restart:["С начала","Sākt no jauna","Restart","Von Anfang an","Od początku","Nuo pradžių","Recommencer","Volver al inicio","Algusest","Od začátku","Ricomincia","重新开始","من البداية"],
@@ -46,8 +81,8 @@ function slowNet(){
  const c=navigator.connection
  if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)||c.downlink>0&&c.downlink<6.5))return true
  // Оценка по фактически загруженному каталогу, в том числе в браузерах без Network Information API.
- const entry=performance.getEntriesByName(new URL('episodes.js',location.href).href)[0]
- return !!entry&&entry.transferSize>100000&&entry.responseEnd-entry.responseStart>1800
+ const entry=performance.getEntriesByName(new URL(textPath(l),location.href).href)[0]
+ return !!entry&&entry.transferSize>35000&&entry.responseEnd-entry.responseStart>Math.max(800,entry.transferSize/400)
 }
 function useMobile(j){return unavailable!==j&&(quality==='sd'||quality==='auto'&&(low||slowNet()))}
 function displayQuality(){
@@ -70,24 +105,32 @@ const tr=k=>L13[k][l]
 const GROUPS=[['chron',1,10],['guide',11,12],['objects',13,14],['themes',15,19]]
 // Годы серии: только у хроники (1–10) и отдельных историй (15–19). У 11–14 номера остановок и объектов — это не годы
 function span(s){if(s.i>=11&&s.i<=14)return null;const m=String(s.years).match(/(\d{4})\s*[–-]\s*(\d{4})/);return m?[+m[1],+m[2]]:null}
-function byYear(y){const hit=series.filter(s=>{const r=span(s);return r&&y>=r[0]&&y<=r[1]});return hit.filter(s=>s.i<=10).concat(hit.filter(s=>s.i>10))}
+function byYear(y){const hit=catalogue.filter(s=>{const r=span(s);return r&&y>=r[0]&&y<=r[1]});return hit.filter(s=>s.i<=10).concat(hit.filter(s=>s.i>10))}
 function ui(){
  displayQuality()
  const compact=useMobile(i)
  document.documentElement.lang=codes[l];$('lang').value=codes[l]
  txt('stat',tr('stat')+'   /   1:47:38')
- txt('cl',tr('cc'));txt('al',tr('auto'));$('lang').setAttribute('aria-label',tr('cc'))
+ txt('cl',tr('cc'));txt('al',tr('auto'));$('lang').setAttribute('aria-label',$('lang').selectedOptions[0].textContent)
  txt('st',tr('scene'));txt('at',tr('archive')+' · '+Object.keys(photos).length)
  txt('prev','‹ '+tr('prev'));txt('orig',tr('orig')+' ↗')
  txt('zoom',tr('zoom')+' ⤢');$('find').placeholder=tr('find')
  txt('booktitle',tr('book'));txt('preview',tr('sample'));txt('buy',tr('buy')+' ↗')
- $('preview').href='https://dinaburga1810.lv/books/preview/Dinaburga1810_'+t('book_RU','gramata_LV','book_EN')+'_preview.pdf'
+ const editions=['book_RU','gramata_LV','book_EN','Buch_DE','ksiazka_PL','knyga_LT','livre_FR','libro_ES','raamat_ET','kniha_CS','libro_IT','book_ZH','kitab_AR']
+ $('preview').href='../books/preview/Dinaburga1810_'+editions[l]+'_preview.pdf'
+ $('buy').href='../?lang='+codes[l]+'&view=book'
+ $('buy').hidden=l===0
+ if(l===0){
+  txt('preview','Скачать бесплатно · PDF · 254 стр. · 13,7 МБ ↗')
+  $('preview').href=$('buy').href
+ }
+ updateReturn()
  txt('note',t('По книге «Даугавпилсская крепость. Полная история». Игровая реконструкция с помощью ИИ. Среди героев есть собирательные персонажи. Бытовые сцены и облик зданий переданы приблизительно.','Pēc grāmatas «Daugavpils cietoksnis. Pilnīga vēsture». Ar MI veidota vēsturiska inscenizācija. Daļa tēlu ir izdomāti. Sadzīves ainas un ēku izskats atveidots aptuveni.','Based on the book “Daugavpils Fortress. Complete History”. This AI dramatisation includes fictional characters. Everyday scenes and buildings are artistic interpretations.'))
  txt('yt',tr('years'));$('year').placeholder=tr('year');$('year').setAttribute('aria-label',tr('years'))
  $('list').replaceChildren()
  GROUPS.forEach(([key,a,b])=>{
   const h=document.createElement('h3');h.className='grp';h.textContent=tr(key)+'  ·  '+a+'–'+b;$('list').append(h)
-  series.filter(s=>s.i>=a&&s.i<=b).forEach(s=>{const j=series.indexOf(s);let btn=document.createElement('button');btn.innerHTML=(compact?'':'<img alt="" loading="lazy" decoding="async" fetchpriority="low" src="'+s.i+'.jpg">')+'<span style="grid-column:span '+(compact?2:1)+'"><small>'+String(s.i).padStart(2,'0')+'　'+s.years+'　·　'+fmt(Math.round(s.duration))+'</small></span>';btn.lastChild.append(s.name[l]);btn.onclick=()=>load(j,true);$('list').append(btn)})
+  catalogue.filter(s=>s.i>=a&&s.i<=b).forEach(s=>{const j=catalogue.indexOf(s);let btn=document.createElement('button');btn.innerHTML=(compact?'':'<img alt="" loading="lazy" decoding="async" fetchpriority="low" src="'+s.i+'.jpg">')+'<span style="grid-column:span '+(compact?2:1)+'"><small>'+String(s.i).padStart(2,'0')+'　'+s.years+'　·　'+fmt(Math.round(s.duration))+'</small></span>';btn.lastChild.append(s.name[l]);btn.onclick=()=>load(j,true);$('list').append(btn)})
  })
  findYear()
  $('album').replaceChildren()
@@ -98,11 +141,11 @@ function findYear(){
  const hit=byYear(+q)
  if(!hit.length){const p=document.createElement('p');p.textContent=tr('none');box.append(p);return}
  // точная секунда события не привязана — открываем начало подходящей серии
- hit.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=String(s.i).padStart(2,'0')+'  ·  '+s.years+'  ·  '+s.name[l];b.onclick=()=>load(series.indexOf(s),true);box.append(b)})
+ hit.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=String(s.i).padStart(2,'0')+'  ·  '+s.years+'  ·  '+s.name[l];b.onclick=()=>load(catalogue.indexOf(s),true);box.append(b)})
 }
 $('year').oninput=findYear
 function info(key){
- const [src,captions,credit,url]=art[key],p=photos[src.split('/').pop()]?.[l]
+ const [src,captions,credit,url]=illustrations[key],p=photos[src.split('/').pop()]?.[l]
  return p?[src,p[0]+' · '+p[1],p[2],p[3],p[1]]:[src,captions[l],credit,url,'']
 }
 function enlarge(src,label,credit,url){
@@ -120,13 +163,19 @@ function gallery(){
  }
 }
 $('at').parentNode.ontoggle=()=>{if($('at').parentNode.open)gallery()};$('find').oninput=gallery
-function rowsFor(s){return s.short[codes[l]]||s.rows}
+function rowsFor(s){return s.short?.[codes[l]]||s.rows}
+function updateReturn(){
+ const a=document.querySelector('header a')
+ a.href='../?view=cinema&lang='+codes[l]+'&episode='+(i+1)
+ a.textContent='‹ '+tr('stat')
+}
 function sync(){
- let s=series[i],at=v.currentTime,j=rowsFor(s).findIndex(x=>x[1]>at);if(j<0)j=rowsFor(s).length-1
+ if(!catalogue.length)return
+ let s=catalogue[i],at=v.currentTime,j=rowsFor(s).findIndex(x=>x[1]>at);if(j<0)j=rowsFor(s).length-1
  let c=s.tracks[l].findIndex(x=>x[0]<=at&&x[1]>at)
  if(c!==cue){cue=c;txt('caption',c>=0?s.tracks[l][c][2]:'')}
  if(j!==scene){
- scene=j;let key=rowsFor(s)[j][3]||'ai',has=!!art[key];$('zoom').hidden=!has
+ scene=j;let key=rowsFor(s)[j][3]||'ai',has=!!illustrations[key];$('zoom').hidden=!has
  txt('type',l>2?'AI · '+['Rekonstruktion','Rekonstrukcja','Rekonstrukcija','Reconstitution','Reconstrucción','Rekonstruktsioon','Rekonstrukce','Ricostruzione','历史重现','إعادة بناء تاريخية'][l-3]:has?(key==='gate'?'2026':t('Архив','Arhīvs','Archive')+(info(key)[4]?' · '+info(key)[4]:'')):t('Реконструкция · ИИ','Rekonstrukcija · MI','Reconstruction · AI'))
  $('zoom').onclick=()=>enlarge(...info(key))
  Array.from($('script').children).forEach((b,k)=>b.classList.toggle('on',j===k))
@@ -137,9 +186,9 @@ function sync(){
 }
 function language(){
  $('caption').dir=l===12?'rtl':'ltr';scene=-1;cue=-2
- const s=series[i];scene=-1;cue=-2
+ const s=catalogue[i];scene=-1;cue=-2
  txt('title',s.name[l]);txt('date',String(i+1).padStart(2,'0')+'   /   '+s.years);document.title=s.name[l]+' · Dinaburga'
- $('next').textContent=i===series.length-1?tr('restart'):tr('next')+' ›'
+ $('next').textContent=i===catalogue.length-1?tr('restart'):tr('next')+' ›'
  $('prev').disabled=!i;$('list').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i))
  $('script').replaceChildren()
  rowsFor(s).forEach(([a,b,x])=>{let btn=document.createElement('button');btn.innerHTML='<small>'+fmt(a)+'</small>';btn.append(typeof x==='string'?x:x[l]);btn.onclick=()=>{cancelRecovery();recoveries=0;v.onseeked=null;pos=a+.15;if(v.readyState>=1)v.currentTime=pos;start();v.scrollIntoView({block:'center'})};$('script').append(btn)})
@@ -203,6 +252,7 @@ function load(j,play,time=0,again=false){
  requestId++;stopWatch();cancelRecovery();receivedData=false
  if(!again){retry=0;unavailable=-1;recoveries=0;backup=false}
  i=j;pos=time;want=!!play;v.pause()
+ updateReturn()
  mobile=useMobile(i);displayQuality()
  if(mobile){
   v.removeAttribute('poster')
@@ -249,10 +299,13 @@ qualityMenu.onchange=()=>{
  if(useMobile(i)!==mobile){retry=0;backup=false;load(i,go,at,true)}
  else displayQuality()
 }
-$('lang').onchange=()=>{l=$('lang').selectedIndex;ui();language();if($('at').parentNode.open)gallery()}
+$('lang').onchange=()=>switchText($('lang').selectedIndex,!catalogue.length)
 $('cc').onchange=()=>{$('caption').hidden=!$('cc').checked;fullscreen()}
 function fullscreen(){manual.mode=$('cc').checked&&(document.fullscreenElement||document.webkitFullscreenElement||v.webkitDisplayingFullscreen)?'showing':'hidden'}
 document.addEventListener('fullscreenchange',fullscreen);document.addEventListener('webkitfullscreenchange',fullscreen);v.addEventListener('webkitbeginfullscreen',fullscreen);v.addEventListener('webkitendfullscreen',fullscreen)
-$('prev').onclick=()=>load(i-1,true);$('next').onclick=()=>load((i+1)%series.length,true)
-v.ontimeupdate=sync;v.onended=()=>{if(i<series.length-1&&$('auto').checked)load(i+1,true)}
-const target=Number(params.get('ep'))-1;ui();load(series[target]?target:series[save.i]?save.i:0,false,series[target]?0:save.t)
+$('prev').onclick=()=>load(i-1,true);$('next').onclick=()=>load((i+1)%catalogue.length,true)
+v.ontimeupdate=sync;v.onended=()=>{if(i<catalogue.length-1&&$('auto').checked)load(i+1,true)}
+const target=Number(params.get('ep'))-1
+const loadingControls=[$('prev'),$('next'),$('cc'),qualityMenu]
+for(const el of loadingControls)el.disabled=true
+switchText(l,true)
