@@ -101,7 +101,7 @@ ${alt.map(([hl, h]) => `<link rel="alternate" hreflang="${hl}" href="${h}">`).jo
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header><a class="brand" href="/${l}/">Dinaburga 1810</a><nav>${LANGS.map(x => `<a href="${alt.find(a => a[0] === x)[1].replace(SITE, '')}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</nav></header>
+<header><a class="brand" href="/${l}/">Dinaburga 1810</a><nav>${alt.filter(([x])=>x!=='x-default').map(([x,href]) => `<a href="${href.replace(SITE, '')}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</nav></header>
 <main>`;
 }
 const foot = l => `</main>
@@ -145,16 +145,61 @@ function placePage(l, g, slug, i) {
 function listPage(l) {
   const u = UI[l], alt = LANGS.map(x => [x, url(x)]).concat([['x-default', url('en')]]);
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: u.places, itemListElement: PLACES.map(([g, s], i) => ({ '@type': 'ListItem', position: i + 1, url: url(l, s), name: tr(l, g) })) };
-  let h = head(l, `${u.places} — ${u.site}`, u.placesD, url(l), alt, SITE + '/photos/hero.jpg', ld);
+  let h = head(l, `${u.places} — Dinaburga 1810`, u.placesD, url(l), alt, SITE + '/photos/hero.jpg', ld);
   h += `\n<h1>${esc(u.places)}</h1>\n<p class="lead">${esc(u.placesD)}</p>\n<p class="cta"><a class="btn" href="${appUrl(l)}">${esc(u.open)}</a></p>\n<div class="grid">\n`;
   for (const [g, s] of PLACES) { const p = photosOf(g)[0]; h += `<a class="card" href="/${l}/${s}/">${p ? `<img src="/${p.thumb}" alt="" loading="lazy" width="320" height="240">` : ''}<span>${esc(tr(l, g))}</span></a>\n`; }
-  return h + `</div>\n` + foot(l);
+  return h + `</div>\n` + sections(l) + foot(l);
 }
 
+const features = require('./sections.cjs');
+const featuredLangs = Object.keys(features);
+const sectionLangs = slug => features.lv[slug] ? featuredLangs : LANGS;
+function sections(l,except='') {
+  if (!features[l]) return '';
+  const items = Object.entries(features[l]).filter(([slug])=>slug!==except);
+  return '<nav class="sections">'+items.map(([slug,[label]])=>`<a href="/${l}/${slug}/">${esc(label)}</a>`).join('')+'</nav>';
+}
+function featurePage(l,slug) {
+  const [name,description,action,detail,view] = features[l][slug];
+  const index = featuredLangs.indexOf(l);
+  const title=name+' · '+FORT[l];
+  const image = slug==='serial' ? '/film/6.jpg' : slug==='then-and-now' ? '/story/assets/nikolaja-2026-aligned.webp' : '/story/assets/hero.webp';
+  const alt=featuredLangs.map(x=>[x,url(x,slug)]).concat([['x-default',url('lv',slug)]]);
+  const ld={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:url(l,slug),inLanguage:l,image:SITE+image};
+  let h=head(l,title,description,url(l,slug),alt,SITE+image,ld);
+  h+=`<article class="feature"><p class="crumbs">${esc(FORT[l])}</p><h1>${esc(name)}</h1>
+<p class="lead">${esc(description)}</p><p class="cta"><a class="btn" href="/?lang=${l}&amp;view=${view}">${esc(action)} →</a></p>
+<img class="cover" src="${image}" alt=""><p>${esc(detail)}</p>`;
+  if(slug==='serial'){
+    const {episodes} = require('../../film/texts/'+l+'.json');
+    h+='<ol class="episodes">'+episodes.map(ep=>`<li><a href="/film/index.html?lang=${l}&amp;ep=${ep.i}">${esc(ep.name[index])}</a> <small>${esc(ep.years)}</small></li>`).join('')+'</ol>';
+  } else if(slug==='route'||slug==='audioguide'){
+    h+='<ol class="stops">'+GD.stops.map(stop=>{
+      const place=PLACES.find(([g])=>g===stop.group);
+      const title=esc(tr(l,stop.title));
+      const link=place?`<a href="/${l}/${place[1]}/">${title}</a>`:title;
+      const audio=stop.audio?.[l];
+      return '<li>'+link+(slug==='audioguide'&&audio?`<audio controls preload="none" src="/${audio}"></audio>`:'')+'</li>';
+    }).join('')+'</ol>';
+  } else if(slug==='photoarchive'||slug==='then-and-now'){
+    const places=slug==='photoarchive'?PLACES:PLACES.filter(([g])=>window.TN_PAIRS.some(p=>SPOTS.some(s=>s.id===p.id&&s.group===g&&!s.era&&!s.hidden)));
+    h+='<ul class="others">'+places.map(([g,s])=>`<li><a href="/${l}/${s}/">${esc(tr(l,g))}</a></li>`).join('')+'</ul>';
+  } else if(slug==='book'){
+    const preview=['book_RU','gramata_LV','book_EN'][index];
+    h+=`<a href="/books/preview/Dinaburga1810_${preview}_preview.pdf">${['Прочитать начало','Lasīt sākumu','Read a sample'][index]} · PDF</a>`;
+  }
+  return h+'</article>'+sections(l,slug)+foot(l);
+}
+require('../../tn.js');
 const out = [];
 for (const l of LANGS) {
   fs.mkdirSync(path.join(ROOT, l), { recursive: true });
   fs.writeFileSync(path.join(ROOT, l, 'index.html'), listPage(l)); out.push(url(l));
+  for(const slug of Object.keys(features[l]||{})){
+    fs.mkdirSync(path.join(ROOT,l,slug),{recursive:true});
+    fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),featurePage(l,slug));
+    out.push(url(l,slug));
+  }
   PLACES.forEach(([g, slug], i) => {
     if (!HIST.groups[g]) throw new Error('нет истории для ' + g);
     fs.mkdirSync(path.join(ROOT, l, slug), { recursive: true });
@@ -162,7 +207,7 @@ for (const l of LANGS) {
   });
 }
 const today = new Date().toISOString().slice(0, 10);
-const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m[1] || ''; return LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
+const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m[1] || ''; return sectionLangs(slug).map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
