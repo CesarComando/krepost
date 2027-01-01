@@ -4,6 +4,15 @@ const film=window.dinaFilm;
 if(!film || !Element.prototype.attachShadow)return;
 const lang=film.cur(), col=film.codes.indexOf(lang);
 const label=line=>line.split('|')[col];
+const journalLang=['ru','lv','en'].includes(lang)?lang:'en';
+const journalTitle=label('Истории крепости|Cietokšņa stāsti|Fortress stories|Festungsgeschichten|Opowieści o twierdzy|Tvirtovės istorijos|Récits de la forteresse|Historias de la fortaleza|Kindluse lood|Příběhy pevnosti|Storie della fortezza|要塞故事|حكايات القلعة')+(lang===journalLang?'':' (EN)');
+const century=label('100 лет назад и сегодня|Pirms 100 gadiem un šodien|100 years ago and today|Vor 100 Jahren und heute|100 lat temu i dziś|Prieš 100 metų ir šiandien|Il y a 100 ans et aujourd’hui|Hace 100 años y hoy|100 aastat tagasi ja täna|Před 100 lety a dnes|100 anni fa e oggi|百年前与今天|قبل مئة عام واليوم');
+const colorText={
+ tab:label('Фото в цвете|Foto krāsās|Photos in colour|Fotos in Farbe|Zdjęcia w kolorze|Spalvintos nuotraukos|Photos colorisées|Fotos en color|Värvitud fotod|Kolorované fotografie|Foto a colori|上色照片|صور ملوّنة'),
+ original:label('Оригинал|Oriģināls|Original|Original|Oryginał|Originalas|Original|Original|Originaal|Originál|Originale|原图|الأصل'),
+ ai:label('Цвет · ИИ|Krāsas · MI|Colour · AI|Farbe · KI|Kolor · SI|Spalvos · DI|Couleur · IA|Color · IA|Värv · AI|Barva · AI|Colore · IA|AI 上色|تلوين بالذكاء الاصطناعي'),
+ note:label('Сдвиньте ползунок, чтобы сравнить оригинал и раскраску. Цвета предложил ИИ. Точные оттенки неизвестны.|Pārvietojiet slīdni, lai salīdzinātu oriģinālu un izkrāsoto attēlu. Krāsas izvēlējās mākslīgais intelekts. Īstie toņi nav zināmi.|Move the slider to compare the original with the AI colourisation. The actual colours are unknown.|Vergleichen Sie das Original über den Schieberegler mit der KI-Kolorierung. Die tatsächlichen Farben sind unbekannt.|Przesuń suwak, aby porównać oryginał z wersją pokolorowaną przez sztuczną inteligencję. Rzeczywiste kolory są nieznane.|Slankikliu palyginkite originalą su dirbtinio intelekto nuspalvinta nuotrauka. Tikrosios spalvos nežinomos.|Déplacez le curseur pour comparer l’original à la version colorisée par IA. Les couleurs réelles sont inconnues.|Desliza el control para comparar el original y la versión coloreada por IA. Se desconocen los colores reales.|Võrdle liuguriga originaali ja tehisaru värvitud fotot. Tegelikud värvitoonid pole teada.|Posuvníkem porovnejte originál a snímek kolorovaný umělou inteligencí. Skutečné barvy neznáme.|Sposta il cursore per confrontare l’originale e la versione colorata dall’IA. I colori reali sono sconosciuti.|拖动滑块，对比原图和 AI 上色的照片。真实色彩未知。|حرّك شريط التمرير لمقارنة الصورة الأصلية بالنسخة الملوّنة بالذكاء الاصطناعي. الألوان الحقيقية غير معروفة.')
+};
 const offline=label('Доступно без сети|Pieejams bezsaistē|Available offline|Offline verfügbar|Dostępne offline|Pasiekiama neprisijungus|Disponible hors connexion|Disponible sin conexión|Saadaval võrguühenduseta|Dostupné offline|Disponibile offline|离线可用|متاح دون اتصال');
 const allPairs=label('Все сравнения|Visi salīdzinājumi|All comparisons|Alle Vergleiche|Wszystkie porównania|Visi palyginimai|Toutes les comparaisons|Todas las comparaciones|Kõik võrdlused|Všechna srovnání|Tutti i confronti|全部对比|كل المقارنات');
 const fortress=label('Даугавпилсская крепость|Daugavpils cietoksnis|Daugavpils Fortress|Festung Daugavpils|Twierdza Dyneburg|Daugpilio tvirtovė|Forteresse de Daugavpils|Fortaleza de Daugavpils|Daugavpilsi kindlus|Daugavpilská pevnost|Fortezza di Daugavpils|陶格夫匹尔斯堡垒|قلعة داوغافبيلس');
@@ -85,6 +94,9 @@ function home(){
  <b>≈ 1920</b><b>2026</b><div class="line"><i>${ico('side')}</i></div>
  <input type="range" min="0" max="100" value="50" aria-label="${compare}"></div>
  <figcaption>${ico('pin')}${gate}<button data-go="tn" class="pairs">${allPairs} · ${tnPairs().length} ${ico('arrow')}</button></figcaption></figure></section>
+ <div class="wrap journal">
+ <a href="/${journalLang}/stories/">${journalTitle}</a>
+ <a href="/${journalLang}/stories/100-years/">${century} ${ico('arrow')}</a></div>
  <section class="wrap discover"><h2>${words.explore}</h2>
  <div class="modes" role="group" aria-label="${words.explore}">
   <button aria-pressed="true">${atHome}</button>
@@ -279,7 +291,7 @@ const layers=[
  label('Уже посещённые|Apmeklētās vietas|Visited places|Besuchte Orte|Odwiedzone miejsca|Aplankytos vietos|Lieux visités|Lugares visitados|Külastatud kohad|Navštívená místa|Luoghi visitati|已到访地点|الأماكن التي زرتها')
 ];
 
-window.dinaViews={album,cinema,exhibit,layers,offline};
+window.dinaViews={album,cinema,exhibit,layers,offline,colorText};
 {const c=document.getElementById('v2CinemaSec');if(c)c.style.setProperty('display','none','important')}
 addEventListener('pageshow',resume);
 home();
@@ -290,7 +302,7 @@ const dest=direct.searchParams.get('view');
 if(['cinema','gal','tn','book','guide','quests','lib'].includes(dest)&&view==='home'){
  // Keep a clean home entry underneath direct links, including after reload.
  const route=new URL(direct);
- for(const key of ['view','find','episode'])direct.searchParams.delete(key);
+ for(const key of ['view','find','episode','color'])direct.searchParams.delete(key);
  history.replaceState(history.state,'',direct);
  if(dest==='book'||dest==='guide'){
   if(dest==='book')openBook();else openGuide();

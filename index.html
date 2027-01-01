@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="lv">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="max-image-preview:large">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daugavpils cietoksnis • Dinaburga 1810</title>
 <link rel="preload" href="story/views.js" as="script">
@@ -42,9 +43,10 @@ if(Element.prototype.attachShadow){
 <meta property="og:title" content="Dinaburga 1810 — Daugavpils cietoksnis toreiz un tagad">
 <meta property="og:description" content="Atrodi vietu no vecas fotogrāfijas un nostājies tur, kur stāvēja fotogrāfs. Find the spot from an old photo and stand where the photographer stood.">
 <meta property="og:url" content="https://dinaburga1810.lv/">
-<meta property="og:image" content="https://dinaburga1810.lv/photos/hero.jpg">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="554">
+<meta property="og:image" content="https://dinaburga1810.lv/photos/tn/s153_old.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="873">
+<meta property="og:image:alt" content="Nikolaja vārti un tilts ziemā, Daugavpils cietoksnis">
 <meta property="og:locale" content="lv_LV">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
@@ -1029,6 +1031,15 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #list.newEdition #gal #galEraBtn .gT {color:#fff3dd}
   #list.newEdition #gal #galEraBtn .gN {color:#eed6b1}
   #tn .tnSave {min-height:44px;padding:8px 16px}
+  #tn .tnModes {display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}
+  #tn .tnModes button {min-height:44px;padding:8px 13px;font-size:14px;flex:auto;border:1px solid var(--line);border-radius:8px}
+  #tn .tnModes [aria-pressed=true] {border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  #tn .tnStage:focus-within {outline:3px solid var(--accent);outline-offset:-3px}
+  #tn .tnStage.painted {isolation:isolate;max-height:none}
+  #tn .painted img {object-fit:fill}
+  #tn .tnStage.painted .tnOld {filter:none}
+  /* Сохраняем светотень и контуры оригинала. От версии ИИ берём цвет. */
+  #tn .painted .tnAfter {mix-blend-mode:color}
   .leaflet-marker-icon.pin:focus-visible {outline:3px solid #0861ac;outline-offset:3px}
   #mapBar { display:flex; align-items:center; gap:10px; padding:10px 16px 4px; }
   #locBtn { flex:none; min-height:0; padding:9px 14px; border-radius:12px; background:linear-gradient(#f4c64b,#d9a52c); color:#2b1d08; font:700 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
@@ -1254,6 +1265,7 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #tn .tnKnob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:50%; background:var(--accent); color:#1d1608; border:2px solid #fffdf8; display:grid; place-items:center; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.5); }
   #tn .tnTag { position:absolute; top:8px; z-index:3; padding:3px 8px; border-radius:999px; font:700 11px ui-monospace,monospace; background:rgba(16,12,9,.78); color:#f3eadb; border:1px solid rgba(243,234,219,.2); }
   #tn .tnTag.l { left:8px; } #tn .tnTag.r { right:8px; }
+  #tn .painted .tnTag {font:600 12px/1.4 Inter,Arial,sans-serif}
   #tn .tnRange { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:5; }
   #tn .tnInfo { padding:10px 12px 12px; }
   #tn .tnInfo b { display:block; }
@@ -1743,6 +1755,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 
 <section id="list" class="screen">
   <header id="hero" class="edition-hero">
+    <noscript><a href="/lv/stories/">Cietokšņa stāsti</a> · <a href="/ru/stories/">Истории крепости</a> · <a href="/en/stories/">Fortress stories</a></noscript>
     <img class="edition-plan" src="story/assets/guide_intro_plan.webp" alt="" aria-hidden="true" width="714" height="714">
     <img id="heroImg" src="story/assets/hero.webp" alt="Daugavpils cietoksnis, katedrāle — vecā fotogrāfija / Daugavpils Fortress cathedral, old photo" fetchpriority="low">
     <div id="heroTop" slot="tools">
@@ -2833,6 +2846,7 @@ function setView(v) {
   if (['gal','cinema','map','tn','quests','lib'].includes(v)) url.searchParams.set('view',v);
   else url.searchParams.delete('view');
   if (v !== 'gal') url.searchParams.delete('find');
+  if (v !== 'tn') url.searchParams.delete('color');
   if (v !== 'cinema') url.searchParams.delete('episode');
   if (url.href !== location.href) history.replaceState(history.state,'',url);
   const navOf = { home: 'home', all: 'home', obj: 'home', cinema: 'home', gal: 'home', tn: 'home', map: 'map', quests: 'quests', lib: 'lib' }[v];
@@ -3269,6 +3283,7 @@ function renderTnRow() {
 $('tnRow').onclick = () => { track('feature', 'then_now'); goView('tn'); };
 function tnSlider(p) {
   const st = document.createElement('div'); st.className = 'tnStage';
+  if (p.color) st.classList.add('painted');
   const o = document.createElement('img'); o.className = 'tnOld'; o.src = p.then || p.old.src; o.alt = p.old.title || ''; o.loading = 'lazy'; o.decoding = 'async';
   // Кадр — по пропорциям старого снимка: старый виден целиком, современный подгоняется под него
   o.onload = () => { if (o.naturalWidth) st.style.aspectRatio = o.naturalWidth + '/' + o.naturalHeight; };
@@ -3279,7 +3294,12 @@ function tnSlider(p) {
   const tr = document.createElement('span'); tr.className = 'tnTag r'; tr.textContent = p.year;
   const dv = document.createElement('div'); dv.className = 'tnDiv'; dv.innerHTML = '<div class="tnKnob" aria-hidden="true">↔</div>';
   const r = document.createElement('input'); r.type = 'range'; r.className = 'tnRange'; r.min = 3; r.max = 97; r.value = 50;
-  r.setAttribute('aria-label', T('Сравнить тогда и сейчас'));
+  r.dir = 'ltr';
+  if (p.color) {
+    r.min = 0; r.max = 100;
+    tl.textContent = window.dinaViews.colorText.original;
+  }
+  r.setAttribute('aria-label', (p.color ? tl.textContent + ' / ' + tr.textContent : T('Сравнить тогда и сейчас')) + ' · ' + o.alt);
   let used = false;
   r.oninput = () => { af.style.clipPath = `inset(0 0 0 ${r.value}%)`; dv.style.left = r.value + '%'; if (!used) { used = true; track('feature', 'then_now_drag'); } };
   st.append(o, af, tl, tr, dv, r);
@@ -3288,19 +3308,46 @@ function tnSlider(p) {
 for (const event of ['online','offline']) addEventListener(event,()=>{ if(view==='tn') $('tn').refreshPairs?.(); });
 function renderTn() {
   const box = $('tn'); box.replaceChildren();
-  const pairs = tnPairs(), rest = tnOldOnly();
+  const all = tnPairs(), text = window.dinaViews?.colorText;
+  const painted = [];
+  if (text) for (const id of ['s165','s209','s060']) {
+    const pair = all.find(p => p.id === id);
+    if (pair) painted.push({id, then:pair.then, old:pair.old, now:'photos/tn/'+id+'_color.webp', year:text.ai, color:true});
+  }
+  const color = painted.length > 0 && new URLSearchParams(location.search).get('color') === '1';
+  const pairs = color ? painted : all, rest = color ? [] : tnOldOnly();
+  if (painted.length) {
+    const modes = document.createElement('div'); modes.className = 'tnModes';
+    for (const [mode,title,n] of [[false,T('Тогда и сейчас'),all.length],[true,text.tab,painted.length]]) {
+      const btn = document.createElement('button');
+      btn.textContent = title + ' · ' + n;
+      btn.setAttribute('aria-pressed',String(color === mode));
+      btn.onclick = () => {
+        if (mode === color) return;
+        const url = new URL(location.href);
+        if (mode) url.searchParams.set('color','1'); else url.searchParams.delete('color');
+        history.replaceState(history.state,'',url);
+        renderTn(); toListTop();
+        box.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      };
+      modes.append(btn);
+    }
+    box.append(modes);
+  }
   const intro = document.createElement('p'); intro.className = 'galIntro';
   intro.textContent = Tf('Потяните шторку: слева — старый снимок, справа — то же место в наши дни. Пар: {n}. Ниже — старые снимки, для которых современный снимок с той же точки пока не найден.', { n: pairs.length });
+  if (color) intro.textContent = text.note;
   box.append(intro);
   const save = document.createElement('button'), status = document.createElement('p');
   save.className = 'tnSave'; status.className = 'galIntro'; status.setAttribute('role','status');
   const files = p => [p.then || p.old.src, p.now];
   async function availability() {
     const have = await cachedPaths();
+    if (box.refreshPairs !== availability) return;
     const available = pairs.filter(p => files(p).every(u => have.has(pathOf(u))));
     const complete = available.length === pairs.length;
     status.textContent = window.dinaViews.offline + ' · ' + available.length + ' / ' + pairs.length;
-    save.textContent = complete ? T('✓ Сохранено для прогулки') : '↓ ' + T('Тогда и сейчас') + ' · ' + pairs.length;
+    save.textContent = complete ? T('✓ Сохранено для прогулки') : '↓ ' + (color ? text.tab : T('Тогда и сейчас')) + ' · ' + pairs.length;
     save.disabled = complete || !navigator.onLine;
     for (const [i,card] of [...box.querySelectorAll('.tnCard')].entries())
       card.hidden = !navigator.onLine && !available.includes(pairs[i]);
@@ -3323,7 +3370,8 @@ function renderTn() {
     const where = document.createElement('small'); where.textContent = (g ? '📍 ' + T(g) + ' · ' : '') + (p.old.year || '') + ' → ' + p.year;
     const cr1 = document.createElement('small'); cr1.textContent = T('Тогда') + ': ' + (p.old.credit || '');
     const cr2 = document.createElement('small');
-    if (p.own) cr2.append(T('Сейчас') + ': ' + T('Снимок автора проекта, с согласия фотографов'));
+    if (p.color) cr2.textContent = 'Dinaburga 1810 · ' + text.ai;
+    else if (p.own) cr2.append(T('Сейчас') + ': ' + T('Снимок автора проекта, с согласия фотографов'));
     else {
     const a1 = document.createElement('a'); a1.href = p.page; a1.target = '_blank'; a1.rel = 'noopener'; a1.textContent = p.author + ' · Wikimedia Commons';
     cr2.append(T('Сейчас') + ': ', a1);
