@@ -291,7 +291,13 @@ const layers=[
  label('Уже посещённые|Apmeklētās vietas|Visited places|Besuchte Orte|Odwiedzone miejsca|Aplankytos vietos|Lieux visités|Lugares visitados|Külastatud kohad|Navštívená místa|Luoghi visitati|已到访地点|الأماكن التي زرتها')
 ];
 
-window.dinaViews={album,cinema,exhibit,layers,offline,colorText};
+// «Рядом со мной», когда вокруг нет снимков
+const near={
+ far:label('До крепости {n}. Рядом с вами снимков нет.|Līdz cietoksnim {n}. Jūsu tuvumā fotogrāfiju nav.|The fortress is {n} away. There are no photos near you.|Bis zur Festung sind es {n}. In Ihrer Nähe gibt es keine Fotos.|Do twierdzy: {n}. W pobliżu nie ma zdjęć.|Iki tvirtovės {n}. Netoli jūsų nuotraukų nėra.|La forteresse est à {n}. Aucune photo près de vous.|La fortaleza está a {n}. No hay fotos cerca de ti.|Kindluseni on {n}. Sinu lähedal fotosid ei ole.|K pevnosti je to {n}. Ve vašem okolí nejsou žádné fotografie.|La fortezza è a {n}. Non ci sono foto vicino a te.|距离要塞 {n}。您附近没有照片。|تبعد القلعة {n}. لا توجد صور بالقرب منك.'),
+ none:label('Рядом с вами снимков нет.|Jūsu tuvumā fotogrāfiju nav.|There are no photos near you.|In Ihrer Nähe gibt es keine Fotos.|W pobliżu nie ma zdjęć.|Netoli jūsų nuotraukų nėra.|Aucune photo près de vous.|No hay fotos cerca de ti.|Sinu lähedal fotosid ei ole.|Ve vašem okolí nejsou žádné fotografie.|Non ci sono foto vicino a te.|您附近没有照片。|لا توجد صور بالقرب منك.'),
+ all:label('Показать все места|Rādīt visas vietas|Show all places|Alle Orte zeigen|Pokaż wszystkie miejsca|Rodyti visas vietas|Afficher tous les lieux|Mostrar todos los lugares|Näita kõiki kohti|Zobrazit všechna místa|Mostra tutti i luoghi|显示所有地点|عرض جميع الأماكن')
+};
+window.dinaViews={album,cinema,exhibit,layers,offline,colorText,near};
 {const c=document.getElementById('v2CinemaSec');if(c)c.style.setProperty('display','none','important')}
 addEventListener('pageshow',resume);
 home();
