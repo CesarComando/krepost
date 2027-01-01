@@ -86,6 +86,7 @@ function head(l, title, description, canon, alt, image, ld) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canon}">
@@ -152,11 +153,13 @@ function listPage(l) {
 }
 
 const features = require('./sections.cjs');
+const journal = require('./stories.cjs');
 const featuredLangs = Object.keys(features);
-const sectionLangs = slug => features.lv[slug] ? featuredLangs : LANGS;
+const sectionLangs = slug => features.lv[slug] || journal.slugs.includes(slug) ? featuredLangs : LANGS;
 function sections(l,except='') {
   if (!features[l]) return '';
   const items = Object.entries(features[l]).filter(([slug])=>slug!==except);
+  items.unshift(['stories',[journal.issue[l].section]]);
   return '<nav class="sections">'+items.map(([slug,[label]])=>`<a href="/${l}/${slug}/">${esc(label)}</a>`).join('')+'</nav>';
 }
 function featurePage(l,slug) {
@@ -182,6 +185,9 @@ function featurePage(l,slug) {
       return '<li>'+link+(slug==='audioguide'&&audio?`<audio controls preload="none" src="/${audio}"></audio>`:'')+'</li>';
     }).join('')+'</ol>';
   } else if(slug==='photoarchive'||slug==='then-and-now'){
+    const text=journal.issue[l];
+    h+=`<p><a href="/${l}/stories/${journal.issue.slug}/">${text.name} ${text.headline} →</a></p>
+    <p><a href="/?lang=${l}&amp;view=tn&amp;color=1">${text.paint} →</a></p>`;
     const places=slug==='photoarchive'?PLACES:PLACES.filter(([g])=>window.TN_PAIRS.some(p=>SPOTS.some(s=>s.id===p.id&&s.group===g&&!s.era&&!s.hidden)));
     h+='<ul class="others">'+places.map(([g,s])=>`<li><a href="/${l}/${s}/">${esc(tr(l,g))}</a></li>`).join('')+'</ul>';
   } else if(slug==='book'){
@@ -195,6 +201,11 @@ const out = [];
 for (const l of LANGS) {
   fs.mkdirSync(path.join(ROOT, l), { recursive: true });
   fs.writeFileSync(path.join(ROOT, l, 'index.html'), listPage(l)); out.push(url(l));
+  if(features[l]) for(const slug of journal.slugs){
+    fs.mkdirSync(path.join(ROOT,l,slug),{recursive:true});
+    fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),journal.render(l,slug,{SITE,SPOTS,PLACES,pairs:window.TN_PAIRS,url,esc,tr}));
+    out.push(url(l,slug));
+  }
   for(const slug of Object.keys(features[l]||{})){
     fs.mkdirSync(path.join(ROOT,l,slug),{recursive:true});
     fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),featurePage(l,slug));
@@ -207,7 +218,7 @@ for (const l of LANGS) {
   });
 }
 const today = new Date().toISOString().slice(0, 10);
-const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m[1] || ''; return sectionLangs(slug).map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
+const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m.slice(1).filter(Boolean).join('/'); return sectionLangs(slug).map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
