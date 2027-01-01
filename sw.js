@@ -4,7 +4,7 @@
 //   Хранятся в отдельном складе, который не стирается при обновлении приложения.
 // • Шрифты (лежат на самом сайте) — тоже сохраняются.
 // • Плитки карты OpenStreetMap: сохраняются те, что уже открывались (не больше ~1500 штук).
-const CACHE = 'krepost-v222';
+const CACHE = 'krepost-v223';
 const PHOTO_CACHE = 'krepost-photos';
 const TILE_CACHE = 'krepost-tiles';
 const TILE_MAX = 1500;
@@ -47,6 +47,32 @@ function trimTiles() {
 async function cached(req) {
   return (await caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }))) ||
     (await caches.match(req, { ignoreSearch: true }));
+}
+// Запрос части файла (аудиогид). Сначала сеть, как раньше; если её нет, сервер не отвечает или связь очень медленная —
+// кусок из сохранённой копии. iPhone играет звук только при честном ответе 206, целый файл (200) он не принимает.
+const RANGE_WAIT = 4000;
+async function rangeResponse(req) {
+  const net = fetch(req).catch(() => null);
+  const hit = await cached(req.url);
+  if (!hit || hit.status !== 200) return (await net) || Response.error();
+  if (navigator.onLine !== false) {
+    const res = await Promise.race([net, new Promise(done => setTimeout(done, RANGE_WAIT, null))]);
+    if (res && res.status < 500) return res;
+  }
+  return slicePart(hit, req.headers.get('range'));
+}
+async function slicePart(hit, range) {
+  const type = hit.headers.get('Content-Type') || 'application/octet-stream';
+  const body = await hit.blob(), size = body.size;
+  const m = /^bytes=(\d*)-(\d*)$/.exec((range || '').trim());
+  // Непонятный или составной запрос по стандарту можно не разбирать и отдать файл целиком
+  if (!m || (!m[1] && !m[2])) return new Response(body, { headers: { 'Content-Type': type, 'Content-Length': String(size), 'Accept-Ranges': 'bytes' } });
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(body.slice(start, end + 1, type), { status: 206, headers: {
+    'Content-Type': type, 'Content-Length': String(end - start + 1),
+    'Content-Range': 'bytes ' + start + '-' + end + '/' + size, 'Accept-Ranges': 'bytes' } });
 }
 // Не отдаём оболочку по вложенному URL: её относительные URL ресурсов должны
 // разрешаться от корня приложения. У навигационных запросов нет фрагмента,
@@ -100,7 +126,9 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'tile.openstreetmap.org') { staleWhileRevalidate(e, TILE_CACHE, trimTiles); return; }
   if (url.origin !== location.origin) return;
   // Видео (byte-range 206) отдаём напрямую из сети, не перехватывая кэшем SW
-  if (url.pathname.includes('/videos/') || url.pathname.endsWith('.mp4') || req.headers.has('range')) return;
+  if (url.pathname.includes('/videos/') || url.pathname.endsWith('.mp4')) return;
+  // Звук плеер всегда просит частями (Range). Без сети отдаём нужный кусок из сохранённого файла.
+  if (req.headers.has('range')) { e.respondWith(rangeResponse(req)); return; }
   // Шрифты лежат на самом сайте: сохранить отдельно, чтобы не скачивать заново при каждом обновлении приложения
   if (url.pathname.includes('/vendor/fonts/')) { staleWhileRevalidate(e, FONT_CACHE); return; }
   if (url.pathname.includes('/photos/')) { staleWhileRevalidate(e, PHOTO_CACHE); return; }

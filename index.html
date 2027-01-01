@@ -7,19 +7,35 @@
 <title>Daugavpils cietoksnis • Dinaburga 1810</title>
 <link rel="preload" href="story/views.js" as="script">
 <link rel="preload" href="film/intro.js" as="script">
-<link rel="preload" href="story/assets/nikolaja-zima-1to1.webp" as="image">
+<link rel="preload" href="story/assets/nikolaja-zima-1to1.webp" as="image" fetchpriority="high">
 <link rel="preload" href="story/assets/nikolaja-2026-aligned.webp" as="image">
 <style>
 html.editionPending #list { visibility:hidden }
-html.editionPending body:before { content:"Dinaburga 1810"; position:fixed; inset:0; display:grid; place-items:center; background:#121918; color:#e4bb79; font:26px Georgia,serif }
+#early { display:none }
+html.editionPending #early { display:block; position:fixed; inset:0; z-index:29; overflow:hidden; background:#121918; color:#f6f0e2; font:400 15px/1.55 Inter,Arial,sans-serif }
+html.editionPending[data-theme=light] #early { background:#f7f1e5; color:#252c26 }
+#early>div { width:min(90%,1460px); margin:auto }
+#early .eName { height:66px; line-height:66px; font:600 20px/66px 'Playfair Display',Georgia,serif; border-bottom:1px solid #e4c28d38 }
+#early .eName b,#early h1 em { color:#e4bb79; font-weight:500 }
+html[data-theme=light] #early .eName b,html[data-theme=light] #early h1 em { color:#89371e }
+#early .eBar { height:2px; margin-top:-1px; overflow:hidden }
+#early .eBar:before { content:""; display:block; width:30%; height:100%; background:#e4bb79; animation:eRun 1.6s ease-in-out infinite }
+@keyframes eRun { from { transform:translateX(-100%) } to { transform:translateX(340%) } }
+#early h1 { font:600 min(12.1vw,68px)/1.03 'Playfair Display',Georgia,serif; letter-spacing:-.05em; margin:66px 0 14px }
+#early img { display:block; width:100%; aspect-ratio:1.42; object-fit:cover; margin-top:22px; background:#0002 }
+#early.brand .ePair { display:none }
+@media(min-width:941px) { #early .ePair { display:grid; grid-template-columns:42% 54%; justify-content:space-between; align-items:center; margin-top:40px } #early h1 { font-size:clamp(50px,5.75vw,99px); margin-top:0 } #early img { aspect-ratio:1.55; margin:0 } }
+@media(max-width:940px) and (orientation:landscape) { #early .ePair { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px } #early h1 { font-size:5.5vw; margin-top:0 } #early img { margin:0 } }
+@media(prefers-reduced-motion:reduce) { #early .eBar:before { animation:none; width:100% } }
 </style>
 <script>
 function revealEdition(){document.documentElement.classList.remove('editionPending')}
 if(Element.prototype.attachShadow){
   document.documentElement.classList.add('editionPending');
-  // If a script fails, keep the original interface usable.
+  // If a script fails, keep the original interface usable. A slow network is not a failure:
+  // #early shows the title and the photo meanwhile, so the old design must not flash.
   addEventListener('DOMContentLoaded',()=>{if(!window.dinaViews) revealEdition()},{once:true});
-  setTimeout(revealEdition,10000);
+  setTimeout(revealEdition,45000);
 }
 </script>
 <link rel="preload" href="story/views.css" as="style">
@@ -1044,6 +1060,8 @@ try{if(JSON.parse(localStorage.getItem('krepost.big')||'false')){document.docume
   #mapBar { display:flex; align-items:center; gap:10px; padding:10px 16px 4px; }
   #locBtn { flex:none; min-height:0; padding:9px 14px; border-radius:12px; background:linear-gradient(#f4c64b,#d9a52c); color:#2b1d08; font:700 14px Inter,system-ui,sans-serif; box-shadow:none; text-transform:none; letter-spacing:0; }
   #mapInfo { color:var(--muted); font-size:13px; }
+  #nearNone { position:absolute; z-index:900; left:50%; bottom:34px; transform:translateX(-50%); width:min(340px,calc(100% - 32px)); padding:14px 16px; border:1px solid var(--accent); border-radius:12px; background:var(--panel); color:var(--text); font:500 15px/1.45 Inter,system-ui,sans-serif; text-align:center; }
+  #nearNone button { display:block; width:100%; min-height:44px; margin-top:10px; padding:8px 14px; font-size:14px; }
   #mapLegend { margin:2px 16px 0; color:var(--muted); font-size:13px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .lg { display:inline-block; width:12px; height:12px; border-radius:50%; margin-left:6px; }
   .lg.todo { background:#1c1610; border:2px solid #e8b84a; }
@@ -1752,6 +1770,23 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
 <link rel="stylesheet" href="story/edition.css">
 </head>
 <body>
+<!-- Первый экран, пока загружается новый дизайн. Слова повторяют first и second из story/views.js. -->
+<div id="early" class="brand" role="status"><div class="eName" dir="ltr">Dinaburga <b>1810</b></div><div class="eBar"></div><div class="ePair"><div><h1></h1></div></div></div>
+<script>
+(function () {
+  if (!document.documentElement.classList.contains('editionPending')) return;
+  var q = new URLSearchParams(location.search), codes = ['ru','lv','en','de','pl','lt','fr','es','et','cs','it','zh','ar'], l = q.get('lang');
+  if (['view','spot','obj','install'].some(function (k) { return q.has(k); }) || location.hash) return; // прямая ссылка в раздел: только название
+  try { if (codes.indexOf(l) < 0) l = JSON.parse(localStorage.getItem('krepost.lang')); } catch (e) {}
+  var n = Math.max(codes.indexOf(l), 0) || (l === 'ru' ? 0 : 1);
+  var words = [["Крепость", "Cietoksnis", "Fortress", "Festung", "Twierdza", "Tvirtovė", "La forteresse", "La fortaleza", "Kindlus", "Pevnost", "La fortezza", "堡垒", "القلعة"], ["сквозь время", "cauri laikiem", "through time", "im Wandel der Zeit", "przez wieki", "per amžius", "au fil du temps", "en el tiempo", "läbi aegade", "v čase", "nel tempo", "穿越时光", "عبر الزمن"]];
+  var box = document.getElementById('early'), h = box.querySelector('h1'), em = document.createElement('em'), im = new Image();
+  h.append(words[0][n], document.createElement('br'), em); em.textContent = words[1][n];
+  box.lang = codes[n]; if (codes[n] === 'ar') box.dir = 'rtl';
+  im.alt = ''; im.src = 'story/assets/nikolaja-zima-1to1.webp'; box.querySelector('.ePair').append(im);
+  box.classList.remove('brand');
+})();
+</script>
 
 <section id="list" class="screen">
   <header id="hero" class="edition-hero">
@@ -1853,7 +1888,7 @@ html[dir="rtl"] #cam :is(p,span,div,button,label,small,b,h2,h3), html[dir="rtl"]
     <select id="pinMode" aria-label="Map"></select>
     <div id="map"></div>
     <div id="tipBar" hidden></div>
-    <div id="mapBar"><button type="button" id="locBtn">📍 Где я</button><span id="mapInfo"></span></div>
+    <div id="mapBar"><button type="button" id="locBtn">📍 Где я</button><span id="mapInfo" role="status"></span></div>
     <p id="mapLegend"><i class="lg todo"></i> не посещено <i class="lg done"></i> посещено <i class="lg near"></i> рядом с вами</p>
   </div>
   <div id="lib" hidden></div>
@@ -2638,6 +2673,7 @@ function stepBack() {
   if ($('modDlg').open) { $('modDlg').close(); return; }
   if ($('dlAskDlg').open) { $('dlAskDlg').close(); dlAskNext = null; return; }
   if ($('bookDlg').open) { $('bookDlg').close(); return; }
+  if ($('guidesDlg').open) { $('guidesDlg').close(); return; }
   if ($('illDlg').open) { $('illDlg').close(); $('illImg').removeAttribute('src'); return; }
   if ($('guideDlg').open) { closeGuide(); return; }
   try { sessionStorage.removeItem(RESUME_KEY); } catch (e) {}
@@ -3233,11 +3269,12 @@ $('guidesRow').onclick = () => {
   const b = $('guidesBook'); b.replaceChildren();
   const s = document.createElement('small'); s.textContent = T('Источники: visitdaugavpils.lv, rothkomuseum.com, satiksme.daugavpils.lv, путеводитель «Daugavpils 2025», latgale.travel'); b.append(s);
   $('guidesClose').textContent = T('Закрыть');
-  $('guidesDlg').showModal();
+  if (!$('guidesDlg').open) { navPush(); $('guidesDlg').showModal(); }
 };
-$('guidesClose').onclick = () => $('guidesDlg').close();
+$('guidesClose').onclick = () => navBack();
+$('guidesDlg').addEventListener('cancel', e => { e.preventDefault(); navBack(); });
 for (const x of document.querySelectorAll('.dlgX')) x.onclick = () => $(x.dataset.x).click();
-$('guidesDlg').addEventListener('click', e => { if (e.target === $('guidesDlg')) $('guidesDlg').close(); });
+$('guidesDlg').addEventListener('click', e => { if (e.target === $('guidesDlg')) navBack(); });
 /* ===== Галерея старых фото (26.11.2026, просьба автора проекта): все снимки просто посмотреть, без камеры и без похода к месту.
    Разбивка по историческим периодам (по первому году в подписи), внутри — по годам; у снимка — что на нём, год и к какому месту относится.
    Берём те же снимки, что видят посетители, плюс «Из архива» (arch) и рисунки/открытки (illus).
@@ -4285,6 +4322,9 @@ $('storyOnly').onclick = () => { fStory = !fStory; $('storyOnly').setAttribute('
 /* ===== Карта-гид (OpenStreetMap через Leaflet, файлы лежат в vendor/leaflet) ===== */
 let lmap = null, markLayer = null, meDot = null, mePos = null, leafletLoading = null;
 const NEAR_M = 120;
+const FAR_M = 2500; // дальше от середины крепости — «Рядом со мной» показывает крепость и расстояние до неё
+const FORT = { lat: 55.8838, lng: 26.4955 };
+const inUnit = (n, unit) => new Intl.NumberFormat(LANG, { style: 'unit', unit, unitDisplay: 'short', maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
 const HERE_M = 40; // «Я здесь»: отметка ставится, если стоите не дальше 40 м от точки
 let tip = null; // режим «точка стоит не там»: { spot, marker, moved }
 function loadLeaflet() {
@@ -4312,7 +4352,7 @@ async function renderMap() {
     const labels = window.dinaViews?.layers || [T('Галерея старых фото'),T('Аудиогид')];
     labels.forEach((text,i) => picker.add(new Option(text,['photos','guide','gates','near','done'][i])));
     picker.onchange = () => {
-      if(picker.value==='near' && !mePos) { drawPins(); $('locBtn').click(); return; }
+      if(picker.value==='near') { drawPins(); if(mePos) showMe(); $('locBtn').click(); return; }
       if(picker.value==='guide' && lmap) lmap.fitBounds(GD.stops.filter(s=>s.pos).map(s=>s.pos),{padding:[36,36],maxZoom:17});
       drawPins();
     };
@@ -4374,8 +4414,7 @@ async function renderMap() {
       if (pts.length) lmap.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 18 });
     } else if (lmap._fitFirst) {
       lmap._fitFirst = false;
-      const all = visibleSpots().map(coordsOf).filter(Boolean).map(p => [p.lat, p.lng]);
-      if (all.length) lmap.fitBounds(L.latLngBounds(all), { padding: [24, 24], maxZoom: 16, animate: false });
+      fitAllPins();
     }
     drawPins();
   }, 60);
@@ -4394,7 +4433,7 @@ function stopNoOf(s) {
 }
 function drawPins() {
   if (!lmap || view !== 'map') return;
-  markLayer.clearLayers();
+  markLayer.clearLayers(); $('nearNone')?.remove();
   if (tip) return; // идёт «точка стоит не там»: на карте только передвигаемая метка
   const mode = $('pinMode').value, z = lmap.getZoom(), groups = [];
   const guide = mode === 'guide', spots = visibleSpots(), stops = GD.stops.filter(s=>s.pos);
@@ -4421,6 +4460,7 @@ function drawPins() {
     const title = layer+' · '+(many ? list.length+' · ' : '')+(T(list[0].title || groupOf(list[0]))||'');
     const m = L.marker(pos,{icon,title}).addTo(markLayer);
     m.getElement().setAttribute('aria-label',title);
+    pinKeys(m,pos);
     if(many && z<19 && items.some(x=>distM(x.p,items[0].p)>15)){
       m.on('click',()=>lmap.fitBounds(items.map(x=>[x.p.lat,x.p.lng]),{padding:[48,48],maxZoom:19}));
     }else if(guide){
@@ -4439,7 +4479,39 @@ function drawPins() {
   const count=groups.reduce((sum,c)=>sum+c.items.length,0);
   $('mapInfo').textContent = mode==='photos'
     ? Tf('Снимков с известной точкой съёмки: {a} из {b}', {a:count,b:spots.length})
-    : layer+' · '+count+(mode==='near'?' · '+NEAR_M+' m':'');
+    : layer+' · '+count+(mode==='near'?' · '+inUnit(NEAR_M,'meter'):'');
+  const near = window.dinaViews?.near;
+  if (mode==='near' && mePos && !count && near) {
+    const away = distM(mePos,FORT), box = document.createElement('div'), all = document.createElement('button');
+    box.id = 'nearNone'; box.setAttribute('role','status');
+    box.textContent = away>FAR_M ? near.far.replace('{n}',inUnit(away/1000,'kilometer')) : near.none;
+    all.type = 'button'; all.className = 'main'; all.textContent = near.all;
+    all.onclick = () => { $('pinMode').value='photos'; fitAllPins(); drawPins(); $('pinMode').focus(); };
+    box.append(all); L.DomEvent.disableClickPropagation(box);
+    lmap.getContainer().append(box);
+  }
+}
+/* Метка — кнопка: Enter и пробел делают то же, что нажатие пальцем. После приближения метки рисуются заново,
+   поэтому фокус переходит на ближайшую к прежнему месту. */
+function pinKeys(m, pos) {
+  m.getElement().addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    const z = lmap.getZoom();
+    m.getElement().click();
+    setTimeout(() => {
+      const pop = lmap._popup && lmap._popup.isOpen() && lmap._popup.getElement();
+      if (pop) { pop.querySelector('button')?.focus(); return; }
+      if (lmap.getZoom() === z && !lmap._animatingZoom) return;
+      let best = null, bd = Infinity;
+      markLayer.eachLayer(x => { const d = lmap.distance(x.getLatLng(), pos); if (d < bd) { bd = d; best = x; } });
+      best?.getElement()?.focus({ preventScroll: true });
+    }, 450);
+  });
+}
+function fitAllPins() {
+  const all = visibleSpots().map(coordsOf).filter(Boolean).map(p => [p.lat, p.lng]);
+  if (all.length) lmap.fitBounds(L.latLngBounds(all), { padding: [24, 24], maxZoom: 16, animate: false });
 }
 function mapPopup(list, near) {
   const box = document.createElement('div');
@@ -4544,25 +4616,30 @@ function tipStart(s) {
   lmap.panBy([0, -Math.round(bar.offsetHeight / 2 + 4)], { animate: false }); // метка — в середине свободной части карты, а не под подсказкой
   drawPins();
 }
+function showMe() {
+  if (!lmap) return;
+  if (meDot) meDot.remove();
+  meDot = L.circleMarker([mePos.lat, mePos.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#3b82f6', fillOpacity: 1 }).addTo(lmap);
+  mapFocus = null;
+  lmap._fitFirst = false;
+  const centerMap = () => {
+    if (view !== 'map') return;
+    // «Рядом со мной» вдали от крепости: пустая карта чужого города не поможет — остаёмся у крепости
+    if ($('pinMode').value === 'near' && distM(mePos, FORT) > FAR_M) fitAllPins();
+    else lmap.setView([mePos.lat, mePos.lng], Math.max(lmap.getZoom(), 17), { animate: false });
+    drawPins();
+  };
+  // Leaflet ignores setView while a zoom transition is already running.
+  if (lmap._animatingZoom) lmap.once('zoomend', centerMap);
+  else centerMap();
+}
 $('locBtn').onclick = () => {
   if (!navigator.geolocation) { $('mapInfo').textContent = T('Телефон не может определить место.'); return; }
   $('mapInfo').textContent = T('Определяю, где вы…');
   // Место определяется только на телефоне и никуда не отправляется.
   navigator.geolocation.getCurrentPosition(pos => {
     mePos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-    if (!lmap) return;
-    if (meDot) meDot.remove();
-    meDot = L.circleMarker([mePos.lat, mePos.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#3b82f6', fillOpacity: 1 }).addTo(lmap);
-    mapFocus = null;
-    lmap._fitFirst = false;
-    const centerMap = () => {
-      if (view !== 'map') return;
-      lmap.setView([mePos.lat, mePos.lng], Math.max(lmap.getZoom(), 17), { animate: false });
-      drawPins();
-    };
-    // Leaflet ignores setView while a zoom transition is already running.
-    if (lmap._animatingZoom) lmap.once('zoomend', centerMap);
-    else centerMap();
+    showMe();
   }, () => { $('mapInfo').textContent = T('Не удалось определить место. Разрешите доступ к местоположению.'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
 };
 
