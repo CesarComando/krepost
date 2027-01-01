@@ -33,3 +33,9 @@ details { background:var(--panel); border:1px solid var(--line); border-radius:1
 .others { padding-left:20px; columns:2; } .others li { margin-bottom:6px; }
 footer { border-top:1px solid var(--line); padding:16px; text-align:center; color:var(--muted); font-size:15px; }
 @media (max-width:480px) { h1 { font-size:27px; } .others { columns:1; } }
+/* Страницы серий */
+.episode video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:12px; margin:14px 0; }
+.script { list-style:none; padding:0; }
+.script li { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; }
+.script p { margin:6px 0; }
+.script button { min-width:56px; min-height:40px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--gold); font:600 15px system-ui,sans-serif; cursor:pointer; }
