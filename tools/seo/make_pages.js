@@ -80,23 +80,23 @@ function geoOf(g) {
 const url = (l, slug) => `${SITE}/${l}/${slug ? slug + '/' : ''}`;
 const appUrl = (l, g) => `/?lang=${l}` + (g ? `&obj=${encodeURIComponent(g)}` : '');
 
-function head(l, title, description, canon, alt, image, ld) {
+function head(l, title, description, canon, alt, image, ld, { robots = 'max-image-preview:large', type = 'website', extra = '' } = {}) {
   return `<!doctype html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="${robots}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canon}">
 ${alt.map(([hl, h]) => `<link rel="alternate" hreflang="${hl}" href="${h}">`).join('\n')}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${image}">
-<meta name="theme-color" content="#17130f">
+${extra}<meta name="theme-color" content="#17130f">
 <link rel="icon" href="/icons/fort-192.png">
 <link rel="stylesheet" href="/seo.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -154,8 +154,9 @@ function listPage(l) {
 
 const features = require('./sections.cjs');
 const journal = require('./stories.cjs');
+const film = require('./episodes.cjs');
 const featuredLangs = Object.keys(features);
-const sectionLangs = slug => features.lv[slug] || journal.slugs.includes(slug) ? featuredLangs : LANGS;
+const sectionLangs = slug => features.lv[slug] || journal.slugs.includes(slug) || film.slugs.includes(slug) ? featuredLangs : LANGS;
 function sections(l,except='') {
   if (!features[l]) return '';
   const items = Object.entries(features[l]).filter(([slug])=>slug!==except);
@@ -175,7 +176,7 @@ function featurePage(l,slug) {
 <img class="cover" src="${image}" alt=""><p>${esc(detail)}</p>`;
   if(slug==='serial'){
     const {episodes} = require('../../film/texts/'+l+'.json');
-    h+='<ol class="episodes">'+episodes.map(ep=>`<li><a href="/film/index.html?lang=${l}&amp;ep=${ep.i}">${esc(ep.name[index])}</a> <small>${esc(ep.years)}</small></li>`).join('')+'</ol>';
+    h+='<ol class="episodes">'+episodes.map(ep=>`<li><a href="/${l}/${film.slugOf(ep.i)}/">${esc(ep.name[index])}</a> <small>${esc(ep.years)}</small></li>`).join('')+'</ol>';
   } else if(slug==='route'||slug==='audioguide'){
     h+='<ol class="stops">'+GD.stops.map(stop=>{
       const place=PLACES.find(([g])=>g===stop.group);
@@ -206,6 +207,11 @@ for (const l of LANGS) {
     fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),journal.render(l,slug,{SITE,SPOTS,PLACES,pairs:window.TN_PAIRS,url,esc,tr}));
     out.push(url(l,slug));
   }
+  if(features[l]) for(const slug of film.slugs){
+    fs.mkdirSync(path.join(ROOT,l,slug),{recursive:true});
+    fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),film.render(l,slug,{SITE,PLACES,url,esc,tr,head,foot}));
+    out.push(url(l,slug));
+  }
   for(const slug of Object.keys(features[l]||{})){
     fs.mkdirSync(path.join(ROOT,l,slug),{recursive:true});
     fs.writeFileSync(path.join(ROOT,l,slug,'index.html'),featurePage(l,slug));
@@ -217,12 +223,13 @@ for (const l of LANGS) {
     fs.writeFileSync(path.join(ROOT, l, slug, 'index.html'), placePage(l, g, slug, i)); out.push(url(l, slug));
   });
 }
+const videoOf = u => { const [l, ...rest] = u.replace(SITE + '/', '').split('/').filter(Boolean); const slug = rest.join('/'); return film.slugs.includes(slug) ? film.sitemap(l, slug, { SITE, esc }) : ''; };
 const today = new Date().toISOString().slice(0, 10);
 const altOf = u => { const m = u.replace(SITE + '/', '').split('/'); const slug = m.slice(1).filter(Boolean).join('/'); return sectionLangs(slug).map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${url(x, slug)}"/>`).join('\n'); };
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
-${out.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod>\n${altOf(u)}\n  </url>`).join('\n')}
+${out.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod>\n${altOf(u)}${videoOf(u)}\n  </url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);

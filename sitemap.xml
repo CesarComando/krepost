@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://dinaburga1810.lv/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://dinaburga1810.lv/ru/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/"/>
@@ -16,6 +16,253 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/stories/100-years/"/>
     <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/stories/100-years/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/stories/100-years/"/>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/kiegelis-no-vecas-pils/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kiegelis-no-vecas-pils/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/1.jpg</video:thumbnail_loc>
+      <video:title>Кирпич из старого замка</video:title>
+      <video:description>Динабург, 1810 год. Каменщик держит кирпич, который обожгли за несколько веков до его рождения. Как он попал на эту стройку?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/1-mobile.mp4</video:content_loc>
+      <video:duration>411</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/sargat-parceltuvi/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/sargat-parceltuvi/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/2.jpg</video:thumbnail_loc>
+      <video:title>Защитить переправу</video:title>
+      <video:description>В январе 1812 года стало ясно, что всю крепость к войне не достроят. Тринадцатого июля по левому берегу подошли части французского маршала Удино.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/2-mobile.mp4</video:content_loc>
+      <video:duration>371</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/mura-parbaudijums/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/mura-parbaudijums/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/3.jpg</video:thumbnail_loc>
+      <video:title>Испытание стены</video:title>
+      <video:description>Для проверки кладки Клименко велел поставить три пушки примерно в ста пятидесяти метрах от стены. Все три навели в одну точку.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/3-mobile.mp4</video:content_loc>
+      <video:duration>326</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/lielgabals-zem-pamatiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/lielgabals-zem-pamatiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/4.jpg</video:thumbnail_loc>
+      <video:title>Пушка под фундаментом</video:title>
+      <video:description>В августе на другом берегу, в предмостном укреплении, рыли фундамент. Лопата ударилась о чугун. На пушке стоял год отливки. 1810-й. Вероятно, её зарыли при отступлении в 1812-м.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/4-mobile.mp4</video:content_loc>
+      <video:duration>340</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/pilseta-aiz-slegtiem-vartiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/5.jpg</video:thumbnail_loc>
+      <video:title>Город за запертыми воротами</video:title>
+      <video:description>26 января 1893 года у Динабурга появилось новое имя. Двинск. 24 апреля 1897 года Двинск стал крепостью-складом. В 1912 году офицеры собрали деньги на фонтан к столетию войны с Наполеоном.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/5-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/pieci-garnizoni/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pieci-garnizoni/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/6.jpg</video:thumbnail_loc>
+      <video:title>Пять гарнизонов</video:title>
+      <video:description>18 февраля 1918 года крепость заняли германские войска. Ноябрь 1920-го. В ворота входит 11-й Добельский пехотный полк. За шесть лет сторож встречает уже пятый гарнизон.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/6-mobile.mp4</video:content_loc>
+      <video:duration>319</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/garnizona-liepas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/garnizona-liepas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/7.jpg</video:thumbnail_loc>
+      <video:title>Липы гарнизона</video:title>
+      <video:description>Лист на ладони, сломанная ограда, двор после войны. Здесь на двадцать лет обосновалась 4-я Земгальская дивизия латвийской армии.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/7-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/divi-atminu-krasti/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divi-atminu-krasti/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/8.jpg</video:thumbnail_loc>
+      <video:title>Два берега памяти</video:title>
+      <video:description>На левом берегу Даугавы, в предмостном укреплении, нацисты создали гетто. С августа 1941 года в немецком Шталаге 340 держали советских военнопленных.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/8-mobile.mp4</video:content_loc>
+      <video:duration>322</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/aiz-caurlaides-punkta/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-caurlaides-punkta/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/9.jpg</video:thumbnail_loc>
+      <video:title>За проходной</video:title>
+      <video:description>После войны крепость осталась военным городком. Осенью 1947 года здесь начали создавать авиационное училище. В 1990 году туристов всё ещё не пускали за проходную.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/9-mobile.mp4</video:content_loc>
+      <video:duration>315</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/udens-atkal-plust/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/udens-atkal-plust/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/10.jpg</video:thumbnail_loc>
+      <video:title>Снова течёт вода</video:title>
+      <video:description>В декабре 2007 года улицам крепости вернули исторические названия. В 2011 году в Водоподъёмном здании открылся Центр посетителей. Там, откуда снабжали крепость водой, теперь начиналась прогулка.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/10-mobile.mp4</video:content_loc>
+      <video:duration>362</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/no-vartiem-lidz-udens-paceltuvei/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/11.jpg</video:thumbnail_loc>
+      <video:title>От ворот до водокачки</video:title>
+      <video:description>Почему в одной стене кирпич рассыпается в ладони, а соседний камень пережил два века? У Михайловских ворот она оставляет велосипед.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/11-mobile.mp4</video:content_loc>
+      <video:duration>321</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/aiz-hospitala-sienam/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-hospitala-sienam/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/12.jpg</video:thumbnail_loc>
+      <video:title>За стенами госпиталя</video:title>
+      <video:description>Сколько больных нужно было согреть? Сначала в госпитале было пятьсот коек. К 1837 году их стало девятьсот.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/12-mobile.mp4</video:content_loc>
+      <video:duration>366</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/pilseta-valnu-iekspuse/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-valnu-iekspuse/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/13.jpg</video:thumbnail_loc>
+      <video:title>Город внутри вала</video:title>
+      <video:description>В военном городке дома нумеровали подряд. После решения думы 13 декабря 2007 года прежний адрес приходится искать на плане. В 2011 году уточнили адреса сразу 32 памятников крепости.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/13-mobile.mp4</video:content_loc>
+      <video:duration>312</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/divdesmit-tris-legendas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divdesmit-tris-legendas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/14.jpg</video:thumbnail_loc>
+      <video:title>Двадцать три легенды</video:title>
+      <video:description>Можно ли пройти под Даугавой от собора к предмостному укреплению? Нет. В документах есть наплавной мост. Под воротами нашли сток для воды.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/14-mobile.mp4</video:content_loc>
+      <video:duration>346</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/vardi-rasejumos/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/vardi-rasejumos/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/15.jpg</video:thumbnail_loc>
+      <video:title>Имена на чертежах</video:title>
+      <video:description>У реки снова наш инженер. Первым строителем крепости назначили Егора Гекеля. 20 августа 1810 года утвердили его план.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/15-mobile.mp4</video:content_loc>
+      <video:duration>354</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/dinaburgas-atslegas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/dinaburgas-atslegas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/16.jpg</video:thumbnail_loc>
+      <video:title>Ключи от Динабурга</video:title>
+      <video:description>Кому отдавали ключи от Динабурга? Чтобы ответить, придётся искать два разных места. В 1577-м после осады замок взял Иван Грозный. По Морозову, гарнизону позволили уйти.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/16-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/soli-aiz-durvim/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/soli-aiz-durvim/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/17.jpg</video:thumbnail_loc>
+      <video:title>Шаги за дверью</video:title>
+      <video:description>Прислушайтесь. Чьи шаги слышались за дверями крепости? В 1912-м за решёткой в Двинске писал учёный Николай Морозов. В камере № 2 он выучил древнееврейский.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/17-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/kur-pazuda-tris-lielgabali/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kur-pazuda-tris-lielgabali/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/18.jpg</video:thumbnail_loc>
+      <video:title>Куда исчезли три пушки?</video:title>
+      <video:description>Она достаёт копию письма городской думы. Речь о девяти пушках. А в охранном списке 2015 года под № 9121 их шесть. Где остальные три?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/18-mobile.mp4</video:content_loc>
+      <video:duration>329</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/ru/serial/kas-saglabats/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kas-saglabats/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/19.jpg</video:thumbnail_loc>
+      <video:title>Что удалось сохранить</video:title>
+      <video:description>Каменщик из начала нашей истории вряд ли узнал бы огонёк лазера. Но и он проверил бы шов. Что делать, если от здания остались лишь руины, как от собора?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/19-mobile.mp4</video:content_loc>
+      <video:duration>343</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
   </url>
   <url><loc>https://dinaburga1810.lv/ru/serial/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/"/>
@@ -147,6 +394,253 @@
     <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/stories/100-years/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/stories/100-years/"/>
   </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/kiegelis-no-vecas-pils/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kiegelis-no-vecas-pils/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/1.jpg</video:thumbnail_loc>
+      <video:title>Ķieģelis no vecās pils</video:title>
+      <video:description>Dinaburga, 1810. Mūrnieks tur rokās pirms vairākiem gadsimtiem apdedzinātu ķieģeli. Kā tas te nonācis?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/1-mobile.mp4</video:content_loc>
+      <video:duration>411</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/sargat-parceltuvi/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/sargat-parceltuvi/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/2.jpg</video:thumbnail_loc>
+      <video:title>Sargāt pārceltuvi</video:title>
+      <video:description>1812. gada janvārī bija skaidrs, ka līdz karam visu cietoksni nepabeigs. 13. jūlijā pa kreiso krastu tuvojās franču maršala Udino karaspēks.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/2-mobile.mp4</video:content_loc>
+      <video:duration>371</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/mura-parbaudijums/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/mura-parbaudijums/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/3.jpg</video:thumbnail_loc>
+      <video:title>Mūra pārbaudījums</video:title>
+      <video:description>Kļimenko lika novietot trīs lielgabalus ap 150 metru no sienas. Visus notēmēja vienā punktā.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/3-mobile.mp4</video:content_loc>
+      <video:duration>326</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/lielgabals-zem-pamatiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/lielgabals-zem-pamatiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/4.jpg</video:thumbnail_loc>
+      <video:title>Lielgabals zem pamatiem</video:title>
+      <video:description>Augustā otrā krastā, priekštilta nocietinājumā, raka pamatus. Lāpsta atsitās pret čugunu. Uz lielgabala bija liešanas gads. 1810. Visticamāk, to apraka atkāpjoties 1812. gadā.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/4-mobile.mp4</video:content_loc>
+      <video:duration>340</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/pilseta-aiz-slegtiem-vartiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/5.jpg</video:thumbnail_loc>
+      <video:title>Pilsēta aiz slēgtiem vārtiem</video:title>
+      <video:description>1893. gada 26. janvārī Dinaburga ieguva jaunu vārdu. Dvinska. 1897. gada 24. aprīlī Dvinska kļuva par cietoksni noliktavu. 1912. gadā virsnieki ziedoja naudu strūklakai par godu kara ar Napoleonu simtgadei.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/5-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/pieci-garnizoni/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pieci-garnizoni/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/6.jpg</video:thumbnail_loc>
+      <video:title>Pieci garnizoni</video:title>
+      <video:description>1918. gada 18. februārī cietoksni ieņēma Vācijas karaspēks. 1920. gada novembris. Pa vārtiem ienāk 11. Dobeles kājnieku pulks. Sešu gadu laikā sargs sagaida jau piekto garnizonu.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/6-mobile.mp4</video:content_loc>
+      <video:duration>319</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/garnizona-liepas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/garnizona-liepas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/7.jpg</video:thumbnail_loc>
+      <video:title>Garnizona liepas</video:title>
+      <video:description>Lapa plaukstā, salauzts žogs, pagalms pēc kara. Te uz divdesmit gadiem apmetās Latvijas armijas 4. Zemgales divīzija.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/7-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/divi-atminu-krasti/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divi-atminu-krasti/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/8.jpg</video:thumbnail_loc>
+      <video:title>Divi atmiņu krasti</video:title>
+      <video:description>Daugavas kreisajā krastā priekštilta nocietinājumā nacisti izveidoja geto. No 1941. gada augusta vācu nometnē Stalag 340 turēja padomju karagūstekņus.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/8-mobile.mp4</video:content_loc>
+      <video:duration>322</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/aiz-caurlaides-punkta/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-caurlaides-punkta/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/9.jpg</video:thumbnail_loc>
+      <video:title>Aiz caurlaides punkta</video:title>
+      <video:description>Pēc kara cietoksnis palika militāra pilsētiņa. 1947. gada rudenī te sāka veidot aviācijas skolu. 1990. gadā tūristus joprojām nelaida tālāk par kontrolpunktu.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/9-mobile.mp4</video:content_loc>
+      <video:duration>315</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/udens-atkal-plust/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/udens-atkal-plust/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/10.jpg</video:thumbnail_loc>
+      <video:title>Ūdens atkal plūst</video:title>
+      <video:description>2007. gada decembrī cietokšņa ielām atjaunoja vēsturiskos nosaukumus. 2011. gadā Ūdens paceļamajā ēkā atvēra apmeklētāju centru. Tur, kur agrāk cietoksni apgādāja ar ūdeni, tagad sākās pastaiga.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/10-mobile.mp4</video:content_loc>
+      <video:duration>362</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/no-vartiem-lidz-udens-paceltuvei/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/11.jpg</video:thumbnail_loc>
+      <video:title>No vārtiem līdz ūdens paceltuvei</video:title>
+      <video:description>Kāpēc ķieģelis saujā sadrūp, bet blakus esošais akmens izturējis divus gadsimtus? Pie Mihaila vārtiem viņa atstāj velosipēdu.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/11-mobile.mp4</video:content_loc>
+      <video:duration>321</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/aiz-hospitala-sienam/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-hospitala-sienam/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/12.jpg</video:thumbnail_loc>
+      <video:title>Aiz hospitāļa sienām</video:title>
+      <video:description>Cik slimnieku vajadzēja sasildīt? Sākumā hospitālī bija piecsimt gultu. Līdz 1837. gadam to skaits pieauga līdz deviņiem simtiem.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/12-mobile.mp4</video:content_loc>
+      <video:duration>366</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/pilseta-valnu-iekspuse/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-valnu-iekspuse/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/13.jpg</video:thumbnail_loc>
+      <video:title>Pilsēta vaļņu iekšpusē</video:title>
+      <video:description>Militārajā pilsētiņā ēkas numurēja pēc kārtas. Pēc domes 2007. gada 13. decembra lēmuma vecā adrese jāmeklē plānā. 2011. gadā precizēja 32 cietokšņa pieminekļu adreses.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/13-mobile.mp4</video:content_loc>
+      <video:duration>312</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/divdesmit-tris-legendas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divdesmit-tris-legendas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/14.jpg</video:thumbnail_loc>
+      <video:title>Divdesmit trīs leģendas</video:title>
+      <video:description>Vai no katedrāles var nokļūt priekštilta nocietinājumā pa eju zem Daugavas? Nē. Dokumentos ir peldošais tilts. Zem vārtiem atrada ūdens noteku.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/14-mobile.mp4</video:content_loc>
+      <video:duration>346</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/vardi-rasejumos/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/vardi-rasejumos/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/15.jpg</video:thumbnail_loc>
+      <video:title>Vārdi rasējumos</video:title>
+      <video:description>Pie upes atkal mūsu inženieris. Par cietokšņa pirmo būvnieku iecēla Jegoru Hekeli. Viņa plānu apstiprināja 1810. gada 20. augustā.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/15-mobile.mp4</video:content_loc>
+      <video:duration>354</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/dinaburgas-atslegas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/dinaburgas-atslegas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/16.jpg</video:thumbnail_loc>
+      <video:title>Dinaburgas atslēgas</video:title>
+      <video:description>Kam uzticēja Dinaburgas atslēgas? Lai atbildētu, būs jāmeklē divas dažādas vietas. 1577. gadā pēc aplenkuma pili ieņēma Ivans Bargais. Morozovs raksta, ka garnizonu palaida.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/16-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/soli-aiz-durvim/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/soli-aiz-durvim/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/17.jpg</video:thumbnail_loc>
+      <video:title>Soļi aiz durvīm</video:title>
+      <video:description>Ieklausieties. Kuru soļi reiz skanēja aiz cietokšņa durvīm? 1912. gadā Dvinskā aiz restēm rakstīja zinātnieks Nikolajs Morozovs. 2. kamerā viņš apguva senebreju valodu.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/17-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/kur-pazuda-tris-lielgabali/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kur-pazuda-tris-lielgabali/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/18.jpg</video:thumbnail_loc>
+      <video:title>Kur pazuda trīs lielgabali?</video:title>
+      <video:description>Viņa izņem domes vēstules kopiju. Tajā minēti deviņi lielgabali. Bet 2015. gada pieminekļu sarakstā ar Nr. 9121 ir seši. Kur pārējie trīs?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/18-mobile.mp4</video:content_loc>
+      <video:duration>329</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/lv/serial/kas-saglabats/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kas-saglabats/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/19.jpg</video:thumbnail_loc>
+      <video:title>Kas saglabāts</video:title>
+      <video:description>Mūrnieks no stāsta sākuma diez vai pazītu lāzera gaismiņu. Bet arī viņš pārbaudītu šuvi. Ko darīt, ja no ēkas palikušas tikai drupas kā no katedrāles?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/19-mobile.mp4</video:content_loc>
+      <video:duration>343</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://dinaburga1810.lv/lv/serial/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/"/>
     <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/"/>
@@ -276,6 +770,253 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/stories/100-years/"/>
     <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/stories/100-years/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/stories/100-years/"/>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/kiegelis-no-vecas-pils/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kiegelis-no-vecas-pils/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kiegelis-no-vecas-pils/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/1.jpg</video:thumbnail_loc>
+      <video:title>A brick from the old castle</video:title>
+      <video:description>Dinaburg, 1810. A mason holds a brick fired centuries ago. How did it reach this building site?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/1-mobile.mp4</video:content_loc>
+      <video:duration>411</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/sargat-parceltuvi/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/sargat-parceltuvi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/sargat-parceltuvi/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/2.jpg</video:thumbnail_loc>
+      <video:title>Defending the crossing</video:title>
+      <video:description>By January 1812 it was clear the fortress would still be unfinished when war came. On 13 July the troops of French Marshal Oudinot approached along the left bank.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/2-mobile.mp4</video:content_loc>
+      <video:duration>371</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/mura-parbaudijums/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/mura-parbaudijums/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/mura-parbaudijums/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/3.jpg</video:thumbnail_loc>
+      <video:title>Testing the wall</video:title>
+      <video:description>Klimenko positioned three guns about 150 metres from the wall. All three aimed at one spot.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/3-mobile.mp4</video:content_loc>
+      <video:duration>326</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/lielgabals-zem-pamatiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/lielgabals-zem-pamatiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/lielgabals-zem-pamatiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/4.jpg</video:thumbnail_loc>
+      <video:title>The gun beneath the foundations</video:title>
+      <video:description>That August men were digging foundations across the river in the bridgehead. A spade struck cast iron. The cannon bore the year it was cast. 1810. Someone had probably buried it during the retreat of 1812.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/4-mobile.mp4</video:content_loc>
+      <video:duration>340</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/pilseta-aiz-slegtiem-vartiem/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-aiz-slegtiem-vartiem/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/5.jpg</video:thumbnail_loc>
+      <video:title>The city behind locked gates</video:title>
+      <video:description>On 26 January 1893 Dinaburg acquired a new name. Dvinsk. On 24 April 1897 Dvinsk became a depot fortress. In 1912 officers paid for a fountain to mark a century since the war against Napoleon.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/5-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/pieci-garnizoni/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pieci-garnizoni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pieci-garnizoni/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/6.jpg</video:thumbnail_loc>
+      <video:title>Five garrisons</video:title>
+      <video:description>German troops occupied the fortress on 18 February 1918. November 1920. The 11th Dobele Infantry Regiment comes through the gate. It is the fifth garrison the caretaker has seen in six years.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/6-mobile.mp4</video:content_loc>
+      <video:duration>319</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/garnizona-liepas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/garnizona-liepas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/garnizona-liepas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/7.jpg</video:thumbnail_loc>
+      <video:title>The garrison lindens</video:title>
+      <video:description>A leaf in his palm, a broken fence, a courtyard after war. The Latvian army’s 4th Zemgale Division made this its home for twenty years.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/7-mobile.mp4</video:content_loc>
+      <video:duration>313</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/divi-atminu-krasti/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divi-atminu-krasti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divi-atminu-krasti/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/8.jpg</video:thumbnail_loc>
+      <video:title>Two shores of memory</video:title>
+      <video:description>The Nazis established a ghetto in the bridgehead on the left bank of the Daugava. From August 1941 the Germans held Soviet prisoners of war here in Stalag 340.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/8-mobile.mp4</video:content_loc>
+      <video:duration>322</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/aiz-caurlaides-punkta/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-caurlaides-punkta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-caurlaides-punkta/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/9.jpg</video:thumbnail_loc>
+      <video:title>Beyond the checkpoint</video:title>
+      <video:description>After the war the fortress remained a military settlement. In the autumn of 1947 an aviation school began to take shape here. In 1990 tourists still could not get past the checkpoint.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/9-mobile.mp4</video:content_loc>
+      <video:duration>315</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/udens-atkal-plust/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/udens-atkal-plust/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/udens-atkal-plust/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/10.jpg</video:thumbnail_loc>
+      <video:title>Water flows again</video:title>
+      <video:description>In December 2007 the fortress streets regained their historic names. In 2011 a visitor centre opened in the water lifting building. A walk through the fortress now began where its water supply once started.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/10-mobile.mp4</video:content_loc>
+      <video:duration>362</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/no-vartiem-lidz-udens-paceltuvei/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/no-vartiem-lidz-udens-paceltuvei/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/11.jpg</video:thumbnail_loc>
+      <video:title>From the gate to the pump house</video:title>
+      <video:description>Why does a brick crumble in her palm when the stone beside it has lasted two centuries? She leaves her bicycle at Michael Gate.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/11-mobile.mp4</video:content_loc>
+      <video:duration>321</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/aiz-hospitala-sienam/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/aiz-hospitala-sienam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/aiz-hospitala-sienam/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/12.jpg</video:thumbnail_loc>
+      <video:title>Beyond the hospital walls</video:title>
+      <video:description>How many patients needed warmth? The hospital began with five hundred beds. By 1837 it had nine hundred.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/12-mobile.mp4</video:content_loc>
+      <video:duration>366</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/pilseta-valnu-iekspuse/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/pilseta-valnu-iekspuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/pilseta-valnu-iekspuse/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/13.jpg</video:thumbnail_loc>
+      <video:title>A town inside the ramparts</video:title>
+      <video:description>The garrison numbered its buildings in sequence. After the council decision of 13 December 2007, the old address takes a map to find. In 2011 the addresses of 32 fortress monuments were updated.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/13-mobile.mp4</video:content_loc>
+      <video:duration>312</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/divdesmit-tris-legendas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/divdesmit-tris-legendas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/divdesmit-tris-legendas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/14.jpg</video:thumbnail_loc>
+      <video:title>Twenty-three legends</video:title>
+      <video:description>Could you walk under the Daugava from the cathedral to the bridgehead? No. Records show a floating bridge. The channel under the gate carried rainwater.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/14-mobile.mp4</video:content_loc>
+      <video:duration>346</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/vardi-rasejumos/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/vardi-rasejumos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/vardi-rasejumos/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/15.jpg</video:thumbnail_loc>
+      <video:title>Names on the plans</video:title>
+      <video:description>Back by the river with our engineer. Yegor Hekel became the first head of construction. His plan was approved on 20 August 1810.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/15-mobile.mp4</video:content_loc>
+      <video:duration>354</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/dinaburgas-atslegas/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/dinaburgas-atslegas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/dinaburgas-atslegas/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/16.jpg</video:thumbnail_loc>
+      <video:title>The keys to Dinaburg</video:title>
+      <video:description>Who held the keys to Dinaburg? To find out, we need to look in two different places. In 1577 Ivan the Terrible took the castle. Morozov says the garrison was free to leave.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/16-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/soli-aiz-durvim/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/soli-aiz-durvim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/soli-aiz-durvim/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/17.jpg</video:thumbnail_loc>
+      <video:title>Footsteps behind the door</video:title>
+      <video:description>Listen. Whose footsteps once sounded behind the doors of the fortress? In 1912 the scholar Nikolai Morozov wrote behind bars in Dvinsk. In cell 2 he learnt biblical Hebrew.</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/17-mobile.mp4</video:content_loc>
+      <video:duration>348</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/kur-pazuda-tris-lielgabali/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kur-pazuda-tris-lielgabali/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kur-pazuda-tris-lielgabali/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/18.jpg</video:thumbnail_loc>
+      <video:title>Where did the three guns go?</video:title>
+      <video:description>She takes out a copy of the city council’s letter. It mentions nine guns. Yet heritage entry 9121 from 2015 lists six. Where are the other three?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/18-mobile.mp4</video:content_loc>
+      <video:duration>329</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://dinaburga1810.lv/en/serial/kas-saglabats/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://dinaburga1810.lv/lv/serial/kas-saglabats/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dinaburga1810.lv/en/serial/kas-saglabats/"/>
+    <video:video>
+      <video:thumbnail_loc>https://dinaburga1810.lv/film/19.jpg</video:thumbnail_loc>
+      <video:title>What survives</video:title>
+      <video:description>The mason from our opening scene would hardly recognise a laser dot. He too would check the joint. But what if, as with the cathedral, only ruins remained?</video:description>
+      <video:content_loc>https://dinaburga1810.lv/film/mobile-v1/19-mobile.mp4</video:content_loc>
+      <video:duration>343</video:duration>
+      <video:publication_date>2026-12-20T21:05:52+00:00</video:publication_date>
+    </video:video>
   </url>
   <url><loc>https://dinaburga1810.lv/en/serial/</loc><lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dinaburga1810.lv/ru/serial/"/>
