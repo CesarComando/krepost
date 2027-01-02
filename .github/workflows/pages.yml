@@ -20,12 +20,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Магазин включён с ошибкой или чужой ссылкой оплаты — сайт не выкладывается (tools/shop/STRIPE.md)
+      - name: Проверить магазин
+        env:
+          SHOP_LINKS_SHA: ${{ vars.SHOP_LINKS_SHA }}
+        run: node tools/shop/check.js
       - name: Собрать сайт (только нужные файлы)
         run: |
           mkdir _site
           # ВАЖНО: на сайт попадает только то, что перечислено здесь. Новый файл или папку приложения — дописать в список,
           # иначе на сайте его не будет (так 19.11 пропал аудиогид: guide.js и audio/ не были в списке).
-          cp -r index.html seo.css sitemap.xml robots.txt ru lv en cs spots.js quests.js mosaics.js tn.js history.js guide.js guide-*.js i18n.js i18n-*.js sw.js manifest.webmanifest icons photos audio videos vendor story story.html app app.html books film CNAME _site/
+          cp -r index.html seo.css sitemap.xml robots.txt ru lv en cs spots.js quests.js mosaics.js tn.js history.js guide.js guide-*.js i18n.js i18n-*.js sw.js manifest.webmanifest icons photos audio videos vendor story story.html app app.html books film shop CNAME _site/
           touch _site/.nojekyll
       # Оригиналы остаются в релизе. Недоступность зеркала не должна блокировать сайт.
       - name: Подготовить прямые ссылки на мобильные серии
